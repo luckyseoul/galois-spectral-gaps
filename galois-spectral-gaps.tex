@@ -1,0 +1,615 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,geometry,booktabs}
+\usepackage{tikz,fancyhdr,titlesec,enumitem}
+\usepackage{hyperref}
+\geometry{left=1.05in,right=1.05in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=19pt,footskip=30pt}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{rust}{HTML}{994123}
+\definecolor{slate}{HTML}{435E6C}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Galois conjugation and uniqueness of minimum adjacency gaps},
+pdfauthor={Nicholas Perry},pdfsubject={Spectral graph theory}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink}Galois conjugation and minimum adjacency gaps}
+\fancyhead[R]{\small\scshape\color{ink}N. Perry}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\newtheoremstyle{paper}{7pt plus 1pt}{6pt plus 1pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\DK}{\mathrm{DK}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\inv}{\mathcal I_n}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\repo}[1]{\href{https://github.com/luckyseoul/double-comet/tree/003a858e454513c206a304aff196cc8c02254224/uniqueness/analytic}{#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlist{leftmargin=1.9em,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Galois conjugation and uniqueness\\[3pt] of minimum adjacency gaps\par}
+\vspace{9pt}
+{\large Nicholas Perry\par}
+\vspace{3pt}
+{\small Independent researcher, Council Bluffs, Iowa, USA\\
+\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\quad$\cdot$\quad 26 December 2026}
+\end{center}
+\begin{abstract}
+We study what a difference $g=x-y$ reveals about two real algebraic numbers with few conjugates of large modulus. Under explicit separation hypotheses, the orbit graph of $\{x^2,y^2\}$ is determined up to isomorphism with one sharp exception. As $x$ increases at fixed $g$, its vertex count cannot decrease. With just one large conjugate per number, a signed test recovers the two ordered stabilizers unless they coincide. Applied to adjacency eigenvalues, these results give a unique minimizing balanced double comet for every order $n\ge200$. At fixed order, double kites with clique sizes at least seven have pairwise distinct gaps, and the minimizing size is unique for $n\ge100$. Known structural results imply uniqueness among trees for $n\ge200$ and among connected graphs for all sufficiently large orders.
+\end{abstract}
+\noindent{\small\textit{Keywords.} Adjacency spectral gap, Galois conjugation, line graph, double comet, double kite.}
+\section{Introduction}\label{sec:intro}
+For a finite simple connected graph $X$ on at least two vertices let
+\[
+ R(X)=\lambda_1(X)>\lambda_2(X)=\beta(X),\qquad
+ g(X)=R(X)-\beta(X),
+\]
+where the adjacency eigenvalues are ordered with multiplicity. A long path joining two dense or highly branched regions can make the leading eigenvalues extremely close. Even when the structure of a minimizer is known, a separate question remains. Can two different choices of the size of the end regions give exactly the same minimum?
+
+A \emph{balanced double comet} $C(k,\ell)$ is a path on $\ell\ge2$ vertices with $k\ge0$ new leaves attached to each endpoint. The choices $k=0,1$ both describe paths. A \emph{double kite} $\DK(r,s)$ consists of two disjoint copies of $K_r$, $r\ge2$, joined at specified vertices by a path with $s\ge0$ internal vertices. The orders of these graphs are $2k+\ell$ and $2r+s$, respectively. We refer to the two attachment vertices as the hubs.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.87cm,y=.87cm,line cap=round,thick,draw=slate]
+\foreach \shift in {0,6.55}{
+\begin{scope}[xshift=\shift cm]
+\draw (0,0)--(3.6,0);
+\foreach \x in {.6,1.2,1.8,2.4,3}{\fill[ink] (\x,0) circle(2.35pt);}
+\foreach \x/\dir in {0/-1,3.6/1}{
+\begin{scope}[shift={(\x,0)},xscale=\dir]
+\foreach \a/\b/\i in {.49/.61/1,.94/0/2,.49/-.61/3}{
+  \coordinate (v\i) at (\a,\b);
+  \draw (0,0)--(v\i);
+  \fill[ink] (v\i) circle(2.55pt);}
+\ifdim\shift pt>0pt\draw (v1)--(v2)--(v3)--cycle;\fi
+\fill[rust] (0,0) circle(3.35pt);
+\end{scope}}
+\end{scope}}
+\node[font=\small] at (1.8,-1.04) {$C(3,7)$};
+\node[font=\small] at (9.33,-1.04) {$\DK(4,5)$};
+\end{tikzpicture}
+\caption{Two graphs of order 13 with the same path between the hubs. Completing each end to a clique changes the arithmetic of the conjugates.}
+\label{fig:models}
+\end{figure}
+
+Jovovi\'c, Koledin and Stani\'c \cite{JKS} conjectured that some balanced double comet minimizes $g$ among trees of each order. Cai, Chen and Zhang \cite[Theorem 1.2]{CCZ} proved that every minimizer has this form for $n\ge200$ and raised the question of the optimal integer parameter \cite[Section 7]{CCZ}. For connected graphs Stani\'c \cite{St} proposed the double kite. Liu, Tait and Wang \cite[Theorem 1.1]{LTW} established the structural result for sufficiently large $n$, with clique size asymptotic to $n/(2\log n)$.
+
+\begin{theorem}[Double comets]\label{th:comet}
+For every $n\ge200$ there is exactly one integer $k$ minimizing $g(C(k,n-2k))$ over $0\le k\le\lfloor(n-2)/2\rfloor$. Consequently the tree minimizing $g$ is unique up to isomorphism in this range.
+\end{theorem}
+\begin{theorem}[Double kites]\label{th:kite}
+At fixed $n$, the numbers $g(\DK(r,n-2r))$ are pairwise distinct for $7\le r\le\lfloor n/2\rfloor$. For $n\ge100$ there is a unique minimizing $r$ over all $2\le r\le\lfloor n/2\rfloor$. Consequently the connected graph minimizing $g$ is unique up to isomorphism for all sufficiently large $n$.
+\end{theorem}
+
+The structural theorems enter only in the final assertion of each result. The threshold 100 concerns the double-kite family. Section~\ref{sec:cy} uses 17 fixed rational thresholds for uniqueness, gives an exact selector and proves a stronger separation result. Neither proof requires a census.
+
+\subsection{The role of conjugation}
+An equality $x-y=x'-y'$ of algebraic numbers is preserved under every automorphism of a common splitting field. Girstmair \cite{Gir} studies the permutation action and point stabilizers of roots. Dubickas, Hare and Jankauskas \cite{DHJ} classify a four-term equality among the conjugates of a Pisot number. For graph spectra, Godsil \cite[Theorem 5.5]{God} uses the Galois action on eigenvalue differences, and Kempton, Lippner and Yau \cite[Lemma 3.2]{KLY} apply field traces to relations between reflection modes. McKee and Smyth \cite{MS} relate exceptional graph eigenvalues to reciprocal polynomials.
+
+Here we use the individual values of the conjugated gap to compare pairs, even when their entries need not be conjugate to each other. Our first criterion recovers how translated pairs intersect, up to a two-to-one ambiguity. It replaces the separate parity and factorization cases of an earlier double-comet proof \cite{Perry} and distinguishes nonconsecutive parameters. Our second criterion identifies automorphisms fixing exactly one member of an ordered pair.
+
+\section{Recovering information from a difference}\label{sec:criteria}
+Let $L\subset\mathbb C$ be a finite Galois extension of $\Q$ containing the numbers under comparison and write $G=\Gal(L/\Q)$. Moduli and real parts are taken after applying the automorphism, in the displayed embedding of $L$. A conjugate is called large if its modulus exceeds a specified bound $B>0$.
+
+\subsection{Two-sided outliers}
+For $x>y>0$ in $L$ define
+\[
+ S=\{x^2,y^2\},\qquad E_S=\{\sigma S:\sigma\in G\},\qquad
+ V_S=\bigcup_{e\in E_S} e .
+\]
+Let $\Gamma_S$ be the simple graph with vertex set $V_S$ and edge set $E_S$. This graph has no isolated vertices, and $G$ acts transitively on its edges. The line graph of a graph has one vertex per edge, with adjacency given by intersection of distinct edges.
+
+For $g=x-y$ we impose three conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $y>3B$ and $g<y-B$,
+\item every large conjugate of $x$ or $y$ belongs to $\{x,-x,y,-y\}$,
+\item if $|\sigma x|,|\sigma y|\le B$, then $|\sigma g|\ne g$.
+\end{enumerate}
+If $g>2B$ then (iii) is automatic. For $g\le2B$ the bound $g<y-B$ follows from $y>3B$.
+
+\newpage
+\begin{theorem}[Reconstruction from a difference]\label{th:reconstruction}
+Suppose $(x,y)$ and $(x',y')$ satisfy \textup{(i)--(iii)} for the same $B$, with $x-y=x'-y'$ and $x\le x'$. Write $S'=\{(x')^2,(y')^2\}$. Exactly one of the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The line graphs are $G$-equivariantly isomorphic and $\Gamma_S,\Gamma_{S'}$ are isomorphic as abstract graphs.
+\item For some $h\ge1$, $\Gamma_S$ consists of $h$ disjoint edges and $\Gamma_{S'}$ consists of $h$ disjoint paths on three vertices.
+\end{enumerate}
+In particular $|V_{S'}|/|V_S|$ equals $1$ or $3/2$.
+\end{theorem}
+
+\begin{proof}
+Assume $x<x'$, as identical pairs give (a). Put $N(\sigma)=|S\cap\sigma S|$ and $u=|\sigma g|$. By (ii), $N(\sigma)$ counts the large entries of $(\sigma x,\sigma y)$. The two squares remain distinct, so we have
+\begin{equation}\label{eq:detector}
+\begin{array}{ccl}
+ N(\sigma)=0 &\Longrightarrow& u\le 2B,\ u\ne g,\\
+ N(\sigma)=1 &\Longrightarrow& y-B\le u\le x+B,\\
+ N(\sigma)=2 &\Longrightarrow& u=g\ \text{or}\ u=x+y .
+\end{array}
+\end{equation}
+The first line uses (iii) and the triangle inequality. In the last line the images are $\pm x,\pm y$ in some order. By (i), the three ranges are disjoint for a given pair. In particular
+\begin{equation}\label{eq:gram}
+ \sigma S\cap\tau S=\varnothing
+ \quad\Longleftrightarrow\quad
+ |(\sigma^{-1}\tau)g|\le2B\ \text{ and }\ |(\sigma^{-1}\tau)g|\ne g.
+\end{equation}
+This detects disjointness for both pairs from the same data.
+
+\emph{When can an edge split?}
+Write $H,H'$ for the setwise stabilizers of $S,S'$. By \eqref{eq:detector}, $|\sigma g|\le x+y<x'+y'$ for every $\sigma$. Applying the test to both pairs gives
+\[
+ H'=\{\sigma:|\sigma g|=g\}=\{\sigma:\sigma g=\pm g\}\subseteq H .
+\]
+Each element of $H$ sends $\{g,-g\}$ either to itself or to $\{x+y,-x-y\}$. Thus $[H:H']\le2$. Hence
+\[
+ \pi:E_{S'}\longrightarrow E_S,\qquad \sigma S'\longmapsto\sigma S
+\]
+is a well-defined $G$-equivariant surjection with fibers of size $[H:H']\le2$. By \eqref{eq:gram}, two edges are disjoint exactly when their images under $\pi$ are disjoint.
+
+Suppose $[H:H']=2$ and choose $\rho\in H\setminus H'$. Then $|\rho g|=x+y$. The distinct edges $S',\rho S'$ meet in one vertex $a^2$ with $a\in\{x',y'\}$. Since the other entry has modulus at most $B$, we get
+\begin{equation}\label{eq:largecenter}
+ a\ge x+y-B>x+2B.
+\end{equation}
+If an edge $\tau S$ were adjacent to $S$ in the line graph, the four distinct edges
+$S',\rho S',\tau S',\tau\rho S'$ would be pairwise intersecting. Four such edges in a simple graph have a common vertex, since three forming a triangle admit no fourth edge meeting all three. That vertex must be $a^2$. Hence $|\tau g|\ge a-B>x+B$, contradicting $N(\tau)=1$. By edge transitivity $\Gamma_S$ is a matching. Each fiber consists of two intersecting edges, disjoint from all other fibers. This proves (b).
+
+\emph{When the edge map is bijective.}
+If $H=H'$, the map $\pi$ is an isomorphism of line graphs by \eqref{eq:gram}.
+By Whitney's line-graph theorem \cite{Whitney}, connected graphs with isomorphic line graphs are isomorphic apart from the triangle and the claw $K_{1,3}$. Apply this to corresponding components, which all contain edges. Edge transitivity makes the components of each graph mutually isomorphic. The only remaining possibility is that the component containing $S$ is a triangle and the component containing $S'$ is a claw, after interchanging the pairs if needed.
+
+The setwise stabilizer of the triangle is transitive on its three edges. Indeed an element sending one of its edges to another must preserve their component. The induced permutation group contains a 3-cycle. Choose such an element $c$, replacing it by its inverse if necessary, with $c(x^2)=y^2$. By equivariance $c$ cycles the three edges of the corresponding claw.
+
+Set $\sigma=c^4$. It still cycles the edges in the same direction. Since $c^3$ fixes $x^2$, we have $\sigma^3 x=x$. Also $c$ fixes the central vertex of the claw, so $\sigma$ fixes its positive square root. Write $\sigma x=\epsilon y$ with $\epsilon\in\{1,-1\}$ and put $z=\sigma^2x$. The third vertex $z^2$ is outside $S$, hence $|z|\le B$. From $g=x-\epsilon\sigma x$ we obtain
+\begin{equation}\label{eq:opposite}
+ \sigma g=\epsilon(y-z),\qquad \sigma^2g=z-\epsilon x .
+\end{equation}
+The two real parts have opposite signs. On the claw, one endpoint of $S'$ is the fixed center and the other moves to two leaves outside $S'$. The corresponding square roots of these leaves have modulus at most $B$. Thus the real parts of the same two differences have the same sign, determined by the position of the fixed center in the ordered pair. This contradiction completes the proof.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line cap=round,line width=1.1pt,draw=slate]
+\coordinate (A) at (0,0);\coordinate (B) at (1.7,0);\coordinate (C) at (.85,1.24);
+\draw (A)--(C)--(B);\draw[rust,line width=1.7pt] (A)--(B);
+\foreach \v in {A,B,C}{\fill[ink] (\v) circle(2.6pt);}
+\node[below] at (A) {$x^2$};\node[below] at (B) {$y^2$};\node[above] at (C) {$z^2$};
+\coordinate (O) at (8.25,.48);
+\draw (O)--++(35:1.1) (O)--++(-35:1.1);
+\draw[line width=1.7pt,rust] (O)--++(180:1.1);
+\fill[ink] (O) circle(2.6pt);
+\foreach \a in {35,-35,180}{\fill[ink] (O)++(\a:1.1) circle(2.6pt);}
+\draw[thin] (O)++(0,.12)--++(0,.34);
+\node[above=12pt,font=\small] at (O) {center};
+\begin{scope}[shift={(3.9,.04)},scale=.85]
+\draw (0,0)--(.85,1.24)--(1.7,0)--cycle;
+\foreach \p in {(0,0),(1.7,0)}{\fill[ink] \p circle(2.8pt);}
+\fill[rust] (.85,1.24) circle(3.6pt);
+\end{scope}
+\draw[->,thin] (2.2,.48)--(3.39,.48);
+\draw[->,thin] (6.9,.48)--(5.8,.48);
+\node[below,font=\small] at (4.63,-.04) {line graph};
+\end{tikzpicture}
+\caption{The exceptional pair in Whitney's theorem. The two images of the distinguished edge give opposite signs in the triangle and equal signs in the claw.}
+\label{fig:whitney}
+\end{figure}
+
+\noindent\textit{An elementary way to count the vertices.}
+To obtain the count without Whitney's theorem, consider the common endpoint degrees $d_1,d_2$ of an edge, unordered by edge transitivity. Its line-graph neighborhood consists of two cliques of sizes $d_1-1,d_2-1$ joined by a matching. If disconnected, its components give the sizes. If connected and incomplete, a cross edge gives a triangle in the original graph, forcing $d_1=d_2$ since unequal degrees would give a bipartition. If complete, one size is zero unless both are one with a cross edge. This last ambiguity is precisely the triangle and claw, resolved by \eqref{eq:opposite}. Summing reciprocal endpoint degrees gives $|V_S|=|E_S|(1/d_1+1/d_2)$.
+
+\begin{example}[Sharpness]\label{ex:range}
+Take $B=1$, $L=\Q(\sqrt{17})$ and the pairs $(5,\sqrt{17})$ and $(9,4+\sqrt{17})$. They have the same difference and satisfy (i)--(iii). The nonidentity automorphism fixes the first edge and sends the second to a new edge meeting it at $9^2$, since $|4-\sqrt{17}|<1$. Thus case (b) occurs with $h=1$.
+\end{example}
+
+The separation in (iii) matters. With $B=1$ compare $(4+\sqrt{15},3+\sqrt{15})$ and $(10,9)$. Both have gap one and satisfy (i) and (ii), but the first pair has two small images with the same gap. Its orbit graph has four vertices and the second has only two.
+
+\begin{corollary}\label{cor:order}
+For a sequence of pairs satisfying \textup{(i)--(iii)} with a common $B$, if the first entries increase strictly and the numbers of distinct conjugate squares $|V_S|$ decrease strictly, then the differences are pairwise distinct.
+\end{corollary}
+This follows from Theorem~\ref{th:reconstruction} in a common splitting field of each pair of candidates.
+
+
+\newpage
+\subsection{One-sided outliers}
+With one large conjugate per number, a signed test works without condition (iii).
+
+\begin{theorem}[Ordered stabilizers]\label{th:signed}
+Let $x>y\ge3B$ in $L$, where $0<g=x-y\le2B$. Suppose every conjugate of $x$ distinct from $x$, and every conjugate of $y$ distinct from $y$, has modulus strictly below $B$. Write $U=\Stab_G(x)$ and $V=\Stab_G(y)$. Then
+\begin{align}
+ U\setminus V&=\{\sigma\in G:\Re(\sigma g)>2B\},\label{eq:positive}\\
+ V\setminus U&=\{\sigma\in G:\Re(\sigma g)<-2B\}.\label{eq:negative}
+\end{align}
+For fixed $B$ and $L$ the difference determines whether $U=V$. If $U\ne V$, it determines the ordered pair $(U,V)$, and hence the ordered pair of degrees of $x,y$ over $\Q$.
+\end{theorem}
+\begin{proof}
+If both entries are fixed the difference is $g$, and if neither is fixed the modulus of the difference is less than $2B$. If just one is fixed, its real part dominates that of the other by more than $2B$, giving \eqref{eq:positive}--\eqref{eq:negative}. A nonempty $U\setminus V$ generates $U$. Indeed fix $u\in U\setminus V$. For $v\in U\cap V$ both $u$ and $uv$ belong to $U\setminus V$, so $v$ is in the subgroup it generates. The same holds with the roles reversed. If only one difference is nonempty, this procedure gives the larger subgroup and removing the difference from it gives the smaller one. Degrees are the indices of the stabilizers.
+\end{proof}
+
+When $U=V$ we use the mean. Let $\tr(P_a)$ be the sum of the roots of the minimal polynomial $P_a$ of $a\in L$. Orbit--stabilizer gives, without any independence assumption,
+\begin{equation}\label{eq:trace}
+ \frac{1}{|G|}\sum_{\sigma\in G}\sigma g
+ =\frac{\tr(P_x)}{\deg P_x}-\frac{\tr(P_y)}{\deg P_y}.
+\end{equation}
+
+\section{Two endpoint equations and a norm argument}\label{sec:endpoints}
+Number the path between the hubs from 0 to $d$. Replace the vertices off the path on each side by the normalized sum of their coordinate vectors. This gives a symmetric tridiagonal matrix $J$ of order $d+3$ with path weights 1, terminal weights $\sqrt{p+1}$ and diagonal zero except for $v$ at each terminal. The discarded vectors have zero sum within each cluster.
+\[
+\begin{array}{lcccc}
+\toprule
+ \text{graph} & d & p & v & \text{discarded eigenvalue}\\
+\midrule
+ C(k,\ell),\ k\ge2 &\ell-1& k-1&0&0\\
+ \DK(r,s),\ r\ge 3 &s+1&r-2&r-2&-1\\
+\bottomrule
+\end{array}
+\]
+
+The reflection blocks have monic characteristic polynomials in $\mathbb Z[X]$. Unnormalized sums give a rational basis permuted by reflection, so both blocks are defined over $\Q$. Their coefficients are algebraic integers because all their roots belong to the original adjacency spectrum.
+
+The recurrence determines each eigenvector of $J$ from its nonzero first coordinate, so the spectrum is simple and reflection acts by a sign $\epsilon$. The ratio of last to first coordinate equals the leading principal characteristic polynomial of order $d+2$ evaluated at the eigenvalue, divided by the product of edge weights. This follows by the same recurrence. Strict interlacing holds since consecutive polynomials have no common zero. Thus the first two signs in decreasing eigenvalue order are $+1,-1$. By simplicity and rationality each conjugate retains its reflection sign.
+
+\subsection{Exact equations}
+Write $\lambda=z+z^{-1}$ with $z\ne\pm1$ and suppose $\lambda\ne v$. The two independent solutions of the interior recurrence are $z^i,z^{d-i}$. Reflection gives path coordinates proportional to $z^{d-i}+\epsilon z^i$. The left terminal coordinate is $\sqrt{p+1}$ times the hub coordinate divided by $\lambda-v$. The left hub equation is therefore
+\begin{equation}\label{eq:hub}
+ \left(\lambda-\frac{p+1}{\lambda-v}\right)(z^d+\epsilon)=z^{d-1}+\epsilon z .
+\end{equation}
+Reflection gives the right hub equation. Conversely these equations give a nonzero vector since the two path solutions are independent, also when $d=1$. Multiplying the residual in \eqref{eq:hub} by $z^2(\lambda-v)$ yields the equivalent polynomial identity
+\begin{equation}\label{eq:endpoint}
+ z^{d+4}+\epsilon=p W_\epsilon(z),\qquad
+ W_\epsilon(z)=
+ \begin{cases}
+ z^{d+2}+\epsilon z^2 &\text{for double comets},\\
+ (z+1)(z^{d+2}+\epsilon z)&\text{for double kites}.
+ \end{cases}
+\end{equation}
+
+\begin{lemma}[Roots confined to the band]\label{lem:norm}
+Let $p>2$. Suppose that $\lambda\in(-2,2)$ is a root of $J$, that $\lambda\ne v$, and that all its conjugates lie in $[-2,2]$. There is no such root for the double comet. For the double kite the only possibility is $-1$, which occurs in $J$ precisely in the antisymmetric block when $3\mid s+2$.
+\end{lemma}
+\begin{proof}
+The number $z$ is an algebraic integer by $z^2-\lambda z+1=0$, and every conjugate of $z$ has modulus 1. Thus every conjugate of the algebraic integer $W_\epsilon(z)$ has modulus at most $2/p<1$ by \eqref{eq:endpoint}. Its norm is an integer of modulus less than one, so $W_\epsilon(z)=0$ and $z^{d+4}=-\epsilon$.
+
+For a comet we also have $z^d=-\epsilon$, hence $z^4=1$. The roots $\pm1$ were excluded and the remaining choices give $\lambda=0=v$. For a kite we have $z^{d+1}=-\epsilon$, hence $z^3=1$. A primitive cube root gives $\lambda=-1$, and its $(d+1)$st power is a real sign precisely when $3\mid d+1=s+2$, in which case $\epsilon=-1$. These conditions also suffice by \eqref{eq:hub}--\eqref{eq:endpoint}.
+\end{proof}
+
+\section{Application I. Double comets}\label{sec:cy}
+Fix $n\ge200$. For $k\ge2$ put
+\[
+ q=k-1,\quad A=\ell-2=n-2q-4,\quad d=A+1,\quad
+ \nu=(d+2)/2,\qquad g_n(q)=g(C(q+1,A+2)).
+\]
+The two largest roots of $J$ are positive by simplicity, bipartite symmetry and $\ell+2\ge4$, so they give $R$ and $\beta$. Deleting the hubs leaves a path, possibly empty, and isolated vertices. Interlacing gives at most two roots above 2.
+
+\subsection{The size of the gap}
+The comet equation in \eqref{eq:endpoint} reads
+\begin{equation}\label{eq:comet}
+ z^{d+2}(z^2-q)=\epsilon(qz^2-1).
+\end{equation}
+For $\lambda>2$ choose $z>1$ and set $y=z^2$, $F(y)=\sqrt y+1/\sqrt y$, $H(y)=(qy-1)y^{-\nu}$. The symmetric and antisymmetric equations become, respectively,
+\begin{equation}\label{eq:real}
+ y_+-q=H(y_+),\qquad q-y_-=H(y_-).
+\end{equation}
+When $q\ge2$ the first equation has a solution above $q$ by continuity. Its vector is positive, so $R=F(y_+)$. If $\beta>2$, then $\beta=F(y_-)$ with $1<y_-<q$. Thus $\beta<F(q)$ whether or not $\beta>2$.
+
+Define the integer interval and the leading approximation by
+\begin{equation}\label{eq:interval}
+ \inv=\{q\in\mathbb Z:q\ge17,\ A\ge n/2\},\qquad
+ b(q)=(1-q^{-1})(1-q^{-2}),\qquad L_n(q)=b(q)q^{-A/2}.
+\end{equation}
+
+\begin{lemma}\label{lem:estimate}
+For every admissible $q\ge2$,
+\begin{equation}\label{eq:coarse}
+ g_n(q)>\tfrac{1}{32}q^{-A/2}.
+\end{equation}
+For $q\in\inv$ both $R$ and $\beta$ lie within $2q^{-A/2}$ of $F(q)$ and
+\begin{equation}\label{eq:sharp}
+ \left|\log\frac{g_n(q)}{L_n(q)}\right|\le n^{-6},\qquad g_n(q)<q^{-A/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $\eta=q^{2-\nu}=q^{(1-A)/2}$. Since $\nu\ge3/2$,
+$0<y_+-q\le qy_+^{1-\nu}\le\eta$. In particular $y_+\le2q$ and
+\[
+ (y_+/q)^\nu\le \exp(\nu q^{1-\nu})\le \exp(3/(2\sqrt2))<3,
+\]
+using the decrease of $\nu 2^{1-\nu}$ on $[3/2,\infty)$. It follows from \eqref{eq:real} that $y_+-q\ge (1-q^{-2})\eta/3\ge\eta/4$. On $[q,y_+]$ we have $F'(y)=(1-1/y)/(2\sqrt y)\ge1/(4\sqrt{2q})$. This gives \eqref{eq:coarse} from $g_n(q)>F(y_+)-F(q)$.
+
+For $q\in\inv$ we have $100n\eta\le100n\,17^{1/2-n/4}< n^{-6}$, by checking $n=200$ and differentiating the logarithm of the ratio. On $|y-q|\le2\eta$ we have $y>2$, $y>q/2$ and $\nu<n$. The logarithmic derivatives of $H$ and $F'$ are
+\[
+ \frac{q}{qy-1}-\frac{\nu}{y},\qquad
+ \frac{1}{y-1}-\frac{3}{2y}.
+\]
+Both are bounded in modulus by $2n$. In particular $H(y)\le e^{4n\eta}H(q)<2\eta$. Thus the second equation in \eqref{eq:real} has a root in $(q-2\eta,q)$, giving $\beta$ by interlacing and the distinct signs. Since $F'(y)\le1/\sqrt q$ throughout the interval, both eigenvalue estimates follow. By the mean value theorem,
+\[
+ g_n(q)=F'(\xi)\big(H(y_+)+H(y_-)\big),\qquad
+ 2F'(q)H(q)=L_n(q)
+\]
+for some $\xi$ between the roots. Each of the factors relative to its value at $q$ contributes at most $4n\eta$ to the absolute logarithmic error, including the averaged $H$ factor. This proves the first inequality in \eqref{eq:sharp}. The second follows from $\log b(q)<-1/q$.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Every minimizing double comet has $k=q+1$ for some $q\in\inv$.
+\end{lemma}
+\begin{proof}
+The comparison $q=24$ in \eqref{eq:sharp} gives a gap below $24^{-(n-52)/2}<(n+1)^{-2}$. For $k=0,1$ the path gap is $2\cos u-2\cos(2u)$ with $u=\pi/(n+1)$. For $k=2$ the symmetric solution is constant on the hub path with $R=2$. Equation \eqref{eq:comet} factors as $(z^2-1)(z^{d+2}-\epsilon)=0$, giving $\beta=2\cos(\pi/(d+2))$. Both gaps exceed $(n+1)^{-2}$ by the sine product formula and $\sin t\ge 2t/\pi$ on $[0,\pi/2]$.
+
+Set $h(x)=(n/2-2-x)\log x$. Its derivative $(n/2-2)/x-1-\log x$ is decreasing and positive at 16. Thus $q^{A/2}\le16^{(n-36)/2}$ for $2\le q\le16$. Since $24^{(n-52)/2}>32\cdot16^{(n-36)/2}$ at 200 and the ratio increases, \eqref{eq:coarse} excludes these parameters.
+
+If $A<n/2$, then $q>n/4-2$ and $h$ decreases on $[n/4-2,\infty)$. Hence $q^{A/2}\le(n/4)^{n/4}$. For $q_0=\lfloor n/8\rfloor\in\inv$ we have
+\[
+ q_0^{n/2-2-q_0}\ge (n/8-1)^{3n/8-2}>32(n/4)^{n/4}.
+\]
+The last inequality holds at 200. The logarithmic derivative of its left to right ratio is
+\[
+ \tfrac38\log(n/8-1)-\tfrac14\log(n/4)
+   +\frac{3n/8-2}{n-8}-\tfrac14>0.
+\]
+Indeed $n/8-1\ge n/9$ and $(n/9)^3>(n/4)^2$. The comparison now follows from \eqref{eq:coarse} and \eqref{eq:sharp}.
+\end{proof}
+
+\subsection{Adjacent leaf counts}
+On the real interval spanned by $\inv$ put $f(x)=\log b(x)-h(x)$, so that $f(q)=\log L_n(q)$. Differentiation gives
+\[
+ f''(x)=\frac1x+\frac{n/2-2}{x^2}
+ -\frac{2x-1}{x^2(x-1)^2}
+ -\frac{2(3x^2-1)}{x^2(x^2-1)^2}>\frac1x .
+\]
+For $x\ge17$ the two subtracted terms sum to less than $1/x^2$. Integrating $f''(q+t)$ against $1-|t|$ on $[-1,1]$ shows that every interior second difference of $f$ exceeds $1/n$. By \eqref{eq:sharp} the change in passing to $\log g_n$ is at most $4n^{-6}$. Hence $\log g_n$ is strictly discretely convex on $\inv$. By Lemma~\ref{lem:local}, a tied minimum must occur at two consecutive parameters.
+
+For $q,q+1\in\inv$ adding one leaf at each end changes $A$ to $A-2$. Define
+\begin{equation}\label{eq:step}
+ S_q(A)=\left((q+1)\frac{b(q+1)}{b(q)}\right)^2
+            \left(\frac{q}{q+1}\right)^A
+       =\frac{q^{A+10}(q+2)^2}{(q+1)^{A+6}(q-1)^4}.
+\end{equation}
+The leading ratio controls the exact direction according to
+\begin{equation}\label{eq:stepbound}
+ \left|2\log\frac{g_n(q+1)}{g_n(q)}-\log S_q(A)\right|\le4n^{-6}.
+\end{equation}
+For $17\le q\le33$ the following thresholds suffice for all integer $A$.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{crrrrrrrrr}
+\toprule
+$q$&17&18&19&20&21&22&23&24&25\\
+$j$&101&109&116&124&132&141&149&157&166\\
+\midrule
+$q$&26&27&28&29&30&31&32&33&\\
+$j$&174&183&191&200&209&218&227&236&\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each column $S_q(j)>1+10^{-4}$ and $S_q(j+1)<1-10^{-4}$. These are integer comparisons. Taking $P,D$ to be the numerator and denominator in \eqref{eq:step} at $A=j$, they amount to $10000P>10001D$ and $10000Pq<9999D(q+1)$. As $S_q(A)$ decreases in $A$, \eqref{eq:stepbound} excludes a tie for these $q$. The next argument works without a lower bound on $|\log S_q(A)|$.
+
+\subsection{Distinguishing the gaps by their conjugates}
+\begin{proposition}\label{prop:strong}
+If $q,q'\in\inv$ and $34\le q<q'$, then $g_n(q)\ne g_n(q')$.
+\end{proposition}
+\begin{proof}
+We apply Corollary~\ref{cor:order} with $B=2$ and $(x,y)=(R,\beta)$. By Lemma~\ref{lem:estimate} both leading roots exceed 6, since $F(34)=35/\sqrt{34}>6+1/500$ and the root errors are below $10^{-3}$. The gaps are below $17^{-n/4}$. Also the leading root strictly increases with the parameter in this range. Indeed
+\[
+ F(q')-F(q)\ge \frac{q'-q}{4\sqrt n}>4\cdot17^{-n/4}
+\]
+by the derivative of $F$, more than the sum of the two error bounds. The only large eigenvalues are $\pm R,\pm\beta$ by interlacing and bipartite symmetry. This proves (i) and (ii).
+
+Consider either parameter, denoted temporarily by $t$. The eigenvalue 2 is absent. At 2 the interior solution is affine. In the symmetric case it is constant, requiring $k=2$ at the hub. In the antisymmetric case its first-step ratio is $1-2/d$, requiring $k=2+4/d$. Both are impossible for $k=t+1\ge35$. Symmetry excludes $-2$.
+
+If both images of $R,\beta$ lie in the band, they are nonzero with opposite reflection signs. For a band root $2\cos\theta$, $0<\theta<\pi$, equation \eqref{eq:comet} gives
+\[
+ e^{i(d+2)\theta}\frac{e^{2i\theta}-t}{t e^{2i\theta}-1}=\epsilon.
+\]
+The left side has modulus one. A continuous argument has derivative bounded in modulus by $d+2+2/(t-1)+2t/(t-1)<n+4$ by logarithmic differentiation. Thus roots of opposite signs of reflection have angles separated by at least $\pi/(n+4)$. For $0<\theta<\phi<\pi$,
+\[
+ 2\cos\theta-2\cos\phi
+ =4\sin((\theta+\phi)/2)\sin((\phi-\theta)/2)
+ \ge4\sin^2((\phi-\theta)/2).
+\]
+The absolute difference between the two images is therefore at least $4/(n+4)^2>17^{-n/4}$, proving condition (iii).
+
+It remains to identify the vertex count recovered by the theorem. For $S=\{R^2,\beta^2\}$, every member of $V_S$ is the square of a nonzero eigenvalue of $J$. Conversely, by Lemma~\ref{lem:norm} every nonzero eigenvalue $\lambda$ of $J$ has a conjugate outside $[-2,2]$. Some automorphism therefore sends $\lambda^2$ into $S$, and its inverse puts $\lambda^2$ in $V_S$. Since $J$ has simple spectrum symmetric about zero, we obtain
+\begin{equation}\label{eq:card}
+ |V_S|=\left\lfloor\frac{\ell+2}{2}\right\rfloor
+       =\left\lfloor\frac n2\right\rfloor-t .
+\end{equation}
+The count strictly decreases with $t$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:comet}]
+A tie would occur at consecutive parameters in $\inv$. For the smaller parameter at most 33 this was excluded by \eqref{eq:stepbound} and the threshold table. Otherwise Proposition~\ref{prop:strong} applies. This proves uniqueness in the family. Every minimum-gap tree in the stated range belongs to the family by \cite[Theorem 1.2]{CCZ}.
+\end{proof}
+
+\subsection{An exact selector}
+Use binary search on $\inv$ using the sign of $S_q(A)-1$ whenever $|S_q(A)-1|>8n^{-6}$. This sign is correct by \eqref{eq:stepbound} since $e^{4n^{-6}}-1<8n^{-6}$. At most one comparison can fail this test. Indeed the successive values of $\log S_q(n-2q-4)$ increase by more than $2/n$ by the second difference estimate for $f$, while an ambiguous value has modulus at most $16n^{-6}$ on the log scale. If encountered, all earlier steps decrease the gap and all later steps increase it. Only $q$ and $q+1$ can then minimize it.
+
+For that comparison enclose each pair of roots using Lemma~\ref{lem:estimate} and refine on dyadic grids. At a nonintegral rational probe $a/b$ the leading determinants of $b((a/b)I-J)$ satisfy
+\[
+ D_0=1,\quad D_1=a,\qquad D_{j+1}=aD_j-b^2 w_j^2 D_{j-1},
+\]
+where $w_j$ is the $j$th edge weight of $J$. None vanishes because each unscaled leading characteristic polynomial is monic integral by the recurrence. The number of sign changes counts eigenvalues above the probe by symmetric elimination, whose pivots are $D_j/D_{j-1}$. Subtracting the resulting root intervals gives two gap intervals which eventually separate by uniqueness. The returned number of leaves per hub is one more than the winning parameter.
+
+In the supplied algorithm the grid denominator $b$ starts at least as large as $2^{15}q^{A/2}$. Rounding $bF(q)$ down and taking a radius of $2\lfloor b q^{-A/2}\rfloor+4$ grid steps puts every probe within $3q^{-A/2}$ of $F(q)$. This excludes integers. Indeed $F(q)^2=q+2+1/q$ is at distance at least $1/q$ from any integer, so $F(q)$ is at distance at least $1/[q(2F(q)+1)]>3q^{-A/2}$ from the nearest integer.
+
+\subsection{Separation on the full candidate interval}
+The next result is independent of the selector. It includes pairs far from the minimizing parameter and uses a larger, fixed set of rational inequalities.
+
+\begin{corollary}\label{cor:full}
+For every $n\ge200$, the numbers $g_n(q)$ for $q\in\inv$ are pairwise distinct.
+\end{corollary}
+\begin{proof}
+Let $q<t$ lie in $\inv$. Proposition~\ref{prop:strong} leaves $17\le q\le33$. Work in a common splitting field, with primes denoting the pair at $t$. The arguments in Proposition~\ref{prop:strong} excluding $\pm2$ and separating the band images only need the parameter to be at least 17. In particular \eqref{eq:card} holds, and two small images cannot have absolute difference $g$ if the gaps agree.
+
+Suppose $t\ge196$. By Lemma~\ref{lem:estimate}, $\beta>4$, $R+\beta<12$ and $\beta'>14$, as seen from $F(17),F(33),F(196)$. If the gaps were equal, every $|\sigma g|$ would be at most $R+\beta<12$. A single large entry for the primed pair would give at least $\beta'-2>12$, and a sum of the two large entries is also impossible. Consequently $\Gamma_{S'}$ is a matching and
+\[
+ \Stab_G(S')=\{\sigma:|\sigma g|=g\}\subseteq\Stab_G(S).
+\]
+For the inclusion, a single large entry of the unprimed pair gives at least $\beta-2>2>g$, and two small entries were excluded above. By orbit--stabilizer,
+$|V_{S'}|=2|E_{S'}|\ge2|E_S|\ge|V_S|$, contradicting \eqref{eq:card}.
+
+For $q<t\le195$ the squared leading ratio now equals
+\[
+ T_{q,t}(A)=\frac{L_n(t)^2}{L_n(q)^2}
+   =\left(\frac{b(t)}{b(q)}\,t^{t-q}\right)^2(q/t)^A .
+\]
+For each of the $2\,890$ pairs with $17\le q\le33$ and $q<t\le195$, write the prefactor as $P/D$ with positive integers $P,D$. In each case both integer tests below hold.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\toprule
+For each pair set $j=0$.\\
+For $i=13,12,\ldots,0$, if $Pq^{j+2^i}\ge Dt^{j+2^i}$, set $j\gets j+2^i$.\\
+Check $10000Pq^j>10001Dt^j$ and $10000Pq^{j+1}<9999Dt^{j+1}$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $T_{q,t}$ decreases with its argument, these tests certify $|T_{q,t}(A)-1|>10^{-4}$ for every integer $A$. The error in the log ratio is at most $4n^{-6}$ by \eqref{eq:sharp}, excluding equality. This calculation ranges over fixed bases only and is independent of $n$.
+\end{proof}
+
+\newpage
+\section{Application II. Double kites}\label{sec:kite}
+For $\DK(r,s)$ put $w=r-2$. Here the negative spectrum is confined to the band. We can use the signs of the conjugates of the gap directly.
+
+\subsection{Degrees of the two leading roots}
+\begin{lemma}\label{lem:degrees}
+For $r\ge7$ the matrix $J$ has exactly two roots outside $[-2,2]$, namely $R$ and $\beta$, and neither endpoint of the band is a root. The degrees of $R$ and $\beta$ over $\Q$ are
+\begin{equation}\label{eq:degrees}
+ a=\left\lceil\frac{s+4}{2}\right\rceil,\qquad
+ b=\left\lfloor\frac{s+4}{2}\right\rfloor-\mathbf{1}_{3\mid s+2},
+\end{equation}
+respectively. Each is the only large root of its own minimal polynomial for $B=2$.
+\end{lemma}
+\begin{proof}
+The terminal coordinates give a principal submatrix $wI_2$, so $\beta\ge w>2$. Deleting them leaves a path with largest eigenvalue below 2, giving $\lambda_3(J)<2$. To bound the other end of the spectrum, eliminate the terminals in $2I+J$. Their pivots are $w+2>0$. The Schur complement has off-diagonal entries 1, interior diagonal entries 2 and endpoint diagonal entries
+\[
+ 2-\frac{w+1}{w+2}=1+\frac1{w+2}.
+\]
+Conjugating by alternating signs gives a path Laplacian with strictly positive additions at both endpoints. Its quadratic form is positive definite, ruling out all eigenvalues of $J$ at or below $-2$.
+
+The symmetric and antisymmetric blocks contain $R$ and $\beta$ respectively. Any irreducible factor containing neither has all roots in $(-2,2)$. Since $v=w>2$, Lemma~\ref{lem:norm} leaves only the possible factor $X+1$ in the antisymmetric block. Simplicity permits it only once. Each block, after this deletion if necessary, is therefore irreducible. The dimensions of the two reflection spaces for $s+4$ coordinates give \eqref{eq:degrees}.
+\end{proof}
+
+\begin{proposition}\label{prop:kite}
+Two double kites of the same order and distinct clique sizes at least seven have different gaps.
+\end{proposition}
+\begin{proof}
+Suppose otherwise. For both graphs $R\le r$ by the maximum degree bound and $\beta\ge r-2$, so $g\le2$. Also $\beta\ge6$ for $r\ge8$. If $r=7$, the existence of a larger competitor forces $s\ge2$. The two cliques then induce $2K_7$, giving $\beta\ge6$ by interlacing.
+
+Work in a common splitting field. Lemma~\ref{lem:degrees} permits Theorem~\ref{th:signed} with $B=2$, $x=R$ and $y=\beta$. If the two stabilizers differ for one candidate, the gap determines both indices for either candidate. In particular it determines $a$, which decreases by one with every unit increase in $r$ because $s=n-2r$.
+
+In the remaining case the two stabilizers coincide within each candidate. Thus $a=b=H$, say. By \eqref{eq:degrees} we have $s+4=2H$ with no deleted factor. In the symmetric and antisymmetric bases of paired, normalized coordinate vectors, the central unit edge contributes $+1$ and $-1$, respectively, to the last diagonal entry. The only other diagonal contribution is $w$ in each block. The two traces are therefore $w+1$ and $w-1$. By \eqref{eq:trace} the mean of the conjugated gap is
+\[
+ \frac1{|G|}\sum_{\sigma\in G}\sigma g
+ =\frac{w+1}{H}-\frac{w-1}{H}=\frac2H.
+\]
+This fixes $H$ and hence $r$, also a contradiction.
+\end{proof}
+
+\subsection{An explicit threshold within the family}
+We include the estimates needed to exclude smaller cliques. The diameter and path-resolvent arguments follow \cite[Lemma 2.1 and Lemmas 3.3--3.4]{LTW}.
+
+\begin{lemma}\label{lem:diameter}
+Every connected graph of order $n\ge2$ and diameter $D$ satisfies
+\[
+ g\ge\frac{2}{D(n-1)R^{D-1}} .
+\]
+\end{lemma}
+\begin{proof}
+Let $p$ be a positive unit Perron vector, let $y$ be a unit second eigenvector and put $f_i=y_i/p_i$. The eigenvalue equations and orthogonality give
+\[
+ \sum_{ij\in E}p_i p_j(f_i-f_j)^2=g,\qquad
+ \sum_{i<j}p_i^2p_j^2(f_i-f_j)^2=1 .
+\]
+On a shortest $i,j$ path of length $l$, the product across each edge is at least $p_i p_j/R^{l-1}$, by iterating the Perron equation from each end up to that edge. Weighted Cauchy--Schwarz along the path and $R\ge1$ give
+\[
+ (f_i-f_j)^2\le \frac{g D R^{D-1}}{p_i p_j}.
+\]
+Insert this in the second identity and use $2\sum_{i<j}p_i p_j=(\sum_i p_i)^2-1\le n-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:kite}]
+The first assertion is Proposition~\ref{prop:kite}. For $n\ge100$ and $r\le5$ use $R\le5$ and $D\le n-1$ in Lemma~\ref{lem:diameter}. For $r=6$ use $R\le6$ and $D=s+3=n-9$. In either case
+\begin{equation}\label{eq:kitebound}
+ g\ge\frac{2}{n(n-1)\max(5^{n-2},6^{n-10})}.
+\end{equation}
+Compare $\DK(15,n-30)$, where $s=n-30$ and $\beta\ge14$ by the induced $2K_{15}$. Let $A_s$ be the adjacency matrix of the internal path, $P_s(x)=\det(xI-A_s)$ and $K(x)$ the first diagonal entry of $(xI-A_s)^{-1}$. The opposite endpoint entry is $1/P_s(x)$ by cofactors. Eliminating the internal path and the two terminals in the two reflection modes gives
+\[
+ Q(R)=\frac1{P_s(R)},\quad Q(\beta)=-\frac1{P_s(\beta)},\qquad
+ Q(x)=x-\frac{14}{x-13}-K(x).
+\]
+For $x\ge14$, $K'(x)=-[(xI-A_s)^{-2}]_{11}<0$, so $Q'(x)\ge1$. Also $P_0=1,\ P_1=x$ and $P_j=xP_{j-1}-P_{j-2}$ imply $P_j\ge13P_{j-1}>0$ by induction. Consequently
+\[
+ g\le Q(R)-Q(\beta)\le 2/13^{n-30}.
+\]
+At $n=100$ we have $13^{70}>100\cdot99\max(5^{98},6^{90})$. At each subsequent step the left side of the corresponding inequality grows by a factor of 13 and the right by at most $6(n+1)/(n-1)<13$. Thus the comparator beats \eqref{eq:kitebound}. The minimizing clique size is at least seven and is unique by Proposition~\ref{prop:kite}. The final assertion follows from \cite[Theorem 1.1]{LTW} for all sufficiently large $n$.
+\end{proof}
+
+\newpage
+\section{Scope of the method}\label{sec:end}
+The two applications use different information from the same equality. For the comets, the number of distinct nonzero squares in the compressed spectrum records the path length up to parity, and the order fixes that parity. For the kites, the signed difference recovers a degree or a normalized trace, either of which determines the clique size. Neither calculation requires finding the Galois group of a particular polynomial.
+
+Two natural questions remain. Do distinct nonpath double comets of one order always have distinct gaps outside the range of Corollary~\ref{cor:full}? Can the sign of $S_q(A)-1$ always decide the minimizing parameter without the final root comparison? The proof ensures termination of the root comparison and leaves a uniform rounding rule open. The threshold $100$ in Theorem~\ref{th:kite} does not supply a structural threshold for general connected graphs.
+
+\medskip
+\noindent\textbf{Reproducibility.} The supplement contains \texttt{paper\_check.py} for the fixed inequalities, including the $2\,890$ threshold pairs in Corollary~\ref{cor:full}, and the algebra in \eqref{eq:endpoint}, and \texttt{optimal\_leaves.py} with tests for the exact selector. These checks use integer and rational arithmetic. The proofs are independent of any enumeration of orders.
+
+\smallskip
+\noindent\textbf{Preparation.} AI assistance was used in developing the arguments, preparing the manuscript, checking the proofs and writing the accompanying code. This draft awaits independent expert review.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{CCZ} D. Cai, Z. Chen and X.-D. Zhang.
+A finite threshold for the double-comet conjecture.
+Preprint (2026), \arx{2610.02913}.
+\bibitem{DHJ} A. Dubickas, K. G. Hare and J. Jankauskas.
+There are no two non-real conjugates of a Pisot number with the same imaginary part.
+\arx{1410.1600} (2014).
+\bibitem{Gir} K. Girstmair.
+The Galois relation $x_1=x_2+x_3$ and Fermat over finite fields.
+\emph{Acta Arith.} \textbf{124} (2006), 357--370. \doi{10.4064/aa124-4-4}.
+\bibitem{God} C. Godsil.
+Real state transfer. \arx{1710.04042} (2017).
+\bibitem{JKS} I. Jovovi\'c, T. Koledin and Z. Stani\'c.
+Trees with small spectral gap.
+\emph{Ars Math. Contemp.} \textbf{14} (2018), 197--207.
+\doi{10.26493/1855-3974.992.68d}.
+\bibitem{KLY} M. Kempton, G. Lippner and S.-T. Yau.
+Pretty good state transfer in graphs with an involution.
+\arx{1702.07000} (2017).
+\bibitem{LTW} L. Liu, M. Tait and Y. Wang.
+Connected graphs with minimum adjacency spectral gap.
+Preprint (2026), \arx{2609.37774}.
+\bibitem{MS} J. McKee and C. Smyth.
+Salem numbers, Pisot numbers, Mahler measure and graphs.
+\emph{Experiment. Math.} \textbf{14} (2005), 211--229. \doi{10.1080/10586458.2005.10128915}.
+\bibitem{Perry} N. Perry.
+\repo{Uniqueness of the minimum-gap double comet}.
+Research note, \texttt{luckyseoul/double-comet}, revision \texttt{003a858} (2026).
+\bibitem{St} Z. Stani\'c.
+Graphs with small spectral gap.
+\emph{Electron. J. Linear Algebra} \textbf{26} (2013), 417--432.
+\doi{10.13001/1081-3810.1662}.
+\bibitem{Whitney} H. Whitney.
+Congruent graphs and the connectivity of graphs.
+\emph{Amer. J. Math.} \textbf{54} (1932), 150--168.
+\doi{10.2307/2371086}.
+\end{thebibliography}
+\endgroup
+\end{document}
