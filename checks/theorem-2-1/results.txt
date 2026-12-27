@@ -1,0 +1,14 @@
+p=10 q=17 denominator=3 T=27 eligible=14836 rejected_iii=690 comparisons=93429 gap_le_2=17109 a=92038 b=1391 b_h2=221 triangle_pairs=0 claw_pairs=0
+p=2 q=3 denominator=2 T=19 eligible=26615 rejected_iii=1472 comparisons=55691 gap_le_2=16038 a=52727 b=2964 b_h2=1771 triangle_pairs=0 claw_pairs=0
+p=2 q=5 denominator=3 T=19 eligible=40027 rejected_iii=2700 comparisons=109293 gap_le_2=41973 a=104795 b=4498 b_h2=3495 triangle_pairs=0 claw_pairs=0
+p=3 q=7 denominator=4 T=19 eligible=40424 rejected_iii=3164 comparisons=118641 gap_le_2=55868 a=114324 b=4317 b_h2=3423 triangle_pairs=0 claw_pairs=0
+p=5 q=13 denominator=5 T=19 eligible=23218 rejected_iii=2241 comparisons=68730 gap_le_2=41011 a=66423 b=2307 b_h2=1670 triangle_pairs=0 claw_pairs=0
+p=0 q=0 denominator=2 T=30 eligible=8066 rejected_iii=129 comparisons=129260 gap_le_2=31000 a=129260 b=0 b_h2=0 triangle_pairs=693 claw_pairs=1346
+p=0 q=0 denominator=3 T=30 eligible=32337 rejected_iii=477 comparisons=1382294 gap_le_2=548107 a=1382294 b=0 b_h2=0 triangle_pairs=940 claw_pairs=2718
+Real fields passed 1957338 comparisons, 15477 splits.
+D4 10 2 {'excluded_iii': 401, 'eligible': 4606, 'nonreal_gap': 4243, 'nonreal_one_large': 369, 'comparisons': 18460, 'nonreal_comparisons': 17301, 'nonreal_one_large_comparisons': 89, 'a': 18105, 'b': 355, 'nonreal_b': 350}
+Combined counts across boxes (overlap possible)
+eligible 190129
+comparisons 1975798
+a 1959966
+b 15832

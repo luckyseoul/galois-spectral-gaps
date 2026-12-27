@@ -1,62 +1,85 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,geometry,booktabs}
-\usepackage{tikz,fancyhdr,titlesec,enumitem}
-\usepackage{hyperref}
-\geometry{left=1.05in,right=1.05in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=19pt,footskip=30pt}
-\definecolor{ink}{HTML}{123E50}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,left=0.95in,right=0.95in,top=0.95in,bottom=0.9in,headsep=0.3in,footskip=0.45in,headheight=22pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace,caption,tikz}
+\definecolor{navy}{HTML}{103449}
+\definecolor{teal}{HTML}{006862}
+\definecolor{boxbg}{HTML}{EAF6F3}
+\definecolor{pale}{HTML}{B8CFD3}
+\definecolor{slate}{HTML}{496779}
 \definecolor{rust}{HTML}{994123}
-\definecolor{slate}{HTML}{435E6C}
-\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+\colorlet{ink}{navy}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal,
 pdftitle={Galois conjugation and uniqueness of minimum adjacency gaps},
-pdfauthor={Nicholas Perry},pdfsubject={Spectral graph theory}}
+pdfauthor={Nicholas Perry},pdfsubject={Spectral graph theory, Galois conjugation, line graphs}]{hyperref}
+\usepackage{bookmark}
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=period,skip=5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\linespread{0.985}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\scshape\color{ink}Galois conjugation and minimum adjacency gaps}
-\fancyhead[R]{\small\scshape\color{ink}N. Perry}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.6em}{}
-\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection.}{.5em}{}
-\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
-\newtheoremstyle{paper}{7pt plus 1pt}{6pt plus 1pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Galois spectral gaps}\quad Minimum adjacency gaps}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 27 December 2026}}
+\fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
+\fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrule}{}%
+\fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}\fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}}
+\titleformat{\section}{\color{navy}\sffamily\Large\bfseries}{\thesection.}{0.4em}{}
+\titleformat{\subsection}{\color{navy}\sffamily\large\bfseries}{\thesubsection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{1.1em plus 3pt minus 2pt}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.9em plus 2pt minus 1pt}{0.35em}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}\enspace}
+\newtheoremstyle{paper}{0pt}{0pt}{\normalfont}{}{\color{teal}\bfseries}{.}{.5em}{}
 \theoremstyle{paper}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
+\tcbset{thmstyle/.style={enhanced,breakable,colback=boxbg,colframe=boxbg,boxrule=0pt,arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=0.7em,after skip=0.7em}}
+\tcolorboxenvironment{theorem}{thmstyle}
+\tcolorboxenvironment{lemma}{thmstyle}
+\tcolorboxenvironment{corollary}{thmstyle}
+\tcolorboxenvironment{proposition}{thmstyle}
 \theoremstyle{definition}
 \newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Gal}{\operatorname{Gal}}
 \newcommand{\Stab}{\operatorname{Stab}}
 \newcommand{\DK}{\mathrm{DK}}
 \newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
 \newcommand{\inv}{\mathcal I_n}
 \newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
 \newcommand{\repo}[1]{\href{https://github.com/luckyseoul/double-comet/tree/003a858e454513c206a304aff196cc8c02254224/uniqueness/analytic}{#1}}
-\setlength{\parindent}{1.15em}
-\setlength{\parskip}{1pt}
 \setlist{leftmargin=1.9em,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlength{\emergencystretch}{1em}
+\setlength{\emergencystretch}{1.3em}
 \widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
 \raggedbottom
 \begin{document}
 \thispagestyle{plain}
-\begin{center}
-{\LARGE\bfseries\color{ink}Galois conjugation and uniqueness\\[3pt] of minimum adjacency gaps\par}
-\vspace{9pt}
-{\large Nicholas Perry\par}
-\vspace{3pt}
-{\small Independent researcher, Council Bluffs, Iowa, USA\\
-\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\quad$\cdot$\quad 26 December 2026}
-\end{center}
-\begin{abstract}
-We study what a difference $g=x-y$ reveals about two real algebraic numbers with few conjugates of large modulus. Under explicit separation hypotheses, the orbit graph of $\{x^2,y^2\}$ is determined up to isomorphism with one sharp exception. As $x$ increases at fixed $g$, its vertex count cannot decrease. With just one large conjugate per number, a signed test recovers the two ordered stabilizers unless they coincide. Applied to adjacency eigenvalues, these results give a unique minimizing balanced double comet for every order $n\ge200$. At fixed order, double kites with clique sizes at least seven have pairwise distinct gaps, and the minimizing size is unique for $n\ge100$. Known structural results imply uniqueness among trees for $n\ge200$ and among connected graphs for all sufficiently large orders.
-\end{abstract}
-\noindent{\small\textit{Keywords.} Adjacency spectral gap, Galois conjugation, line graph, double comet, double kite.}
+
+{\raggedright\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont Galois conjugation and uniqueness\\ of minimum adjacency gaps\par}
+\vspace{0.3em}
+{\raggedright\color{slate}\sffamily\large Orbit graphs of a difference, double comets and double kites\par}
+\vspace{0.6em}
+Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa\par
+{\small\color{slate}Archive \href{https://doi.org/10.5281/zenodo.25678803}{doi:10.5281/zenodo.25678803} (all versions)\quad$\cdot$\quad Code \href{https://github.com/luckyseoul/galois-spectral-gaps}{github.com/luckyseoul/galois-spectral-gaps}\par}
+\vspace{0.4em}
+
+\lab{Prior work.}This paper completes earlier work. The structural theorems are due to Cai, Chen and Zhang~\cite{CCZ} for trees and to Liu, Tait and Wang~\cite{LTW} for connected graphs, answering conjectures of Jovovi\'c, Koledin and Stani\'c~\cite{JKS} and of Stani\'c~\cite{St}; the question of the optimal parameter was raised in~\cite[Section~7]{CCZ}. The reconstruction step rests on Whitney's line-graph theorem~\cite{Whitney}, and its second proof uses the signed line-graph conventions of Zaslavsky~\cite{Z84} and Stani\'c~\cite{St25}. Differences of conjugates and of Pisot numbers were studied by Dubickas and Smyth~\cite{DS}, Dubickas~\cite{Dub02,Dub23,Dub24}, Dubickas, Hare and Jankauskas~\cite{DHJ} and Bertin and Za\"imi~\cite{BZ}. The double-comet case extends the author's earlier notes~\cite{PerryDC,Perry}.
+
+\lab{Abstract.}We study what a difference $g=x-y$ reveals about two real algebraic numbers with few conjugates of large modulus. Under explicit separation hypotheses, the orbit graph of $\{x^2,y^2\}$ is determined up to isomorphism with one sharp exception. A second argument reads signs of incidence directly from the conjugates of $g$. A product of three such signs separates Whitney's triangle from the claw, and the reconstruction becomes Galois-equivariant on every orbit graph that is not a matching; an explicit quadratic example shows that the qualification is necessary. As $x$ increases at fixed $g$, the vertex count cannot decrease. With just one large conjugate per number, a signed test recovers the two ordered stabilizers unless they coincide. Applied to adjacency eigenvalues, these results give a unique minimizing balanced double comet for every order $n\ge200$. At fixed order, double kites with clique sizes at least seven have pairwise distinct gaps, and the minimizing size is unique for $n\ge100$. Known structural results imply uniqueness among trees for $n\ge200$ and among connected graphs for all sufficiently large orders.
+
+{\small\textit{Keywords.} Adjacency spectral gap, Galois conjugation, line graph, signed graph, double comet, double kite.}
+
 \section{Introduction}\label{sec:intro}
 For a finite simple connected graph $X$ on at least two vertices let
 \[
@@ -103,9 +126,18 @@ At fixed $n$, the numbers $g(\DK(r,n-2r))$ are pairwise distinct for $7\le r\le\
 The structural theorems enter only in the final assertion of each result. The threshold 100 concerns the double-kite family. Section~\ref{sec:cy} uses 17 fixed rational thresholds for uniqueness, gives an exact selector and proves a stronger separation result. Neither proof requires a census.
 
 \subsection{The role of conjugation}
-An equality $x-y=x'-y'$ of algebraic numbers is preserved under every automorphism of a common splitting field. Girstmair \cite{Gir} studies the permutation action and point stabilizers of roots. Dubickas, Hare and Jankauskas \cite{DHJ} classify a four-term equality among the conjugates of a Pisot number. For graph spectra, Godsil \cite[Theorem 5.5]{God} uses the Galois action on eigenvalue differences, and Kempton, Lippner and Yau \cite[Lemma 3.2]{KLY} apply field traces to relations between reflection modes. McKee and Smyth \cite{MS} relate exceptional graph eigenvalues to reciprocal polynomials.
+An equality $x-y=x'-y'$ of algebraic numbers is preserved under every automorphism of a common splitting field. Girstmair \cite{Gir} studies the permutation action and point stabilizers of roots. Dubickas, Hare and Jankauskas \cite{DHJ} analyze a four-term equality among the conjugates of a Pisot number. For graph spectra, Godsil \cite[Theorem 5.5]{God} uses the Galois action on eigenvalue differences, and Kempton, Lippner and Yau \cite[Lemma 3.2]{KLY} apply field traces to relations between reflection modes. McKee and Smyth \cite{MS} relate exceptional graph eigenvalues to reciprocal polynomials.
 
 Here we use the individual values of the conjugated gap to compare pairs, even when their entries need not be conjugate to each other. Our first criterion recovers how translated pairs intersect, up to a two-to-one ambiguity. It replaces the separate parity and factorization cases of an earlier double-comet proof \cite{Perry} and distinguishes nonconsecutive parameters. Our second criterion identifies automorphisms fixing exactly one member of an ordered pair.
+
+\subsection{Related work and priority}\label{sec:related}
+Graphs built from conjugates appear in Dubickas \cite{Dub02}, where the proof of Theorem~3 labels edges between conjugates of one number by conjugate sums and counts incidences to constrain degrees, and in Baron\.enas, Drungilas and Jankauskas \cite[Section~3]{BDJ}, who form a regular, vertex-transitive graph on the conjugates from zero-sum triples. Both start from an additive relation on a single known conjugate set. Theorem~\ref{th:reconstruction} instead compares two pairs that need not be conjugate to each other and infers which translates intersect from the action on one difference and separation bounds alone. The four-conjugate analysis of \cite{DHJ} does not apply directly: in a strict comparison $x<x'$, condition (ii) below excludes $x'$ from the conjugates of $x$ and $y$.
+
+Which numbers are differences is a separate question. Dubickas and Smyth \cite[Theorem~2.1]{DS} characterize the differences of two conjugates by a vanishing cyclic sum. Bertin and Za\"imi \cite{BZ} show that the differences of Pisot numbers generating a real number field $K$ are exactly the algebraic integers of $K$ whose images under the other embeddings have modulus below~2. Dubickas proved that every Salem number $\alpha$ is a difference of two Pisot numbers \cite{Dub23}, via Pisot pairs $\alpha^{2m-1}-\alpha^m+\alpha$, $\alpha^{2m-1}-\alpha^m$ of the same degree for infinitely many $m$, and characterized the differences of two Pisot numbers in several cases \cite{Dub24}. For large admissible $m$, two such pairs with the same $\alpha$ satisfy the hypotheses of Theorem~\ref{th:reconstruction} with $B=1$ and give case (a) with both orbit graphs matchings, since the other conjugates of a Pisot number lie in the unit disc. They leave the general comparison open.
+
+On the graph side, Cuypers \cite{Cu} extends Whitney's theorem to multigraphs. For the line graph in which two edges are adjacent when they share at least one vertex, graph theory alone permits a star with $m$ edges to correspond two-to-one to a star with $2m$ edges, preserving disjointness; the arithmetic bound \eqref{eq:largecenter} in the proof below excludes this for every $m\ge2$. The signs used in Section~\ref{sec:signs} are those of a signed line graph in the incidence convention of Stani\'c \cite[p.~424]{St25}, and signed line graphs of switching classes go back to Zaslavsky \cite{Z84}. The graph-theoretic sign rule is established; the new step is to read those signs from conjugates of a difference.
+
+We located no equivalent of Theorem~\ref{th:reconstruction} or Theorem~\ref{th:equivariant}. For \cite{Dub24} we read the abstract and the list of its theorems and lemmas in the author's 2024 conference summary, not the full text, so intermediate results there are not ruled out. Priority is therefore provisional.
 
 \section{Recovering information from a difference}\label{sec:criteria}
 Let $L\subset\mathbb C$ be a finite Galois extension of $\Q$ containing the numbers under comparison and write $G=\Gal(L/\Q)$. Moduli and real parts are taken after applying the automorphism, in the displayed embedding of $L$. A conjugate is called large if its modulus exceeds a specified bound $B>0$.
@@ -126,7 +158,6 @@ For $g=x-y$ we impose three conditions.
 \end{enumerate}
 If $g>2B$ then (iii) is automatic. For $g\le2B$ the bound $g<y-B$ follows from $y>3B$.
 
-\newpage
 \begin{theorem}[Reconstruction from a difference]\label{th:reconstruction}
 Suppose $(x,y)$ and $(x',y')$ satisfy \textup{(i)--(iii)} for the same $B$, with $x-y=x'-y'$ and $x\le x'$. Write $S'=\{(x')^2,(y')^2\}$. Exactly one of the following holds.
 \begin{enumerate}[label=\textup{(\alph*)}]
@@ -135,6 +166,8 @@ Suppose $(x,y)$ and $(x',y')$ satisfy \textup{(i)--(iii)} for the same $B$, with
 \end{enumerate}
 In particular $|V_{S'}|/|V_S|$ equals $1$ or $3/2$.
 \end{theorem}
+In case (a) the vertex isomorphism can be chosen $G$-equivariant whenever $\Gamma_S$ is not a matching, and an equivariant choice can fail for matchings (Theorem~\ref{th:equivariant} and Example~\ref{ex:isolated}).
+
 
 \begin{proof}
 Assume $x<x'$, as identical pairs give (a). Put $N(\sigma)=|S\cap\sigma S|$ and $u=|\sigma g|$. By (ii), $N(\sigma)$ counts the large entries of $(\sigma x,\sigma y)$. The two squares remain distinct, so we have
@@ -172,7 +205,7 @@ If an edge $\tau S$ were adjacent to $S$ in the line graph, the four distinct ed
 $S',\rho S',\tau S',\tau\rho S'$ would be pairwise intersecting. Four such edges in a simple graph have a common vertex, since three forming a triangle admit no fourth edge meeting all three. That vertex must be $a^2$. Hence $|\tau g|\ge a-B>x+B$, contradicting $N(\tau)=1$. By edge transitivity $\Gamma_S$ is a matching. Each fiber consists of two intersecting edges, disjoint from all other fibers. This proves (b).
 
 \emph{When the edge map is bijective.}
-If $H=H'$, the map $\pi$ is an isomorphism of line graphs by \eqref{eq:gram}.
+If $H=H'$, the map $\pi$ is an isomorphism of line graphs by \eqref{eq:gram}. Section~\ref{sec:signs} gives a second argument from this point.
 By Whitney's line-graph theorem \cite{Whitney}, connected graphs with isomorphic line graphs are isomorphic apart from the triangle and the claw $K_{1,3}$. Apply this to corresponding components, which all contain edges. Edge transitivity makes the components of each graph mutually isomorphic. The only remaining possibility is that the component containing $S$ is a triangle and the component containing $S'$ is a claw, after interchanging the pairs if needed.
 
 The setwise stabilizer of the triangle is transitive on its three edges. Indeed an element sending one of its edges to another must preserve their component. The induced permutation group contains a 3-cycle. Choose such an element $c$, replacing it by its inverse if necessary, with $c(x^2)=y^2$. By equivariance $c$ cycles the three edges of the corresponding claw.
@@ -225,8 +258,74 @@ For a sequence of pairs satisfying \textup{(i)--(iii)} with a common $B$, if the
 \end{corollary}
 This follows from Theorem~\ref{th:reconstruction} in a common splitting field of each pair of candidates.
 
+\subsection{Signs of incidence and a second proof of case (a)}\label{sec:signs}
+The bijective case can be settled without Whitney's theorem by reading signs directly from the conjugated difference. This yields a stronger, equivariant form. Keep the hypotheses of Theorem~\ref{th:reconstruction} and assume $H=H'$. Choose representatives $\sigma_1,\dots,\sigma_m$ of the cosets $\sigma H$ and use the same ones for both pairs, so that
+\[
+ e_i=\sigma_iS,\qquad e_i'=\sigma_iS',\qquad \pi(e_i')=e_i .
+\]
+Mark the endpoints of $e_i$ by $\mu_i(\sigma_i(x^2))=+1$ and $\mu_i(\sigma_i(y^2))=-1$, and define $\mu_i'$ on $e_i'$ in the same way. For distinct intersecting edges $e_i,e_j$ put
+\[
+ T(i,j)=\sgn\Re(\sigma_i^{-1}\sigma_j\,g)\cdot\sgn\Re(\sigma_j^{-1}\sigma_i\,g).
+\]
+This number depends only on $g$ and the representatives, so it is the same for both pairs. By \eqref{eq:gram}, $e_i$ and $e_j$ intersect exactly when $e_i'$ and $e_j'$ do.
 
-\newpage
+\begin{lemma}[Signs of incidence]\label{lem:signs}
+Let $e_i\ne e_j$ meet in the vertex $w$, and let $e_i'\cap e_j'=\{w'\}$. Then both real parts in $T(i,j)$ are nonzero and
+\[
+ T(i,j)=\mu_i(w)\mu_j(w)=\mu_i'(w')\mu_j'(w').
+\]
+\end{lemma}
+\begin{proof}
+Write $w=\sigma_i(a_i^2)=\sigma_j(a_j^2)$ with $a_i,a_j\in\{x,y\}$. Then $\sigma_ja_j=\delta\sigma_ia_i$ for some $\delta=\pm1$, since the two numbers have the same square. Let $b_j$ be the other entry of the pair. The square of $\sigma_i^{-1}\sigma_jb_j$ is not in $S$, since otherwise $\sigma_i^{-1}\sigma_jS=S$ and the edges would coincide. By (ii) its modulus is at most $B$. Since $g=x-y$, the entry $a_j$ enters $g$ with sign $\mu_j(w)$, and therefore
+\[
+ \sigma_i^{-1}\sigma_j\,g=\delta\mu_j(w)\,a_i+\xi,\qquad |\xi|\le B<3B<a_i .
+\]
+Hence $\Re(\sigma_i^{-1}\sigma_jg)$ is nonzero with sign $\delta\mu_j(w)$, even when $\xi$ is not real. Interchanging $i$ and $j$ replaces $\delta$ by $\delta^{-1}=\delta$ and gives the sign $\delta\mu_i(w)$. The product is $\mu_i(w)\mu_j(w)$. The same argument applies to the primed pair, which satisfies (i) and (ii) with the same $B$, and $T(i,j)$ is unchanged.
+\end{proof}
+
+Changing the representative of one coset may reverse both marks on that edge and the sign of every $T$ involving it, but no product of $T$ around a cycle of intersecting edges. For three pairwise intersecting distinct edges put
+\[
+ P(i,j,k)=T(i,j)\,T(j,k)\,T(k,i).
+\]
+
+\begin{corollary}[Triangle or star]\label{cor:triple}
+Let $e_i,e_j,e_k$ be distinct and pairwise intersecting. Then $P(i,j,k)=+1$ if the three edges share a vertex and $P(i,j,k)=-1$ if they form a triangle. In particular $e_i,e_j,e_k$ share a vertex if and only if $e_i',e_j',e_k'$ do.
+\end{corollary}
+\begin{proof}
+Three pairwise intersecting edges of a simple graph either share a vertex or form a triangle. With a common vertex $w$, Lemma~\ref{lem:signs} gives $P=\mu_i(w)^2\mu_j(w)^2\mu_k(w)^2=1$. For a triangle with $e_i\cap e_j=\{v\}$, $e_j\cap e_k=\{t\}$ and $e_k\cap e_i=\{u\}$, regroup the six marks by edge:
+\[
+ P=\big(\mu_i(u)\mu_i(v)\big)\big(\mu_j(v)\mu_j(t)\big)\big(\mu_k(t)\mu_k(u)\big)=(-1)^3=-1,
+\]
+since the two endpoints of each edge carry opposite marks. The same values hold for the primed edges, which are also pairwise intersecting.
+\end{proof}
+
+In signed-graph language, the marks form an incidence orientation $\eta(v,e)=\mu(v)$ of $\Gamma_S$ with all edges positive in the convention $\eta(u,uv)\eta(v,uv)=-1$ of \cite[p.~424]{St25}. Lemma~\ref{lem:signs} says that $T(i,j)$ is the entry $\eta(w,e_i)\eta(w,e_j)$ of $B^{\mathsf T}B$ for the incidence matrix $B$, that is, the sign of the corresponding edge of the signed line graph. Corollary~\ref{cor:triple} is the familiar balance of triangles coming from stars and imbalance of triangles coming from triangles \cite{Z84}. What is new is that these signs are recovered from the conjugates of one difference.
+
+\begin{theorem}[Equivariant reconstruction]\label{th:equivariant}
+Under the hypotheses of Theorem~\ref{th:reconstruction}, suppose $H=H'$ and that $\Gamma_S$ has a vertex of degree at least two. Then there is exactly one bijection $\varphi:V_S\to V_{S'}$ with $\varphi(e_i)=e_i'$ for every $i$, and it is $G$-equivariant. In particular $\Gamma_S$ and $\Gamma_{S'}$ are $G$-equivariantly isomorphic.
+\end{theorem}
+\begin{proof}
+By edge transitivity every edge of $\Gamma_S$ has an endpoint of degree at least two, so $\Gamma_S$ has no isolated edge. The line graphs are isomorphic, so $\Gamma_{S'}$ is not a matching either and has no isolated edge. Let $V_2\subseteq V_S$ and $V_2'\subseteq V_{S'}$ be the vertices of degree at least two.
+
+For $w\in V_2$ choose distinct edges $e_i,e_j$ through $w$ and let $\varphi(w)$ be the common vertex of $e_i'$ and $e_j'$, which exists by \eqref{eq:gram} and is unique because distinct edges of a simple graph share at most one vertex. If $e_k$ is a third edge through $w$, then $P(i,j,k)=1$ and Corollary~\ref{cor:triple} shows that $e_i',e_j',e_k'$ share a vertex, necessarily $\varphi(w)$. Thus every $e_k'$ with $w\in e_k$ passes through $\varphi(w)$, and $\varphi(w)$ does not depend on the chosen pair. In particular $\varphi(w)\in V_2'$. The same construction with the roles exchanged gives $\psi:V_2'\to V_2$, and $\psi\varphi$, $\varphi\psi$ are identities, since $\psi(\varphi(w))$ is the common vertex of $e_i$ and $e_j$. Hence $w\in e_k$ if and only if $\varphi(w)\in e_k'$, for $w\in V_2$.
+
+Every remaining vertex $u$ is a leaf on a unique edge $e_i$, whose other endpoint $w$ lies in $V_2$. Let $\varphi(u)$ be the endpoint of $e_i'$ other than $\varphi(w)$. It is a leaf, since otherwise $\psi(\varphi(u))$ would be an endpoint of $e_i$ in $V_2$ different from $w$. Distinct leaves lie on distinct edges and go to distinct leaves, and the inverse construction shows that every leaf of $\Gamma_{S'}$ is reached. This gives the bijection with $\varphi(e_i)=e_i'$. It is unique, because a vertex of degree at least two must go to the common vertex of the images of two of its edges, and then a leaf must go to the remaining endpoint of the image of its edge.
+
+For $\tau\in G$ and each $i$, choose $k$ with $\tau\sigma_iH=\sigma_kH$. Since $H=H'$, also $\tau e_i'=e_k'$. Thus $\tau^{-1}\varphi\tau$ is another bijection sending each $e_i$ to $e_i'$, and uniqueness gives $\tau^{-1}\varphi\tau=\varphi$.
+\end{proof}
+
+The argument gives case (a) of Theorem~\ref{th:reconstruction} without Whitney's theorem: when $\Gamma_S$ is a matching, so is $\Gamma_{S'}$, with the same number of edges. The qualification in Theorem~\ref{th:equivariant} cannot be removed.
+
+\begin{example}[An isolated edge]\label{ex:isolated}
+Take $B=1$, $L=\Q(\sqrt{101})$ and the pairs
+\[
+ (x,y)=(5,4),\qquad (x',y')=\Big(\tfrac{\sqrt{101}+1}{2},\tfrac{\sqrt{101}-1}{2}\Big).
+\]
+Both have difference $1$, and $5<x'$. They satisfy (i), and (ii) holds because the nonidentity automorphism $s$ sends $x'\mapsto-y'$ and $y'\mapsto-x'$. Condition (iii) is vacuous since no image of either pair has both entries of modulus at most one. Here $H=H'=G$ and each orbit graph is a single edge, so case (a) holds. But $s$ fixes $25$ and $16$ and exchanges $(x')^2$ and $(y')^2$. An equivariant bijection would send the fixed vertex $25$ to a vertex fixed by $s$, and there is none.
+\end{example}
+
+
+
 \subsection{One-sided outliers}
 With one large conjugate per number, a signed test works without condition (iii).
 
@@ -481,7 +580,6 @@ Check $10000Pq^j>10001Dt^j$ and $10000Pq^{j+1}<9999Dt^{j+1}$.\\
 Since $T_{q,t}$ decreases with its argument, these tests certify $|T_{q,t}(A)-1|>10^{-4}$ for every integer $A$. The error in the log ratio is at most $4n^{-6}$ by \eqref{eq:sharp}, excluding equality. This calculation ranges over fixed bases only and is independent of $n$.
 \end{proof}
 
-\newpage
 \section{Application II. Double kites}\label{sec:kite}
 For $\DK(r,s)$ put $w=r-2$. Here the negative spectrum is confined to the band. We can use the signs of the conjugates of the gap directly.
 
@@ -559,17 +657,14 @@ For $x\ge14$, $K'(x)=-[(xI-A_s)^{-2}]_{11}<0$, so $Q'(x)\ge1$. Also $P_0=1,\ P_1
 At $n=100$ we have $13^{70}>100\cdot99\max(5^{98},6^{90})$. At each subsequent step the left side of the corresponding inequality grows by a factor of 13 and the right by at most $6(n+1)/(n-1)<13$. Thus the comparator beats \eqref{eq:kitebound}. The minimizing clique size is at least seven and is unique by Proposition~\ref{prop:kite}. The final assertion follows from \cite[Theorem 1.1]{LTW} for all sufficiently large $n$.
 \end{proof}
 
-\newpage
 \section{Scope of the method}\label{sec:end}
 The two applications use different information from the same equality. For the comets, the number of distinct nonzero squares in the compressed spectrum records the path length up to parity, and the order fixes that parity. For the kites, the signed difference recovers a degree or a normalized trace, either of which determines the clique size. Neither calculation requires finding the Galois group of a particular polynomial.
 
 Two natural questions remain. Do distinct nonpath double comets of one order always have distinct gaps outside the range of Corollary~\ref{cor:full}? Can the sign of $S_q(A)-1$ always decide the minimizing parameter without the final root comparison? The proof ensures termination of the root comparison and leaves a uniform rounding rule open. The threshold $100$ in Theorem~\ref{th:kite} does not supply a structural threshold for general connected graphs.
 
-\medskip
-\noindent\textbf{Reproducibility.} The supplement contains \texttt{paper\_check.py} for the fixed inequalities, including the $2\,890$ threshold pairs in Corollary~\ref{cor:full}, and the algebra in \eqref{eq:endpoint}, and \texttt{optimal\_leaves.py} with tests for the exact selector. These checks use integer and rational arithmetic. The proofs are independent of any enumeration of orders.
+\lab{Reproducibility.}The supplement contains \texttt{paper\_check.py} for the fixed inequalities, including the $2\,890$ threshold pairs in Corollary~\ref{cor:full}, and the algebra in \eqref{eq:endpoint}, and \texttt{optimal\_leaves.py} with tests for the exact selector. The folder \texttt{checks/theorem-2-1} holds independent finite tests of Theorem~\ref{th:reconstruction} at $B=1$: $1\,975\,798$ exact comparisons of distinct admissible pairs with equal gaps in five real biquadratic fields, a cyclic cubic field and a dihedral quartic field, including $17\,301$ comparisons with nonreal conjugates of the gap and $15\,832$ instances of case (b), with no failure. They also test the sign identity of Lemma~\ref{lem:signs} on every pair of distinct incident edges in the real fields, and check Examples~\ref{ex:range} and~\ref{ex:isolated} exactly. These checks use integer and rational arithmetic. They are finite tests, and the proofs are independent of any enumeration.
 
-\smallskip
-\noindent\textbf{Preparation.} AI assistance was used in developing the arguments, preparing the manuscript, checking the proofs and writing the accompanying code. This draft awaits independent expert review.
+\lab{Preparation.} AI assistance was used in developing the arguments, preparing the manuscript, checking the proofs and writing the accompanying code. This draft awaits independent expert review.
 
 \begingroup
 \small
@@ -578,9 +673,31 @@ Two natural questions remain. Do distinct nonpath double comets of one order alw
 \bibitem{CCZ} D. Cai, Z. Chen and X.-D. Zhang.
 A finite threshold for the double-comet conjecture.
 Preprint (2026), \arx{2610.02913}.
+\bibitem{BDJ} \v{Z}. Baron\.enas, P. Drungilas and J. Jankauskas.
+No three algebraic conjugates of degree sixteen sum to zero.
+Preprint (2026), \arx{2606.06222}.
+\bibitem{BZ} M. J. Bertin and T. Za\"imi.
+A characterization of the distances between Pisot numbers generating the same number field.
+Preprint (2025), \arx{2503.21028}.
+\bibitem{Cu} H. Cuypers.
+Whitney's theorem for line graphs of multi-graphs.
+Preprint (2021), \arx{2105.08610}.
 \bibitem{DHJ} A. Dubickas, K. G. Hare and J. Jankauskas.
-There are no two non-real conjugates of a Pisot number with the same imaginary part.
-\arx{1410.1600} (2014).
+No two non-real conjugates of a Pisot number have the same imaginary part.
+\emph{Math. Comp.} \textbf{86} (2017), 935--950. \doi{10.1090/mcom/3103}.
+\bibitem{Dub02} A. Dubickas.
+On the degree of a linear form in conjugates of an algebraic number.
+\emph{Illinois J. Math.} \textbf{46} (2002), 571--585.
+\href{https://projecteuclid.org/euclid.ijm/1258136212}{projecteuclid.org/euclid.ijm/1258136212}.
+\bibitem{Dub23} A. Dubickas.
+Every Salem number is a difference of two Pisot numbers.
+\emph{Proc. Edinb. Math. Soc.} \textbf{66} (2023), 862--867. \doi{10.1017/S0013091523000433}.
+\bibitem{Dub24} A. Dubickas.
+Numbers expressible as a difference of two Pisot numbers.
+\emph{Acta Math. Hungar.} \textbf{172} (2024), 346--358. \doi{10.1007/s10474-024-01410-5}.
+\bibitem{DS} A. Dubickas and C. J. Smyth.
+Variations on the theme of Hilbert's Theorem 90.
+\emph{Glasg. Math. J.} \textbf{44} (2002), 435--441. \doi{10.1017/S0017089502030082}.
 \bibitem{Gir} K. Girstmair.
 The Galois relation $x_1=x_2+x_3$ and Fermat over finite fields.
 \emph{Acta Arith.} \textbf{124} (2006), 357--370. \doi{10.4064/aa124-4-4}.
@@ -599,6 +716,9 @@ Preprint (2026), \arx{2609.37774}.
 \bibitem{MS} J. McKee and C. Smyth.
 Salem numbers, Pisot numbers, Mahler measure and graphs.
 \emph{Experiment. Math.} \textbf{14} (2005), 211--229. \doi{10.1080/10586458.2005.10128915}.
+\bibitem{PerryDC} N. Perry.
+The double-comet conjecture for trees.
+Research note, Zenodo (2026). \doi{10.5281/zenodo.25137792}.
 \bibitem{Perry} N. Perry.
 \repo{Uniqueness of the minimum-gap double comet}.
 Research note, \texttt{luckyseoul/double-comet}, revision \texttt{003a858} (2026).
@@ -606,10 +726,16 @@ Research note, \texttt{luckyseoul/double-comet}, revision \texttt{003a858} (2026
 Graphs with small spectral gap.
 \emph{Electron. J. Linear Algebra} \textbf{26} (2013), 417--432.
 \doi{10.13001/1081-3810.1662}.
+\bibitem{St25} Z. Stani\'c.
+Recognizing signed line graphs with a single root.
+\emph{Appl. Anal. Discrete Math.} \textbf{19} (2025), 422--434. \doi{10.2298/AADM250525019S}.
 \bibitem{Whitney} H. Whitney.
 Congruent graphs and the connectivity of graphs.
 \emph{Amer. J. Math.} \textbf{54} (1932), 150--168.
 \doi{10.2307/2371086}.
+\bibitem{Z84} T. Zaslavsky.
+Line graphs of switching classes.
+In \emph{Report of the XVIIIth O.S.U. Denison Maths Conference} (Granville, Ohio, 1984), 2--4.
 \end{thebibliography}
 \endgroup
 \end{document}
