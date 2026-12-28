@@ -22,7 +22,7 @@ pdfauthor={Nicholas Perry},pdfsubject={Spectral graph theory, Galois conjugation
 \linespread{0.985}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Galois spectral gaps}\quad Minimum adjacency gaps}}
-\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 27 December 2026}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 28 December 2026}}
 \fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
 \fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
@@ -76,7 +76,7 @@ Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006
 
 \lab{Prior work.}This paper completes earlier work. The structural theorems are due to Cai, Chen and Zhang~\cite{CCZ} for trees and to Liu, Tait and Wang~\cite{LTW} for connected graphs, answering conjectures of Jovovi\'c, Koledin and Stani\'c~\cite{JKS} and of Stani\'c~\cite{St}; the question of the optimal parameter was raised in~\cite[Section~7]{CCZ}. The reconstruction step rests on Whitney's line-graph theorem~\cite{Whitney}, and its second proof uses the signed line-graph conventions of Zaslavsky~\cite{Z84} and Stani\'c~\cite{St25}. Differences of conjugates and of Pisot numbers were studied by Dubickas and Smyth~\cite{DS}, Dubickas~\cite{Dub02,Dub23,Dub24}, Dubickas, Hare and Jankauskas~\cite{DHJ} and Bertin and Za\"imi~\cite{BZ}. The double-comet case extends the author's earlier notes~\cite{PerryDC,Perry}.
 
-\lab{Abstract.}We study what a difference $g=x-y$ reveals about two real algebraic numbers with few conjugates of large modulus. Under explicit separation hypotheses, the orbit graph of $\{x^2,y^2\}$ is determined up to isomorphism with one sharp exception. A second argument reads signs of incidence directly from the conjugates of $g$. A product of three such signs separates Whitney's triangle from the claw, and the reconstruction becomes Galois-equivariant on every orbit graph that is not a matching; an explicit quadratic example shows that the qualification is necessary. As $x$ increases at fixed $g$, the vertex count cannot decrease. With just one large conjugate per number, a signed test recovers the two ordered stabilizers unless they coincide. Applied to adjacency eigenvalues, these results give a unique minimizing balanced double comet for every order $n\ge200$. At fixed order, double kites with clique sizes at least seven have pairwise distinct gaps, and the minimizing size is unique for $n\ge100$. Known structural results imply uniqueness among trees for $n\ge200$ and among connected graphs for all sufficiently large orders.
+\lab{Abstract.}We study what a difference $g=x-y$ reveals about two real algebraic numbers with few conjugates of large modulus. Under explicit separation hypotheses, the orbit graph of $\{x^2,y^2\}$ is determined up to isomorphism with one sharp exception. A second argument reads signs of incidence directly from the conjugates of $g$. A product of three such signs separates Whitney's triangle from the claw, and the reconstruction becomes Galois-equivariant on every orbit graph that is not a matching; an explicit quadratic example shows that the qualification is necessary. As $x$ increases at fixed $g$, the vertex count cannot decrease. With just one large conjugate per number, a signed test recovers the two ordered stabilizers unless they coincide. Applied to adjacency eigenvalues, these results give a unique minimizing balanced double comet for every order $n\ge200$. A separate argument using Pad\'e approximation gives an exact integer comparison for every adjacent pair in the candidate interval. At fixed order, double kites with clique sizes at least seven have pairwise distinct gaps, and the minimizing size is unique for $n\ge100$. Known structural results imply uniqueness among trees for $n\ge200$ and among connected graphs for all sufficiently large orders.
 
 {\small\textit{Keywords.} Adjacency spectral gap, Galois conjugation, line graph, signed graph, double comet, double kite.}
 
@@ -123,7 +123,7 @@ For every $n\ge200$ there is exactly one integer $k$ minimizing $g(C(k,n-2k))$ o
 At fixed $n$, the numbers $g(\DK(r,n-2r))$ are pairwise distinct for $7\le r\le\lfloor n/2\rfloor$. For $n\ge100$ there is a unique minimizing $r$ over all $2\le r\le\lfloor n/2\rfloor$. Consequently the connected graph minimizing $g$ is unique up to isomorphism for all sufficiently large $n$.
 \end{theorem}
 
-The structural theorems enter only in the final assertion of each result. The threshold 100 concerns the double-kite family. Section~\ref{sec:cy} uses 17 fixed rational thresholds for uniqueness, gives an exact selector and proves a stronger separation result. Neither proof requires a census.
+The structural theorems enter only in the final assertion of each result. The threshold 100 concerns the double-kite family. Section~\ref{sec:cy} proves uniqueness for double comets by conjugation and 17 fixed rational thresholds, then separates all pairs in the candidate interval. Theorem~\ref{th:rounding} gives a second way to exclude adjacent ties. It determines the direction of every adjacent comparison by integer arithmetic, so binary search finds the minimizing $k$ without computing eigenvalues.
 
 \subsection{The role of conjugation}
 An equality $x-y=x'-y'$ of algebraic numbers is preserved under every automorphism of a common splitting field. Girstmair \cite{Gir} studies the permutation action and point stabilizers of roots. Dubickas, Hare and Jankauskas \cite{DHJ} analyze a four-term equality among the conjugates of a Pisot number. For graph spectra, Godsil \cite[Theorem 5.5]{God} uses the Galois action on eigenvalue differences, and Kempton, Lippner and Yau \cite[Lemma 3.2]{KLY} apply field traces to relations between reflection modes. McKee and Smyth \cite{MS} relate exceptional graph eigenvalues to reciprocal polynomials.
@@ -535,19 +535,8 @@ The count strictly decreases with $t$, as required.
 A tie would occur at consecutive parameters in $\inv$. For the smaller parameter at most 33 this was excluded by \eqref{eq:stepbound} and the threshold table. Otherwise Proposition~\ref{prop:strong} applies. This proves uniqueness in the family. Every minimum-gap tree in the stated range belongs to the family by \cite[Theorem 1.2]{CCZ}.
 \end{proof}
 
-\subsection{An exact selector}
-Use binary search on $\inv$ using the sign of $S_q(A)-1$ whenever $|S_q(A)-1|>8n^{-6}$. This sign is correct by \eqref{eq:stepbound} since $e^{4n^{-6}}-1<8n^{-6}$. At most one comparison can fail this test. Indeed the successive values of $\log S_q(n-2q-4)$ increase by more than $2/n$ by the second difference estimate for $f$, while an ambiguous value has modulus at most $16n^{-6}$ on the log scale. If encountered, all earlier steps decrease the gap and all later steps increase it. Only $q$ and $q+1$ can then minimize it.
-
-For that comparison enclose each pair of roots using Lemma~\ref{lem:estimate} and refine on dyadic grids. At a nonintegral rational probe $a/b$ the leading determinants of $b((a/b)I-J)$ satisfy
-\[
- D_0=1,\quad D_1=a,\qquad D_{j+1}=aD_j-b^2 w_j^2 D_{j-1},
-\]
-where $w_j$ is the $j$th edge weight of $J$. None vanishes because each unscaled leading characteristic polynomial is monic integral by the recurrence. The number of sign changes counts eigenvalues above the probe by symmetric elimination, whose pivots are $D_j/D_{j-1}$. Subtracting the resulting root intervals gives two gap intervals which eventually separate by uniqueness. The returned number of leaves per hub is one more than the winning parameter.
-
-In the supplied algorithm the grid denominator $b$ starts at least as large as $2^{15}q^{A/2}$. Rounding $bF(q)$ down and taking a radius of $2\lfloor b q^{-A/2}\rfloor+4$ grid steps puts every probe within $3q^{-A/2}$ of $F(q)$. This excludes integers. Indeed $F(q)^2=q+2+1/q$ is at distance at least $1/q$ from any integer, so $F(q)$ is at distance at least $1/[q(2F(q)+1)]>3q^{-A/2}$ from the nearest integer.
-
 \subsection{Separation on the full candidate interval}
-The next result is independent of the selector. It includes pairs far from the minimizing parameter and uses a larger, fixed set of rational inequalities.
+The next result includes pairs far from the minimizing parameter and uses a larger, fixed set of rational inequalities.
 
 \begin{corollary}\label{cor:full}
 For every $n\ge200$, the numbers $g_n(q)$ for $q\in\inv$ are pairwise distinct.
@@ -580,6 +569,138 @@ Check $10000Pq^j>10001Dt^j$ and $10000Pq^{j+1}<9999Dt^{j+1}$.\\
 Since $T_{q,t}$ decreases with its argument, these tests certify $|T_{q,t}(A)-1|>10^{-4}$ for every integer $A$. The error in the log ratio is at most $4n^{-6}$ by \eqref{eq:sharp}, excluding equality. This calculation ranges over fixed bases only and is independent of $n$.
 \end{proof}
 
+\subsection{Uniform rounding and the exact selector}\label{sec:rounding}
+The conjugation argument rules out equality even for widely separated parameters. To find the minimum we need only adjacent comparisons, but we also need their direction. We show that the leading approximation in \eqref{eq:interval} always gives the correct direction.
+
+\begin{theorem}[Uniform rounding]\label{th:rounding}
+For $n\ge200$ and $q,q+1\in\inv$, with $A=n-2q-4$ and $S_q(A)$ as in \eqref{eq:step},
+\[
+ \sgn\big(g_n(q+1)-g_n(q)\big)=\sgn\big(S_q(A)-1\big)\ne0.
+\]
+In particular, $g_n$ and $L_n$ have the same unique minimizer on $\inv$.
+\end{theorem}
+\begin{proof}
+The two reflection modes cancel the even powers of a common perturbation. This makes the relative error small enough to compare with a lower bound on $|S_q(A)-1|$ obtained from two consecutive Pad\'e approximants.
+
+\lab{Cancellation.}For any $q\in\inv$, set $r=q^{-(A+1)/2}$. Substitution of $y=q(1+t)$ in \eqref{eq:real} gives
+\[
+ t=s\phi(t),\qquad \phi(t)=(1+t-q^{-2})(1+t)^{-\nu},\qquad s=\pm r.
+\]
+Use the branches of the powers of $1+t$ that are positive at zero. Since $\nu<n/2$ and $(1-1/n)^n\ge1/4$ for $n\ge2$, on $|t|\le1/n$ we have
+\[
+ |\phi(t)|\le(1+1/n+q^{-2})(1-1/n)^{-n/2}<3.
+\]
+For $|s|\le1/(4n)$, Rouch\'e's theorem gives exactly one zero $t(s)$ of $t-s\phi(t)$ inside the circle, counted with multiplicity. Simplicity and uniqueness give a holomorphic branch by the implicit function theorem, real for real $s$ by conjugation. Since $A\ge100$ and $n\le2A$, we have $4nr\le8A\,17^{-A/2}<1/4$.
+
+Write $G(t)=F(q(1+t))$. At $s=\pm r$ the two real solutions have the sign of $s$ and satisfy $q(1+t)>1$. By \eqref{eq:real} and interlacing they give the two leading eigenvalues, so
+\[
+ g_n(q)=G(t(r))-G(t(-r)).
+\]
+In $G(t(s))-G(0)=\sum_{j\ge1}c_js^j$ the linear coefficient is
+$c_1=G'(0)\phi(0)=\sqrt q\,b(q)/2$, giving $2c_1r=L_n(q)$. On $|t|\le1/n$,
+\[
+ |G'(t)|\le\tfrac12\sqrt q\big((1-1/n)^{-1/2}+q^{-1}(1-1/n)^{-3/2}\big)<\sqrt q.
+\]
+Thus $|G(t(s))-G(0)|\le\sqrt q/n$ and Cauchy's estimate gives $|c_j|\le(\sqrt q/n)(4n)^j$. Summing the odd terms from $j=3$ onward and using $b(q)\ge b(17)$ gives
+\begin{equation}\label{eq:odd-error}
+ \left|\frac{g_n(q)}{L_n(q)}-1\right|
+ \le\frac{8}{b(q)}\frac{(4nr)^2}{1-(4nr)^2}
+ \le256n^2q^{-A-1}.
+\end{equation}
+
+\lab{Arithmetic separation.}We now prove for all integers $q\ge17$ and $A\ge100$ that
+\begin{equation}\label{eq:pade-sep}
+ |S_q(A)-1|>\frac{1}{16q^{11}}\left(\frac{4}{9\sqrt q}\right)^A.
+\end{equation}
+Put $x=1/q$, $T=(1+x)^A$, $U=q^{10}(q+2)^2$ and $V=(q+1)^6(q-1)^4$, so $S_q(A)=U/(VT)$. To separate $T$ from $U/V$, take $h=\lfloor A/2\rfloor$ and for $m=h,h+1$ define
+\[
+ Q_m(X)=\sum_{i=0}^m(-1)^i\binom{2m-i}{m}\binom{A-m+i-1}{i}X^i.
+\]
+Let $P_m$ be the truncation of $Q_m(X)(1+X)^A$ through degree $m$ and put $R_m=Q_m(X)(1+X)^A-P_m$. Both $P_m$ and $Q_m$ have integer coefficients.
+
+To see that $X^{2m+1}$ divides $R_m$, write $[u^m]$ for coefficient extraction. Modulo $X^{2m+1}$,
+\[
+ Q_m(X)\equiv [u^m](1+u)^{2m}\left(1+\frac{X}{1+u}\right)^{m-A}.
+\]
+Indeed the terms with $m<i\le2m$ contribute zero since $[u^m](1+u)^{2m-i}=0$. Multiplying by $(1+X)^A$, the expression on the right becomes
+\begin{align*}
+ &[u^m](1+u)^{A+m}(1+X+u)^{m-A}(1+X)^A\\
+ &\hspace{2em}=\sum_{j=0}^m\binom{A+m}{m-j}\binom{m-A}{j}(1+X)^{m-j},
+\end{align*}
+which has degree at most $m$, as required.
+
+The derivative $R_m^{(m+1)}$ has degree $A-1$ and is divisible by $X^m$ and $(1+X)^{A-m-1}$. Comparing leading coefficients gives
+\[
+ R_m^{(m+1)}(X)=(-1)^m\binom{A-1}{m}\frac{(A+m)!}{(A-1)!}
+ X^m(1+X)^{A-m-1}.
+\]
+In particular $[X^{2m+1}]R_m=(-1)^m\binom{A+m}{2m+1}\ne0$. Since the first $m+1$ Taylor coefficients of $R_m$ vanish, integrating back from zero gives
+\[
+ |R_m(x)|=\frac{1}{m!}\int_0^x(x-u)^m|R_m^{(m+1)}(u)|\,du
+ \le\binom{A+m}{2m+1}x^{2m+1}T.
+\]
+The derivative has constant sign on $(0,x)$, and replacing $(1+u)^{A-m-1}$ by $T$ bounds the integral by $T$ times the absolute value of the first nonzero term of $R_m(x)$.
+
+Using $\binom{A+m}{2m+1}\le2^{A+m}$, $V<2q^{10}$, $T\le(18/17)^A$ and $A/2-1\le m\le A/2+1$, we get
+\begin{equation}
+ Vq^m|R_m(x)|\le 4q^{10}(3/\sqrt q)^A<1/2.\label{eq:pade-tail}
+\end{equation}
+Here $2^{3/2}(18/17)<3$. The bound decreases in $q$ and $A$, and
+$4\cdot17^{10}(9/17)^{50}<1/2$. Also $\binom{2m-i}{m}\le4^m$, so the negative binomial series gives
+\begin{equation}
+ V T q^m |Q_m(x)|\le V T(4q)^m(1-x)^{-(A-m)}
+ \le8q^{11}(9\sqrt q/4)^A.\label{eq:pade-height}
+\end{equation}
+Here $T(1-x)^{-(A-m)}\le((1+x)/(1-x))^A\le(9/8)^A$.
+
+\Needspace{9\baselineskip}
+\lab{Nonvanishing.}Consider the determinant
+\[
+ P_h Q_{h+1}-P_{h+1} Q_h=R_{h+1} Q_h-R_h Q_{h+1}.
+\]
+The left side has degree at most $2h+1$. The right side has order exactly $2h+1$ at zero, since $Q_{h+1}(0)\ne0$. The determinant is therefore a nonzero monomial. At $x=1/q$ at least one of the two integers
+\[
+ D_m=q^m\big(VP_m(x)-UQ_m(x)\big),\qquad m\in\{h,h+1\},
+\]
+is nonzero. Integrality uses only $\deg P_m,\deg Q_m\le m$. For this choice of $m$,
+\[
+ 1\le|D_m|\le Vq^m|R_m(x)|+VTq^m|Q_m(x)|\,|S_q(A)-1|.
+\]
+Applying \eqref{eq:pade-tail} and \eqref{eq:pade-height} proves \eqref{eq:pade-sep}. This step treats odd and even $A$ alike.
+
+\lab{Comparison.}For $q,q+1\in\inv$, put $E=n^2q^{1-A}$. We claim that
+\[
+ |S_q(A)-1|>2^{18}E .
+\]
+Dividing $2^{18}E$ by the right side of \eqref{eq:pade-sep} and using $n\le2A$ gives at most
+\[
+ 2^{24} A^2q^{12}\left(\frac{9}{4\sqrt q}\right)^A
+ \le 2^{24}\cdot100^2\cdot17^{12}\left(\frac{81}{272}\right)^{50}<1/2.
+\]
+The exponent $12-A/2$ of $q$ is negative. The ratio for a unit increase in $A$ is at most $(101/100)^2\,9/(4\sqrt{17})<1$.
+
+At $q+1$ the path parameter is $A-2$. Thus \eqref{eq:odd-error} bounds both relative errors by
+$\rho=256E<1/4$, since $E\le4A^2 17^{1-A}$ for $A\ge100$. Write $g_n(i)=L_n(i)(1+\delta_i)$. Then
+\[
+ \left(\frac{g_n(q+1)}{g_n(q)}\right)^2
+ =\frac{S_q(A)}{B},\qquad
+ B=\left(\frac{1+\delta_q}{1+\delta_{q+1}}\right)^2,\qquad
+ |B-1|\le\frac{4\rho}{(1-\rho)^2}\le2048E.
+\]
+Since $|\log(1+\delta_i)|\le2\rho$, this also sharpens \eqref{eq:stepbound} to
+\[
+ \left|2\log\frac{g_n(q+1)}{g_n(q)}-\log S_q(A)\right|\le2048n^2q^{1-A}.
+\]
+Finally $|B-1|<|S_q(A)-1|$, so $S_q(A)-B$ and $S_q(A)-1$ have the same strict sign. This proves the comparison. Strict discrete convexity of $\log g_n$ on $\inv$ gives the assertion about the minimizer.
+\end{proof}
+
+\lab{Integer selector.}By Lemma~\ref{lem:local}, start with the integer interval $[17,\lfloor n/4\rfloor-2]$. While it contains more than one integer, take its lower midpoint $q$, set $A=n-2q-4$ and compare
+\[
+ q^{A+10}(q+2)^2\qquad\text{and}\qquad(q+1)^{A+6}(q-1)^4 .
+\]
+If the left side is smaller, retain the part starting at $q+1$. Otherwise retain the part ending at $q$. By Theorem~\ref{th:rounding} and discrete convexity, each step retains the minimizer. Return $k=q+1$ for the sole remaining $q$. The search uses $O(\log n)$ integer comparisons and requires neither the threshold table nor any eigenvalue calculation.
+
+\Needspace{14\baselineskip}
 \section{Application II. Double kites}\label{sec:kite}
 For $\DK(r,s)$ put $w=r-2$. Here the negative spectrum is confined to the band. We can use the signs of the conjugates of the gap directly.
 
@@ -657,18 +778,22 @@ For $x\ge14$, $K'(x)=-[(xI-A_s)^{-2}]_{11}<0$, so $Q'(x)\ge1$. Also $P_0=1,\ P_1
 At $n=100$ we have $13^{70}>100\cdot99\max(5^{98},6^{90})$. At each subsequent step the left side of the corresponding inequality grows by a factor of 13 and the right by at most $6(n+1)/(n-1)<13$. Thus the comparator beats \eqref{eq:kitebound}. The minimizing clique size is at least seven and is unique by Proposition~\ref{prop:kite}. The final assertion follows from \cite[Theorem 1.1]{LTW} for all sufficiently large $n$.
 \end{proof}
 
+\Needspace{10\baselineskip}
 \section{Scope of the method}\label{sec:end}
 The two applications use different information from the same equality. For the comets, the number of distinct nonzero squares in the compressed spectrum records the path length up to parity, and the order fixes that parity. For the kites, the signed difference recovers a degree or a normalized trace, either of which determines the clique size. Neither calculation requires finding the Galois group of a particular polynomial.
 
-Two natural questions remain. Do distinct nonpath double comets of one order always have distinct gaps outside the range of Corollary~\ref{cor:full}? Can the sign of $S_q(A)-1$ always decide the minimizing parameter without the final root comparison? The proof ensures termination of the root comparison and leaves a uniform rounding rule open. The threshold $100$ in Theorem~\ref{th:kite} does not supply a structural threshold for general connected graphs.
+Theorem~\ref{th:rounding} settles the adjacent comparisons needed for the minimum. It remains open whether distinct nonpath double comets of one order always have distinct gaps outside the range of Corollary~\ref{cor:full}. The threshold $100$ in Theorem~\ref{th:kite} does not supply a structural threshold for general connected graphs.
 
-\lab{Reproducibility.}The supplement contains \texttt{paper\_check.py} for the fixed inequalities, including the $2\,890$ threshold pairs in Corollary~\ref{cor:full}, and the algebra in \eqref{eq:endpoint}, and \texttt{optimal\_leaves.py} with tests for the exact selector. The folder \texttt{checks/theorem-2-1} holds independent finite tests of Theorem~\ref{th:reconstruction} at $B=1$: $1\,975\,798$ exact comparisons of distinct admissible pairs with equal gaps in five real biquadratic fields, a cyclic cubic field and a dihedral quartic field, including $17\,301$ comparisons with nonreal conjugates of the gap and $15\,832$ instances of case (b), with no failure. They also test the sign identity of Lemma~\ref{lem:signs} on every pair of distinct incident edges in the real fields, and check Examples~\ref{ex:range} and~\ref{ex:isolated} exactly. These checks use integer and rational arithmetic. They are finite tests, and the proofs are independent of any enumeration.
+\lab{Reproducibility.}The program \texttt{paper\_check.py} verifies \eqref{eq:endpoint} and the fixed inequalities, including the $2\,890$ pairs in Corollary~\ref{cor:full} and the constants in Theorem~\ref{th:rounding}. It also tests the Pad\'e identities at selected degrees. The program \texttt{optimal\_leaves.py} implements the integer selector. As an independent check, \texttt{test\_selector.py} uses tridiagonal inertia to certify selected gap comparisons.
+
+The folder \texttt{checks/theorem-2-1} holds independent finite tests of Theorem~\ref{th:reconstruction} at $B=1$: $1\,975\,798$ exact comparisons of distinct admissible pairs with equal gaps in five real biquadratic fields, a cyclic cubic field and a dihedral quartic field, including $17\,301$ comparisons with nonreal conjugates of the gap and $15\,832$ instances of case (b), with no failure. They also test the sign identity of Lemma~\ref{lem:signs} on every pair of distinct incident edges in the real fields, and check Examples~\ref{ex:range} and~\ref{ex:isolated} exactly. These checks use integer and rational arithmetic. They are finite tests, and the proofs are independent of any enumeration.
 
 \lab{Preparation.} AI assistance was used in developing the arguments, preparing the manuscript, checking the proofs and writing the accompanying code. This draft awaits independent expert review.
 
 \begingroup
 \small
 \begin{thebibliography}{99}
+\raggedright
 \setlength{\itemsep}{4pt}
 \bibitem{CCZ} D. Cai, Z. Chen and X.-D. Zhang.
 A finite threshold for the double-comet conjecture.

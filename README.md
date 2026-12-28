@@ -2,7 +2,7 @@
 
 Nicholas Perry · [ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4445) · Independent researcher, Council Bluffs, Iowa
 
-27 December 2026 · Research draft for independent review · Archive [doi:10.5281/zenodo.25678803](https://doi.org/10.5281/zenodo.25678803) (all versions)
+28 December 2026 · Research draft for independent review · Archive [doi:10.5281/zenodo.25678803](https://doi.org/10.5281/zenodo.25678803) (all versions)
 
 The manuscript develops two criteria for differences of algebraic
 numbers. The first controls the graph formed by the Galois translates of
@@ -30,6 +30,9 @@ the author's conference summary of its results.
 - **Double comets.** For every order of at least 200, the minimizing
   number of leaves per hub is unique. The gaps are pairwise distinct
   throughout the interval containing all candidates.
+- **Uniform rounding (Theorem 4.5).** Every adjacent comparison in that
+  interval has the sign of $S_q(A)-1$. The [selector](optimal_leaves.py)
+  finds the minimizing leaf count by binary search using only integers.
 - **Double kites.** At fixed order, clique sizes of at least seven
   give pairwise distinct gaps. The minimizing clique size within the
   family is unique for every order of at least 100.
@@ -47,6 +50,22 @@ the author's conference summary of its results.
   reconstruction is Galois-equivariant whenever the orbit graph is not a
   matching. Example 2.7 shows that an equivariant choice can fail for a
   single edge.
+
+## Uniform rounding
+
+For $n\ge 200$, set $q=k-1$, where $k$ is the number of leaves per hub,
+and $A=n-2q-4$. On $17\le q<\lfloor n/4\rfloor-2$, increasing $q$ by one
+decreases the gap exactly when
+
+$$
+q^{A+10}(q+2)^2 < (q+1)^{A+6}(q-1)^4.
+$$
+
+The proof on pages 13–15 uses cancellation between the two reflection
+modes and a determinant of consecutive Padé approximants. It gives a
+second proof that adjacent gaps cannot tie. The original conjugation
+proof of uniqueness retains the 17 thresholds. Corollary 4.4 also
+distinguishes nonadjacent candidates.
 
 ## Build the paper
 
@@ -69,23 +88,25 @@ python3 -I test_selector.py -v
 python3 -I optimal_leaves.py 200
 ```
 
-The last command prints 25, the number of leaves per hub. The public
-selector accepts a single integer order of at least 200. It compares
-rational powers and uses integer tridiagonal inertia if a comparison is
-too close to decide from the error estimate. Runtime and memory can
-grow substantially with the order.
+The last command prints 25, the number of leaves per hub. The selector
+accepts a single integer order of at least 200. It uses $O(\log n)$
+comparisons with integers of up to $O(n\log n)$ bits each.
 
 - The fixed checks cover the two endpoint identities by polynomial
   interpolation, numerical constants in the estimates, the 17 adjacent
   thresholds and the diameter comparisons for double kites.
+- The uniform rounding checks verify the error and separation constants
+  with rational arithmetic. They also test the Padé remainder and
+  determinant identities coefficient by coefficient at eight even and
+  odd exponents.
 - The last check in paper_check.py verifies the separate full-interval
   corollary. It tests two integer inequalities for each of 2,890 pairs
   of bases, independently of graph order. The main uniqueness proof
   does not use this extension.
-- The five selector tests use existing examples at orders 199 and 200.
-  The test at 199 exercises only the low-level inertia routine. Two
-  tests of neighboring steps deliberately force the fallback branch
-  while retaining the actual arithmetic. No graph census is run.
+- [Selector tests](test_selector.py) use tridiagonal inertia only as an
+  independent check. They cover both ends of the interval at order 200
+  and both sides of the switches at orders 209/210, 306/307 and 317/318.
+  The order 199 example exercises only the test routine.
 - The programs check finite arithmetic and implementation behavior.
   The analytic estimates and Galois arguments are proved in the paper.
   The all-tree and all-connected-graph conclusions invoke two structural

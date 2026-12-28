@@ -1,11 +1,12 @@
 """Fixed arithmetic for the double-comet and double-kite proofs, Python 3.9+.
 
-Run python3 -I paper_check.py. No order or graph search is performed.
+Run python3 -I -O paper_check.py. No order or graph search is performed.
 The analytic inequalities away from their starting points and the Galois
 arguments are treated in the paper.
 """
 from fractions import Fraction
 from itertools import product
+from math import comb
 
 
 def check(condition, label):
@@ -23,7 +24,7 @@ def comet():
     # log 3 > 2*(1/2 + (1/2)^3/3) = 13/12 > 3/(2 sqrt(2)).
     check(13**2 * 8 > 9 * 12**2, "coarse exponential bound")
     check(100**2 * 200**14 < 17**99, "squared log-error bound")
-    check(8 * 10000 < 200**6, "selector tolerance below table margin")
+    check(8 * 10000 < 200**6, "coarse error below table margin")
     check(35**2 * 500**2 > 34 * 3001**2, "F(34) > 6 + 1/500")
     check(4 * 17**50 > 204**2, "in-band separation")
 
@@ -38,6 +39,75 @@ def comet():
         check(10000 * p > 10001 * d, f"S_{q}({j})")
         check(10000 * p * q < 9999 * d * (q+1), f"S_{q}({j+1})")
     print("PASS comet bounds and 34 threshold inequalities")
+
+
+def uniform_rounding():
+    # Evaluate the decreasing bounds at the separate lower endpoints.
+    # Squaring removes all radicals, including those for odd A.
+    q, A, n = 17, 100, 200
+    x, u = Fraction(1, q), Fraction(1, n)
+    check((1-u)**n >= Fraction(1, 4), "disk power bound")
+    check(2*(1+u+x*x) < 3, "bound on phi")
+    check((1-u+x)**2 < 4*(1-u)**3, "bound on G derivative")
+    growth = Fraction(A+1, A)
+    check(growth**2 < q, "decrease of A^2 / 17^A")
+    check((8*A)**2 * x**A < Fraction(1, 16), "4nr < 1/4")
+    b = (1-x)*(1-x*x)
+    check(8*16 <= 256*b*(1-Fraction(1, 16)), "odd Taylor tail")
+
+    check((1+x)**6 < 2, "V < 2 q^10")
+    check(8*(1+x)**2 < 9, "Pade remainder base")
+    check((1+x)/(1-x) == Fraction(9, 8), "Pade denominator base")
+    check(2*12 < A and 9 < q, "decrease of Pade bounds in q and of tail in A")
+    check(4*q**10 * Fraction(9, q)**(A//2) < Fraction(1, 2),
+          "scaled Pade remainder < 1/2")
+
+    # Divide 2^18 E by the separation lower bound and use n <= 2A.
+    base_squared = Fraction(81, 16*q)
+    check(growth**4 * base_squared < 1, "decrease of separation ratio in A")
+    ratio = 2**18 * 16 * 4 * A**2 * q**12 * base_squared**(A//2)
+    check(ratio < Fraction(1, 2), "separation ratio < 1/2")
+    check(256*4*A**2 * x**(A-1) < Fraction(1, 4), "rho < 1/4")
+    check(4 <= 8*(1-Fraction(1, 4))**2, "comparison threshold shift")
+    check(8*256 == 2048 < 2**18, "strict comparison margin")
+    print("PASS uniform rounding constants and growth bounds")
+
+
+def pade_identities():
+    # Regression tests of the polynomial identities for both parities.
+    # Coefficients are listed in ascending degree.
+    def multiply(p, q):
+        out = [0]*(len(p)+len(q)-1)
+        for i, a in enumerate(p):
+            for j, b in enumerate(q):
+                out[i+j] += a*b
+        return out
+
+    def pair(A, m):
+        label = f"A={A}, m={m}"
+        Q = [(-1)**i * comb(2*m-i, m) * comb(A-m+i-1, i)
+             for i in range(m+1)]
+        coeff = multiply(Q, [comb(A, i) for i in range(A+1)])
+        check(coeff[m+1:2*m+1] == [0]*m, f"order of contact {label}")
+        check(coeff[2*m+1] == (-1)**m * comb(A+m, 2*m+1),
+              f"first remainder coefficient {label}")
+        # Compare every coefficient of R_m^(m+1) divided by (m+1)!.
+        lead = (-1)**m * comb(A-1, m) * comb(A+m, m+1)
+        for j in range(A-m):
+            k = 2*m+1+j
+            check(coeff[k]*comb(k, m+1) == lead*comb(A-m-1, j),
+                  f"remainder derivative {label}, j={j}")
+        return coeff[:m+1], Q
+
+    for A in (100, 101, 157, 158, 245, 246, 367, 368):
+        h = A//2
+        P, Q = pair(A, h)
+        P1, Q1 = pair(A, h+1)
+        det = [a-b for a, b in zip(multiply(P, Q1), multiply(P1, Q))]
+        expected = (-1)**(h+1) * comb(A+h, 2*h+1) * Q1[0]
+        check(expected != 0 and det == [0]*(2*h+1) + [expected],
+              f"nonzero monomial determinant A={A}")
+    print("PASS Pade remainder and determinant identities for selected exponents")
 
 
 def full_interval():
@@ -92,6 +162,8 @@ def modes():
 
 if __name__ == "__main__":
     comet()
+    uniform_rounding()
+    pade_identities()
     kite()
     modes()
     full_interval()
