@@ -4,6 +4,11 @@ Nicholas Perry · [ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4
 
 28 December 2026 · Research draft for independent review · Archive [doi:10.5281/zenodo.25678803](https://doi.org/10.5281/zenodo.25678803) (all versions)
 
+**Version 2.** Theorem 4.5 gives an integer rule for selecting the minimizing
+double comet for $n\ge 200$. Theorem 4.6 separates all nonpath double-comet
+gaps at each order $n\ge 6$. Estimate (4.13) assumes $n\ge 28$. The proof
+uses exact comparisons for orders 6–27.
+
 The manuscript develops two criteria for differences of algebraic
 numbers. The first controls the graph formed by the Galois translates of
 a pair of squares. The second detects ordered stabilizers by signs.

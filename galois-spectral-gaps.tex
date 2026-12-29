@@ -74,6 +74,8 @@ Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006
 {\small\color{slate}Archive \href{https://doi.org/10.5281/zenodo.25678803}{doi:10.5281/zenodo.25678803} (all versions)\quad$\cdot$\quad Code \href{https://github.com/luckyseoul/galois-spectral-gaps}{github.com/luckyseoul/galois-spectral-gaps}\par}
 \vspace{0.4em}
 
+{\small\lab{Version 2.}Theorem~\ref{th:rounding} gives an integer rule for selecting the minimizing double comet for $n\ge200$. Theorem~\ref{th:distinct} separates all nonpath double-comet gaps at each order $n\ge6$.\par}
+
 \lab{Prior work.}This paper completes earlier work. The structural theorems are due to Cai, Chen and Zhang~\cite{CCZ} for trees and to Liu, Tait and Wang~\cite{LTW} for connected graphs, answering conjectures of Jovovi\'c, Koledin and Stani\'c~\cite{JKS} and of Stani\'c~\cite{St}; the question of the optimal parameter was raised in~\cite[Section~7]{CCZ}. The reconstruction step rests on Whitney's line-graph theorem~\cite{Whitney}, and its second proof uses the signed line-graph conventions of Zaslavsky~\cite{Z84} and Stani\'c~\cite{St25}. Differences of conjugates and of Pisot numbers were studied by Dubickas and Smyth~\cite{DS}, Dubickas~\cite{Dub02,Dub23,Dub24}, Dubickas, Hare and Jankauskas~\cite{DHJ} and Bertin and Za\"imi~\cite{BZ}. The double-comet case extends the author's earlier notes~\cite{PerryDC,Perry}.
 
 \lab{Abstract.}We study what a difference $g=x-y$ reveals about two real algebraic numbers with few conjugates of large modulus. Under explicit separation hypotheses, the orbit graph of $\{x^2,y^2\}$ is determined up to isomorphism with one sharp exception. A second argument reads signs of incidence directly from the conjugates of $g$. A product of three such signs separates Whitney's triangle from the claw, and the reconstruction becomes Galois-equivariant on every orbit graph that is not a matching; an explicit quadratic example shows that the qualification is necessary. As $x$ increases at fixed $g$, the vertex count cannot decrease. With just one large conjugate per number, a signed test recovers the two ordered stabilizers unless they coincide. At each order $n\ge6$, nonpath balanced double comets have pairwise distinct adjacency gaps. The proof combines conjugation, analytic estimates and exact finite checks. For $n\ge200$ the minimizing double comet is unique, and Pad\'e approximation gives an integer comparison for each adjacent pair in the candidate interval. At fixed order, double kites with clique sizes at least seven have pairwise distinct gaps, and the minimizing size is unique for $n\ge100$. Known structural results imply uniqueness among trees for $n\ge200$ and among connected graphs for all sufficiently large orders.
@@ -717,7 +719,7 @@ For each $n\ge6$,
 \begin{proof}
 At fixed order write $g_q=g_n(q)=R_q-\beta_q$, $A_q=n-2q-4$ and $d_q=A_q+1$, omitting subscripts when clear. We first treat $n\ge28$. The endpoint equations hold for every order. To handle short paths, we replace $n$ in the error analysis of \eqref{eq:odd-error} by a scale depending on the hub distance $d$. We certify the orders $6\le n\le27$ separately at the end.
 
-\lab{An estimate in terms of hub distance.}For $q\ge2$ and $d\ge3$ we claim
+\lab{An estimate in terms of hub distance.}For $n\ge28$, $q\ge2$ and $d\ge3$ we claim
 \begin{equation}\label{eq:distance}
  \left|q^{A/2}g_q-b(q)\right|\le W(q,d):=8(d+1)^2q^{-d}<1/10 .
 \end{equation}
