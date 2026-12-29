@@ -1,17 +1,37 @@
 """Fixed arithmetic for the double-comet and double-kite proofs, Python 3.9+.
 
-Run python3 -I -O paper_check.py. No order or graph search is performed.
+Run python3 -I -O paper_check.py. Add --details for the all-orders switching
+exponents and small-order gap enclosures. All comparisons use exact arithmetic.
 The analytic inequalities away from their starting points and the Galois
 arguments are treated in the paper.
 """
+from argparse import ArgumentParser
 from fractions import Fraction
-from itertools import product
+from itertools import combinations, product
 from math import comb
 
 
 def check(condition, label):
     if not condition:
         raise ArithmeticError(label)
+
+
+def coefficient(q):
+    # b(q) in the two double-comet separation arguments.
+    return Fraction((q-1)**2*(q+1), q**3)
+
+
+def switching_exponent(q, t, factor, bits, *, strict):
+    # Locate a witness. The two margin checks at the call site certify it
+    # independently of the search range or the choice at equality.
+    p, d = factor.numerator, factor.denominator
+    j = 0
+    for i in reversed(range(bits)):
+        k = j + 2**i
+        delta = p*q**k - d*t**k
+        if delta > 0 or (delta == 0 and not strict):
+            j = k
+    return j
 
 
 def comet():
@@ -52,7 +72,7 @@ def uniform_rounding():
     growth = Fraction(A+1, A)
     check(growth**2 < q, "decrease of A^2 / 17^A")
     check((8*A)**2 * x**A < Fraction(1, 16), "4nr < 1/4")
-    b = (1-x)*(1-x*x)
+    b = coefficient(q)
     check(8*16 <= 256*b*(1-Fraction(1, 16)), "odd Taylor tail")
 
     check((1+x)**6 < 2, "V < 2 q^10")
@@ -112,9 +132,6 @@ def pade_identities():
 
 def full_interval():
     # Separation on the full candidate interval. No n enters this test.
-    def coefficient(q):
-        return Fraction((q-1)**2*(q+1), q**3)
-
     check(18**2 * 1000**2 > 17 * 4001**2, "F(17) > 4.001")
     check(34**2 * 1000**2 < 33 * 5999**2, "F(33) < 5.999")
     check(197**2 * 1000**2 > 196 * 14001**2, "F(196) > 14.001")
@@ -123,16 +140,130 @@ def full_interval():
         for t in range(q + 1, 196):
             factor = (coefficient(t) / coefficient(q) * t**(t - q))**2
             p, d = factor.numerator, factor.denominator
-            j = 0
-            for i in reversed(range(14)):
-                a = j + 2**i
-                if p * q**a >= d * t**a:
-                    j = a
+            j = switching_exponent(q, t, factor, 14, strict=False)
             check(10000*p*q**j > 10001*d*t**j, f"lower {q}, {t}, {j}")
             check(10000*p*q**(j+1) < 9999*d*t**(j+1), f"upper {q}, {t}, {j}")
             count += 1
     check(count == 2890, "full-interval pair count")
     print("PASS 2,890 fixed base pairs (5,780 inequalities)")
+
+
+def W(q, d):
+    return Fraction(8*(d+1)**2, q**d)
+
+
+def distinct_bounds():
+    # For d>=3, W decreases in d and q. Corners of the five regions.
+    for q, d in [(11, 3), (11, 4), (10, 5), (6, 6), (2, 15)]:
+        check(W(q, d) < Fraction(1, 10), (q, d, "W"))
+    check(Fraction(25, 16) < 2, "decreasing W")
+    check(Fraction(1, 3) < Fraction(3, 5)**2, "derivative")
+    check(2*Fraction(25, 72) < 1-Fraction(25, 720), "Cauchy error")
+    check(coefficient(10)-Fraction(1, 10) > Fraction(3, 4), "lower gap bound")
+    check(Fraction(10, 13) > Fraction(3, 4)**2, "d=2")
+    check(4*Fraction(11, 10)*Fraction(25, 20)**2 < 8, "q=1 against A>=4")
+    check(Fraction(3, 4)**2 * 21**4 > 100 * 10**3, "q=1 against A<=3")
+    check(max(Fraction(25, 256), Fraction(100, 729)) < Fraction(1, 7),
+          "short competitor")
+    check(Fraction(11, 70) < Fraction(3, 4), "short path comparison")
+    # Large outlier cases, with the square root inequalities squared.
+    for q, d in [(34, 6), (2, 332)]:
+        gap_sq = Fraction(11, 10)**2 / q**(d-1)
+        check(gap_sq < Fraction(1, 1000)**2, (q, d, "gap"))
+        check(gap_sq < Fraction(4, (d+8)**2)**2, (q, d, "band separation"))
+        check(Fraction(d+9, d+8)**4 < q, (q, d, "spacing growth"))
+    for q, low in [(2, 2101), (34, 6001), (196, 14001)]:
+        check(Fraction((q+1)**2, q) > Fraction(low, 1000)**2, (q, "F lower"))
+    check(4*Fraction(34**2, 33) < Fraction(11999, 1000)**2, "2F(33)")
+    print("PASS all-orders bounds and monotonicity endpoints")
+
+
+def distinct_thresholds(details):
+    # a is the shorter path's parameter. Freeze the error bounds
+    # at a0=max(5,24-2t). The true value a can be arbitrarily large.
+    count = 0
+    margin = Fraction(1, 30000)
+    max_j = 0
+    for q in range(2, 34):
+        for t in range(q+1, 196):
+            m = 2*(t-q)
+            d0 = max(6, 25-2*t)
+            e, f = W(q, d0+m), W(t, d0)
+            bq, bt = coefficient(q), coefficient(t)
+            check(bq > e and bt > f, (q, t, "positive factors"))
+            L = q**m * ((bt-f)/(bq+e))**2
+            U = q**m * ((bt+f)/(bq-e))**2
+            j = switching_exponent(q, t, L, 10, strict=True)
+            check(L*q**j > (1+margin)*t**j, (q, t, j, "lower"))
+            check(U*q**(j+1) < (1-margin)*t**(j+1), (q, t, j, "upper"))
+            if (q, t) == (12, 15):
+                check(j == 66, "example switch for bases 12 and 15")
+            count += 1
+            max_j = max(j, max_j)
+            if details:
+                print("switch", q, t, j)
+    check(count == 5680 and max_j == 637, (count, max_j))
+    print("PASS 5,680 base pairs, 11,360 inequalities, margin 1/30000, max j=637")
+
+
+# Probe points are (2i+1)/D. For every leading minor the characteristic
+# polynomial is monic integral. Thus no probe gives a zero pivot.
+D = 1 << 48
+
+
+def above(q, ell, i):
+    a = 2*i+1
+    prev, cur = 1, a
+    changes = int(cur < 0)
+    for edge in range(ell+1):
+        weight_sq = q+1 if edge in (0, ell) else 1
+        prev, cur = cur, a*cur-D*D*weight_sq*prev
+        check(cur != 0, "zero leading minor")
+        changes += int((prev < 0) != (cur < 0))
+    return changes
+
+
+def bracket(q, ell, rank):
+    lo, hi = -1, 16*D
+    while hi-lo > 1:
+        mid = (lo+hi)//2
+        if above(q, ell, mid) >= rank:
+            lo = mid
+        else:
+            hi = mid
+    check(above(q, ell, lo) >= rank > above(q, ell, hi), "root rank")
+    return 2*lo+1, 2*hi+1
+
+
+def small_orders(details):
+    cases = pairs = 0
+    tightest = None
+    for n in range(6, 28):
+        gaps = []
+        for q in range(1, n//2-1):
+            ell = n-2*q-2
+            x0, x1 = bracket(q, ell, 1)
+            y0, y1 = bracket(q, ell, 2)
+            check(x0 > y1 > y0 > 0, (n, q, "leading roots"))
+            gaps.append((q, x0-y1, x1-y0))
+            cases += 1
+            if details:
+                print("gap", n, q, x0-y1, x1-y0, D)
+        if n == 27:
+            check(gaps[3:5] == [(4, 6039797882, 6039797886),
+                                (5, 6187226128, 6187226132)],
+                  "scaled intervals printed in Theorem 4.6")
+        for (q, low, high), (t, low2, high2) in combinations(gaps, 2):
+            sep = max(low2-high, low-high2)
+            check(sep > 0, (n, q, t, "overlap"))
+            witness = (sep, n, q, t)
+            tightest = witness if tightest is None else min(tightest, witness)
+            pairs += 1
+    check((cases, pairs) == (132, 440), (cases, pairs))
+    print("PASS 132 small cases, 440 within-order comparisons, orders 6..27")
+    check(tightest == (147428242, 27, 4, 5), ("closest intervals", tightest))
+    sep, n, q, t = tightest
+    print(f"Closest interval separation {sep}/{D} at n={n}, q={q}, t={t}")
 
 
 def kite():
@@ -161,9 +292,16 @@ def modes():
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--details", action="store_true",
+                        help="print switch q t j and gap n q lower upper denominator")
+    args = parser.parse_args()
     comet()
     uniform_rounding()
     pade_identities()
     kite()
     modes()
     full_interval()
+    distinct_bounds()
+    distinct_thresholds(args.details)
+    small_orders(args.details)

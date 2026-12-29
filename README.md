@@ -27,11 +27,14 @@ the author's conference summary of its results.
 
 ## Results
 
-- **Double comets.** For every order of at least 200, the minimizing
-  number of leaves per hub is unique. The gaps are pairwise distinct
-  throughout the interval containing all candidates.
-- **Uniform rounding (Theorem 4.5).** Every adjacent comparison in that
-  interval has the sign of $S_q(A)-1$. The [selector](optimal_leaves.py)
+- **Distinct double-comet gaps (Theorem 4.6).** At any fixed order
+  $n\ge 6$, the adjacency gap determines the number of leaves per hub
+  among all nonpath balanced double comets.
+- **Uniqueness (Theorem 1.1).** For $n\ge 200$, the minimizing leaf
+  count is unique over the entire double-comet family.
+- **Uniform rounding (Theorem 4.5).** For $n\ge 200$, every adjacent
+  comparison in the candidate interval has the sign of $S_q(A)-1$.
+  The [selector](optimal_leaves.py)
   finds the minimizing leaf count by binary search using only integers.
 - **Double kites.** At fixed order, clique sizes of at least seven
   give pairwise distinct gaps. The minimizing clique size within the
@@ -67,6 +70,22 @@ second proof that adjacent gaps cannot tie. The original conjugation
 proof of uniqueness retains the 17 thresholds. Corollary 4.4 also
 distinguishes nonadjacent candidates.
 
+## Pairwise separation at every order
+
+Theorem 4.6 extends Corollary 4.4 to every
+$2\le k\le\lfloor(n-2)/2\rfloor$. The choices $k=0,1$ both describe
+the path and are excluded. The proof uses two exact finite checks.
+
+- For $n\ge 28$, estimates in terms of the distance between hubs and
+  Galois conjugation leave 5,680 fixed pairs of bases. For each pair
+  two rational inequalities certify the comparison for all allowed path
+  lengths, with no upper bound on the order.
+- For $6\le n\le 27$, integer determinant counts enclose 132 gaps
+  and certify all 440 comparisons between graphs of the same order.
+
+This separation result does not change the selector's domain or the
+threshold for the structural result about trees.
+
 ## Build the paper
 
 Run these commands from the repository root. A TeX Live distribution with the recommended LaTeX packages,
@@ -99,10 +118,14 @@ comparisons with integers of up to $O(n\log n)$ bits each.
   with rational arithmetic. They also test the Padé remainder and
   determinant identities coefficient by coefficient at eight even and
   odd exponents.
-- The last check in paper_check.py verifies the separate full-interval
-  corollary. It tests two integer inequalities for each of 2,890 pairs
-  of bases, independently of graph order. The main uniqueness proof
-  does not use this extension.
+- Corollary 4.4 retains its separate check of 2,890 pairs of bases.
+  The original uniqueness proof is independent of the subsequent
+  separation results.
+- Theorem 4.6 checks run by default. To inspect the certificates, run
+  `python3 -I -O paper_check.py --details`. Rows of the form
+  `switch q t j` give the switching exponent. In
+  `gap n q lower upper denominator`, divide both endpoints by the
+  denominator to get the open interval containing the gap.
 - [Selector tests](test_selector.py) use tridiagonal inertia only as an
   independent check. They cover both ends of the interval at order 200
   and both sides of the switches at orders 209/210, 306/307 and 317/318.

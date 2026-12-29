@@ -76,7 +76,7 @@ Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006
 
 \lab{Prior work.}This paper completes earlier work. The structural theorems are due to Cai, Chen and Zhang~\cite{CCZ} for trees and to Liu, Tait and Wang~\cite{LTW} for connected graphs, answering conjectures of Jovovi\'c, Koledin and Stani\'c~\cite{JKS} and of Stani\'c~\cite{St}; the question of the optimal parameter was raised in~\cite[Section~7]{CCZ}. The reconstruction step rests on Whitney's line-graph theorem~\cite{Whitney}, and its second proof uses the signed line-graph conventions of Zaslavsky~\cite{Z84} and Stani\'c~\cite{St25}. Differences of conjugates and of Pisot numbers were studied by Dubickas and Smyth~\cite{DS}, Dubickas~\cite{Dub02,Dub23,Dub24}, Dubickas, Hare and Jankauskas~\cite{DHJ} and Bertin and Za\"imi~\cite{BZ}. The double-comet case extends the author's earlier notes~\cite{PerryDC,Perry}.
 
-\lab{Abstract.}We study what a difference $g=x-y$ reveals about two real algebraic numbers with few conjugates of large modulus. Under explicit separation hypotheses, the orbit graph of $\{x^2,y^2\}$ is determined up to isomorphism with one sharp exception. A second argument reads signs of incidence directly from the conjugates of $g$. A product of three such signs separates Whitney's triangle from the claw, and the reconstruction becomes Galois-equivariant on every orbit graph that is not a matching; an explicit quadratic example shows that the qualification is necessary. As $x$ increases at fixed $g$, the vertex count cannot decrease. With just one large conjugate per number, a signed test recovers the two ordered stabilizers unless they coincide. Applied to adjacency eigenvalues, these results give a unique minimizing balanced double comet for every order $n\ge200$. A separate argument using Pad\'e approximation gives an exact integer comparison for every adjacent pair in the candidate interval. At fixed order, double kites with clique sizes at least seven have pairwise distinct gaps, and the minimizing size is unique for $n\ge100$. Known structural results imply uniqueness among trees for $n\ge200$ and among connected graphs for all sufficiently large orders.
+\lab{Abstract.}We study what a difference $g=x-y$ reveals about two real algebraic numbers with few conjugates of large modulus. Under explicit separation hypotheses, the orbit graph of $\{x^2,y^2\}$ is determined up to isomorphism with one sharp exception. A second argument reads signs of incidence directly from the conjugates of $g$. A product of three such signs separates Whitney's triangle from the claw, and the reconstruction becomes Galois-equivariant on every orbit graph that is not a matching; an explicit quadratic example shows that the qualification is necessary. As $x$ increases at fixed $g$, the vertex count cannot decrease. With just one large conjugate per number, a signed test recovers the two ordered stabilizers unless they coincide. At each order $n\ge6$, nonpath balanced double comets have pairwise distinct adjacency gaps. The proof combines conjugation, analytic estimates and exact finite checks. For $n\ge200$ the minimizing double comet is unique, and Pad\'e approximation gives an integer comparison for each adjacent pair in the candidate interval. At fixed order, double kites with clique sizes at least seven have pairwise distinct gaps, and the minimizing size is unique for $n\ge100$. Known structural results imply uniqueness among trees for $n\ge200$ and among connected graphs for all sufficiently large orders.
 
 {\small\textit{Keywords.} Adjacency spectral gap, Galois conjugation, line graph, signed graph, double comet, double kite.}
 
@@ -123,7 +123,9 @@ For every $n\ge200$ there is exactly one integer $k$ minimizing $g(C(k,n-2k))$ o
 At fixed $n$, the numbers $g(\DK(r,n-2r))$ are pairwise distinct for $7\le r\le\lfloor n/2\rfloor$. For $n\ge100$ there is a unique minimizing $r$ over all $2\le r\le\lfloor n/2\rfloor$. Consequently the connected graph minimizing $g$ is unique up to isomorphism for all sufficiently large $n$.
 \end{theorem}
 
-The structural theorems enter only in the final assertion of each result. The threshold 100 concerns the double-kite family. Section~\ref{sec:cy} proves uniqueness for double comets by conjugation and 17 fixed rational thresholds, then separates all pairs in the candidate interval. Theorem~\ref{th:rounding} gives a second way to exclude adjacent ties. It determines the direction of every adjacent comparison by integer arithmetic, so binary search finds the minimizing $k$ without computing eigenvalues.
+The structural theorems enter only in the final assertion of each result. The threshold 100 concerns the double-kite family. Section~\ref{sec:cy} proves uniqueness for double comets by conjugation and 17 fixed rational thresholds. Theorem~\ref{th:rounding} determines the direction of every adjacent comparison in the candidate interval, so binary search finds the minimizing $k$ without computing eigenvalues.
+
+There is also a stronger separation result. Theorem~\ref{th:distinct} shows that at every order $n\ge6$ the gap determines $k$ among all nonpath balanced double comets. Its proof covers parameters far from the minimum and uses two finite integer certificates.
 
 \subsection{The role of conjugation}
 An equality $x-y=x'-y'$ of algebraic numbers is preserved under every automorphism of a common splitting field. Girstmair \cite{Gir} studies the permutation action and point stabilizers of roots. Dubickas, Hare and Jankauskas \cite{DHJ} analyze a four-term equality among the conjugates of a Pisot number. For graph spectra, Godsil \cite[Theorem 5.5]{God} uses the Galois action on eigenvalue differences, and Kempton, Lippner and Yau \cite[Lemma 3.2]{KLY} apply field traces to relations between reflection modes. McKee and Smyth \cite{MS} relate exceptional graph eigenvalues to reciprocal polynomials.
@@ -389,7 +391,7 @@ For a comet we also have $z^d=-\epsilon$, hence $z^4=1$. The roots $\pm1$ were e
 \end{proof}
 
 \section{Application I. Double comets}\label{sec:cy}
-Fix $n\ge200$. For $k\ge2$ put
+Until Section~\ref{sec:distinct}, fix $n\ge200$. For $k\ge2$ put
 \[
  q=k-1,\quad A=\ell-2=n-2q-4,\quad d=A+1,\quad
  \nu=(d+2)/2,\qquad g_n(q)=g(C(q+1,A+2)).
@@ -701,6 +703,136 @@ Finally $|B-1|<|S_q(A)-1|$, so $S_q(A)-B$ and $S_q(A)-1$ have the same strict si
 If the left side is smaller, retain the part starting at $q+1$. Otherwise retain the part ending at $q$. By Theorem~\ref{th:rounding} and discrete convexity, each step retains the minimizer. Return $k=q+1$ for the sole remaining $q$. The search uses $O(\log n)$ integer comparisons and requires neither the threshold table nor any eigenvalue calculation.
 
 \Needspace{14\baselineskip}
+\subsection{Pairwise separation at every order}\label{sec:distinct}
+We now drop both the restriction to $\inv$ in Corollary~\ref{cor:full} and the assumption $n\ge200$. The two descriptions of the path, $k=0,1$, are excluded.
+
+\begin{theorem}[Distinct gaps for nonpath double comets]\label{th:distinct}
+For each $n\ge6$,
+\[
+ 2\le k<k'\le\lfloor(n-2)/2\rfloor
+ \quad\Longrightarrow\quad
+ g(C(k,n-2k))\ne g(C(k',n-2k')).
+\]
+\end{theorem}
+\begin{proof}
+At fixed order write $g_q=g_n(q)=R_q-\beta_q$, $A_q=n-2q-4$ and $d_q=A_q+1$, omitting subscripts when clear. We first treat $n\ge28$. The endpoint equations hold for every order. To handle short paths, we replace $n$ in the error analysis of \eqref{eq:odd-error} by a scale depending on the hub distance $d$. We certify the orders $6\le n\le27$ separately at the end.
+
+\lab{An estimate in terms of hub distance.}For $q\ge2$ and $d\ge3$ we claim
+\begin{equation}\label{eq:distance}
+ \left|q^{A/2}g_q-b(q)\right|\le W(q,d):=8(d+1)^2q^{-d}<1/10 .
+\end{equation}
+The error bound decreases with $q$ and with $d$, since $W(q,d+1)/W(q,d)\le(5/4)^2/2<1$. Five endpoint checks suffice. For $d=3,4$ we have $q\ge11$, and for $d=5$ we have $q\ge10$. For $d\ge6$ either $q\ge6$ or $d\ge15$.
+
+Set $y=q(1+u)$ and $r=q^{-d/2}$ in \eqref{eq:real}. As in the proof of Theorem~\ref{th:rounding} we obtain
+\[
+ u=s\phi(u),\qquad \phi(u)=(1+u)^{-d/2}\left(1-\frac{q^{-2}}{1+u}\right),
+ \quad s=\pm r,\qquad G(u)=F(q(1+u)).
+\]
+On $|u|\le D=1/(d+1)$, take powers positive at zero. For $c=q^{-1},q^{-2}$ we have $|1+u-c|\le|1+u|$ since $\Re(1+u)\ge3/4$. Hence
+\[
+ |\phi(u)|\le(1+1/d)^{d/2}<5/3,\qquad
+ |G'(u)|\le\tfrac12\sqrt q\,(1-D)^{-1/2}<\tfrac35\sqrt q .
+\]
+For $|s|\le H=3D/5$, Rouch\'e's theorem gives one simple root $u(s)$ inside this disk. It is holomorphic by uniqueness and the implicit function theorem. Now $Z=(r/H)^2=25W/72<1$. At $s=\pm r$ the roots are real with the sign of $s$ and $y>1$, so they give $R_q,\beta_q$ in that order.
+
+In $G(u(s))-G(0)=\sum_{j\ge1}c_js^j$, we have $c_1=\sqrt q\,b(q)/2$ and $|c_j|\le\sqrt q\,H^{1-j}$ by the derivative bound and Cauchy's estimate. Subtracting the values at $\pm r$ cancels even powers. Since $\sqrt q\,r=q^{-A/2}$, the normalized error is bounded by
+\[
+ \frac{2}{\sqrt q\,r}\sum_{m\ge1}|c_{2m+1}|r^{2m+1}
+ \le 2\sum_{m\ge1}Z^m=\frac{2Z}{1-Z}<W .
+\]
+This proves \eqref{eq:distance}. It also shows $\beta_q<F(q)<R_q$ since $F$ increases on $(1,\infty)$.
+
+For $d=1$ the gap is 1. For $d=2$ it is $\sqrt{q+3}-\sqrt{q+1}$, by the two reflection blocks of $J$. In the latter case rationalizing the difference gives $\sqrt{q/(q+3)}<\sqrt q\,g_q<1$. Together with \eqref{eq:distance} and $b(10)-1/10>3/4$, this gives
+\begin{equation}\label{eq:all-coarse}
+ g_q<\tfrac{11}{10}q^{-A_q/2}\quad(q\ge2),\qquad
+ g_q>\tfrac34 q^{-A_q/2}\quad(q\ge10).
+\end{equation}
+
+\lab{The base $q=1$.}Here $R_1=2$ and $\beta_1=2\cos(\pi/(n-3))$ by the factored endpoint equation in the proof of Lemma~\ref{lem:local}. The chord bound for sine on $[0,\pi/4]$ and $\sin u<u$ give
+\[
+ \frac{8}{(n-3)^2}\le g_1=4\sin^2\!\frac{\pi}{2(n-3)}<\frac{10}{(n-3)^2}.
+\]
+For $t\ge2$ put $a=A_t$. If $a\ge4$, concavity of $h(x)=(n/2-2-x)\log x$ on $[2,(n-8)/2]$ gives
+\[
+ t^{-a/2}\le\max\{2^{-(n-8)/2},4/(n-8)^2\}=4/(n-8)^2,
+\]
+where $2^z\ge z^2$ for $z=(n-8)/2\ge10$. Thus $g_t<4.4/(n-8)^2<8/(n-3)^2$. If $0\le a\le3$, then $t\ge10$ and
+\[
+ g_t>\tfrac34 t^{-3/2}>\frac{10}{(2t+1)^2}\ge\frac{10}{(n-3)^2}.
+\]
+Here $(2t+1)^2t^{-3/2}$ increases for $t\ge10$, and the middle inequality holds at 10.
+
+\lab{A short competing path.}Now let $2\le q<t$ and $a=A_t\le4$. Then $t\ge10$. Applying concavity of $h$ on $[2,t-1]$ gives
+\[
+ \frac{q^{-A_q/2}}{t^{-a/2}}
+ \le\max\left\{(t/2)^{a/2}2^{2-t},\frac{(t/(t-1))^{a/2}}{t-1}\right\}
+ \le\max\left\{\frac{25}{256},\frac{100}{729}\right\}<\frac17.
+\]
+For the second inequality take $a=4$ and then $t=10$, since both expressions decrease with $t$ in this range. By \eqref{eq:all-coarse}, $g_q<g_t$.
+
+\lab{Counting conjugate squares.}It remains to treat $2\le q<t$ with $a=A_t\ge5$, so $d_q=d_t+2(t-q)$ and $d_t\ge6$. In a common splitting field with group $\mathcal G$, put $\mathcal S_p=\{R_p^2,\beta_p^2\}$ and $V_p=V_{\mathcal S_p}$ for $p=q,t$. By \eqref{eq:real} and interlacing the only outliers are $\pm R_p,\pm\beta_p$. We extend \eqref{eq:card} to include $p=2$ by showing
+\begin{equation}\label{eq:orbit-count}
+ \lfloor n/2\rfloor-p-\mathbf{1}_{\{p=2\}}\le |V_p|\le\lfloor n/2\rfloor-p.
+\end{equation}
+For $\ell=n-2p-2$, the $\lfloor(\ell+2)/2\rfloor=\lfloor n/2\rfloor-p$ distinct nonzero squares in $J$ give the upper bound. At 2 the affine path solution requires $k=2$ or $2+4/d_p$, impossible here, and $-2$ is excluded by symmetry. Any nonzero root $\lambda$ with all conjugates in the band can be written $\lambda=z+z^{-1}$ with $|z|=1$. All conjugates of the algebraic integer $z$ have modulus one. For reflection sign $\epsilon$, \eqref{eq:endpoint} gives
+\[
+ z^{d_p+4}+\epsilon=pW_0,\qquad W_0=z^{d_p+2}+\epsilon z^2 .
+\]
+If $W_0=0$ then $z^4=1$, impossible. Every conjugate of $W_0$ has modulus at most $2/p$. The integer norm forces $p=2$ and equality throughout. Then $z^{d_p+4}=\epsilon$ and $W_0=\epsilon$, whence $z^2+z^{-2}=1$ and $\lambda^2=3$. Only this square can be missed, since every root with an outlying conjugate contributes its square to $V_p$.
+
+\lab{Band spacing.}At a nonzero band root $2\cos\theta$, $0<\theta<\pi$, the function
+\[
+ e^{\mathrm i(d_p+2)\theta}\frac{e^{2\mathrm i\theta}-p}{p e^{2\mathrm i\theta}-1}
+\]
+equals the reflection sign by \eqref{eq:comet}. A continuous argument has derivative bounded in modulus by $d_p+2+2/(p-1)+2p/(p-1)\le d_p+8$. Opposite signs force the angles to differ by at least $\pi/(d_p+8)$. As in Proposition~\ref{prop:strong}, the roots then differ by at least $4/(d_p+8)^2$.
+
+\lab{Both bases large.}If $q\ge34$, then \eqref{eq:all-coarse} gives $g_p<\min(10^{-3},4/(d_p+8)^2)$. Check $p=34,d_p=6$ and use $((d_p+9)/(d_p+8))^2<\sqrt p$ for the growth comparison. Now $\beta_p>6$ since $F(34)>6.001$. The symmetric equation gives $0<y_+-q\le q^{1-d_q/2}<1$, hence $R_q<F(t)<R_t$. Theorem~\ref{th:reconstruction} applies with $B=2$ since $g_p<\beta_p-2$ and two band images of $R_p,\beta_p$ have opposite reflection signs and hence differ by more than $g_p$. Equality would give $|V_t|/|V_q|\in\{1,3/2\}$, contradicting \eqref{eq:orbit-count}.
+
+\Needspace{11\baselineskip}
+\lab{Widely separated bases.}If $q\le33$ and $t\ge196$, then $d_q\ge332$. By \eqref{eq:all-coarse}, $g_q<\min(10^{-3},4/(d_q+8)^2)$ and $g_t<10^{-3}$. Using $F(2)>2.101$, $2F(33)<11.999$ and $F(196)>14.001$ gives $\beta_q>2.1$, $R_q+\beta_q<12$ and $\beta_t>14$. Suppose the gaps equal $g$. Since the images of $R_q$ and $\beta_q$ have distinct squares, $|\sigma g|\le R_q+\beta_q<12$ for every $\sigma\in\mathcal G$. For the pair at $t$, an image with one outlier gives $|\sigma g|\ge\beta_t-2>12$, and the sum $R_t+\beta_t$ is also impossible. Thus no translated edge meets $\mathcal S_t$ in just one vertex. By transitivity the translates form a matching.
+
+Any $\sigma$ fixing $\mathcal S_t$ setwise has $|\sigma g|=g$. For the pair at $q$, two band images differ by more than $g$ and a single outlier gives at least $\beta_q-2>g$, so $\sigma$ also fixes $\mathcal S_q$ setwise. Orbit--stabilizer gives
+\[
+ |V_t|=2[\mathcal G:\Stab(\mathcal S_t)]\ge2[\mathcal G:\Stab(\mathcal S_q)]\ge|V_q|,
+\]
+contradicting \eqref{eq:orbit-count} even if the square 3 is missing.
+
+\lab{Fixed pairs of bases.}For $2\le q\le33$ and $q<t\le195$ write $m=2(t-q)$, so $A_q=a+m$. Since $a\ge5$ and $n\ge28$, we have $d_t\ge d_0=\max(6,25-2t)$. Put
+\[
+ e=W(q,d_0+m),\qquad f=W(t,d_0),\qquad
+ L=q^m\left(\frac{b(t)-f}{b(q)+e}\right)^2,\qquad
+ U=q^m\left(\frac{b(t)+f}{b(q)-e}\right)^2 .
+\]
+Since $b(q),b(t)\ge3/8$ and $e,f<1/10$, monotonicity of $W$ and \eqref{eq:distance} give
+\[
+ L(q/t)^a\ \le\ (g_t/g_q)^2\ \le\ U(q/t)^a .
+\]
+For each of the $5\,680$ fixed pairs, the verifier produces an integer $j$ satisfying
+\begin{equation}\label{eq:all-switch}
+ Lq^j>(1+1/30000)t^j,\qquad
+ Uq^{j+1}<(1-1/30000)t^{j+1}.
+\end{equation}
+As $q/t<1$, we get $g_t>g_q$ for $a\le j$ and $g_t<g_q$ for $a\ge j+1$, covering every allowed order for this pair.
+
+To find $j$, start at zero. For $s=9,8,\ldots,0$ set $v=j+2^s$ and replace $j$ by $v$ if $Lq^v>t^v$. Verify both inequalities in \eqref{eq:all-switch} by clearing denominators. The largest witness is 637, and $q=12,t=15$ gives $j=66$.
+
+\lab{Small orders.}For $6\le n\le27$ we certify all gaps directly. Set $D=2^{48}$ and use probes $x=(2j+1)/D$. At each probe count the sign changes of
+\[
+ P_0=1,\quad P_1=2j+1,\qquad
+ P_{s+1}=(2j+1)P_s-D^2 w_s^2 P_{s-1}\quad(1\le s\le\ell+1),
+\]
+where $w_s^2=q+1$ for the first and last edges and 1 otherwise. These are the leading principal minors of $D(xI-J)$. None vanishes since the unscaled polynomials are monic integral and the probes are nonintegral rationals. The pivots $P_{s+1}/P_s$ therefore show that the count is the number of roots above $x$.
+
+For $r=1,2$ bisect $-1\le j\le16D$ and verify that consecutive probes give counts at least $r$ and less than $r$, respectively. Subtract the two root intervals to enclose each gap. The $132$ intervals are disjoint in all $440$ within-order comparisons. The closest intervals occur at $n=27$ for $q=4,t=5$. After scaling by $2^{48}$ they are
+\[
+ (6\,039\,797\,882,\ 6\,039\,797\,886)
+ \quad\text{and}\quad
+ (6\,187\,226\,128,\ 6\,187\,226\,132).
+\]
+Their separation is $147\,428\,242/2^{48}$ on the original scale.
+\end{proof}
+
+\Needspace{14\baselineskip}
 \section{Application II. Double kites}\label{sec:kite}
 For $\DK(r,s)$ put $w=r-2$. Here the negative spectrum is confined to the band. We can use the signs of the conjugates of the gap directly.
 
@@ -780,13 +912,13 @@ At $n=100$ we have $13^{70}>100\cdot99\max(5^{98},6^{90})$. At each subsequent s
 
 \Needspace{10\baselineskip}
 \section{Scope of the method}\label{sec:end}
-The two applications use different information from the same equality. For the comets, the number of distinct nonzero squares in the compressed spectrum records the path length up to parity, and the order fixes that parity. For the kites, the signed difference recovers a degree or a normalized trace, either of which determines the clique size. Neither calculation requires finding the Galois group of a particular polynomial.
+The two applications use different information from the same equality. For double comets, the number of nonzero squares in the compressed spectrum records the path length up to parity, and the order fixes that parity. In the conjugation argument for Theorem~\ref{th:distinct}, at most the square 3 can be missing from the orbit, and only for $k=3$. For the kites, the signed difference recovers a degree or a normalized trace, either of which determines the clique size. Neither calculation requires finding the Galois group of a particular polynomial.
 
-Theorem~\ref{th:rounding} settles the adjacent comparisons needed for the minimum. It remains open whether distinct nonpath double comets of one order always have distinct gaps outside the range of Corollary~\ref{cor:full}. The threshold $100$ in Theorem~\ref{th:kite} does not supply a structural threshold for general connected graphs.
+Theorem~\ref{th:distinct} gives pairwise separation for $k\ge2$ at every admissible order. The integer selector of Theorem~\ref{th:rounding} and the conclusion about all trees in Theorem~\ref{th:comet} retain their hypothesis $n\ge200$. The threshold $100$ in Theorem~\ref{th:kite} does not supply a structural threshold for general connected graphs.
 
-\lab{Reproducibility.}The program \texttt{paper\_check.py} verifies \eqref{eq:endpoint} and the fixed inequalities, including the $2\,890$ pairs in Corollary~\ref{cor:full} and the constants in Theorem~\ref{th:rounding}. It also tests the Pad\'e identities at selected degrees. The program \texttt{optimal\_leaves.py} implements the integer selector. As an independent check, \texttt{test\_selector.py} uses tridiagonal inertia to certify selected gap comparisons.
+\lab{Reproducibility.}The program \texttt{paper\_check.py} verifies \eqref{eq:endpoint} and the fixed inequalities, including the $2\,890$ pairs in Corollary~\ref{cor:full} and the constants in Theorem~\ref{th:rounding}. It tests the Pad\'e identities at selected degrees. For Theorem~\ref{th:distinct} it checks the $5\,680$ pairs in \eqref{eq:all-switch} and certifies all $440$ small-order comparisons. The option \texttt{-{}-details} prints the switching exponents and gap enclosures. The program \texttt{optimal\_leaves.py} implements the integer selector. As an independent check, \texttt{test\_selector.py} uses tridiagonal inertia to certify selected gap comparisons.
 
-The folder \texttt{checks/theorem-2-1} holds independent finite tests of Theorem~\ref{th:reconstruction} at $B=1$: $1\,975\,798$ exact comparisons of distinct admissible pairs with equal gaps in five real biquadratic fields, a cyclic cubic field and a dihedral quartic field, including $17\,301$ comparisons with nonreal conjugates of the gap and $15\,832$ instances of case (b), with no failure. They also test the sign identity of Lemma~\ref{lem:signs} on every pair of distinct incident edges in the real fields, and check Examples~\ref{ex:range} and~\ref{ex:isolated} exactly. These checks use integer and rational arithmetic. They are finite tests, and the proofs are independent of any enumeration.
+The folder \texttt{checks/theorem-2-1} holds independent finite tests of Theorem~\ref{th:reconstruction} at $B=1$: $1\,975\,798$ exact comparisons of distinct admissible pairs with equal gaps in five real biquadratic fields, a cyclic cubic field and a dihedral quartic field, including $17\,301$ comparisons with nonreal conjugates of the gap and $15\,832$ instances of case (b), with no failure. They also test the sign identity of Lemma~\ref{lem:signs} on every pair of distinct incident edges in the real fields, and check Examples~\ref{ex:range} and~\ref{ex:isolated} exactly. These tests of the reconstruction theorem use integer and rational arithmetic and are independent of its proof.
 
 \lab{Preparation.} AI assistance was used in developing the arguments, preparing the manuscript, checking the proofs and writing the accompanying code. This draft awaits independent expert review.
 
