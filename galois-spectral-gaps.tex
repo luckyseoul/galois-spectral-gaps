@@ -75,11 +75,11 @@ Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006
 {\small\color{slate}Archive \href{https://doi.org/10.5281/zenodo.25678803}{doi:10.5281/zenodo.25678803} (all versions)\quad$\cdot$\quad Code \href{https://github.com/luckyseoul/galois-spectral-gaps}{github.com/luckyseoul/galois-spectral-gaps}\par}
 \vspace{0.4em}
 
-{\small\lab{Revision draft.}Theorem~\ref{th:kite} now covers all admissible clique sizes, including the path. The double-comet proofs in Section~\ref{sec:cy} are unchanged from version 2.\par}
+{\small\lab{Revision draft.}Theorems~\ref{th:kite} and~\ref{th:kite-select} separate double-kite gaps and select the minimizing clique size at every order $n\ge4$. The double-comet proofs in Section~\ref{sec:cy} are unchanged from version 2.\par}
 
 \lab{Prior work.}This paper completes earlier work. The structural theorems are due to Cai, Chen and Zhang~\cite{CCZ} for trees and to Liu, Tait and Wang~\cite{LTW} for connected graphs, answering conjectures of Jovovi\'c, Koledin and Stani\'c~\cite{JKS} and of Stani\'c~\cite{St}; the question of the optimal parameter was raised in~\cite[Section~7]{CCZ}. The reconstruction step rests on Whitney's line-graph theorem~\cite{Whitney}, and its second proof uses the signed line-graph conventions of Zaslavsky~\cite{Z84} and Stani\'c~\cite{St25}. Differences of conjugates and of Pisot numbers were studied by Dubickas and Smyth~\cite{DS}, Dubickas~\cite{Dub02,Dub23,Dub24}, Dubickas, Hare and Jankauskas~\cite{DHJ} and Bertin and Za\"imi~\cite{BZ}. The double-comet case extends the author's earlier notes~\cite{PerryDC,Perry}.
 
-\lab{Abstract.}We study what a difference $g=x-y$ reveals about two real algebraic numbers with few conjugates of large modulus. Under explicit separation hypotheses, the orbit graph of $\{x^2,y^2\}$ is determined up to isomorphism with one sharp exception. A second argument reads signs of incidence directly from the conjugates of $g$. A product of three such signs separates Whitney's triangle from the claw, and the reconstruction becomes Galois-equivariant on every orbit graph that is not a matching; an explicit quadratic example shows that the qualification is necessary. As $x$ increases at fixed $g$, the vertex count cannot decrease. With just one large conjugate per number, a signed test recovers the two ordered stabilizers unless they coincide. At each order $n\ge6$, nonpath balanced double comets have pairwise distinct adjacency gaps. The proof combines conjugation, analytic estimates and exact finite checks. For $n\ge200$ the minimizing double comet is unique, and Pad\'e approximation gives an integer comparison for each adjacent pair in the candidate interval. At each order $n\ge4$, all double kites have pairwise distinct gaps and the minimizing clique size is unique. Known structural results imply uniqueness among trees for $n\ge200$ and among connected graphs for all sufficiently large orders.
+\lab{Abstract.}We study what a difference $g=x-y$ reveals about two real algebraic numbers with few conjugates of large modulus. Under explicit separation hypotheses, the orbit graph of $\{x^2,y^2\}$ is determined up to isomorphism with one sharp exception. A second argument reads signs of incidence directly from the conjugates of $g$. A product of three such signs separates Whitney's triangle from the claw, and the reconstruction becomes Galois-equivariant on every orbit graph that is not a matching; an explicit quadratic example shows that the qualification is necessary. As $x$ increases at fixed $g$, the vertex count cannot decrease. With just one large conjugate per number, a signed test recovers the two ordered stabilizers unless they coincide. At each order $n\ge6$, nonpath balanced double comets have pairwise distinct adjacency gaps. The proof combines conjugation, analytic estimates and exact finite checks. For $n\ge200$ the minimizing double comet is unique, and Pad\'e approximation gives an integer comparison for each adjacent pair in the candidate interval. At every order $n\ge4$, double-kite gaps are pairwise distinct. They decrease strictly to the minimum and then increase strictly. A quadratic trace calculation and a certified interval bound yield an exact integer selector for the clique size. Known structural results imply uniqueness among trees for $n\ge200$ and among connected graphs for all sufficiently large orders.
 
 {\small\textit{Keywords.} Adjacency spectral gap, Galois conjugation, line graph, signed graph, double comet, double kite.}
 
@@ -128,7 +128,9 @@ For every $n\ge4$, the numbers $g(\DK(r,n-2r))$ are pairwise distinct for $2\le 
 
 The structural theorems enter only in the final assertion of each result. Section~\ref{sec:cy} proves uniqueness for double comets by conjugation and 17 fixed rational thresholds. Theorem~\ref{th:rounding} determines the direction of every adjacent comparison in the candidate interval, so binary search finds the minimizing $k$ without computing eigenvalues.
 
-There is also a stronger separation result. Theorem~\ref{th:distinct} shows that at every order $n\ge6$ the gap determines $k$ among all nonpath balanced double comets. Its proof covers parameters far from the minimum and uses two finite integer certificates.
+Theorem~\ref{th:distinct} shows that at every order $n\ge6$ the gap determines $k$ among all nonpath balanced double comets. Its proof covers parameters far from the minimum and uses two finite integer certificates.
+
+For double kites, Theorem~\ref{th:kite-select} determines every adjacent comparison, including those involving the path. The proof uses a quadratic approximation to the reciprocal gap and a trace congruence to control its rounding error. Both selectors use $O(\log n)$ comparisons. The ordering of adjacent gaps suffices to find the minimum, while Theorem~\ref{th:kite} also excludes ties on opposite sides of it.
 
 \subsection{The role of conjugation}
 An equality $x-y=x'-y'$ of algebraic numbers is preserved under every automorphism of a common splitting field. Girstmair \cite{Gir} studies the permutation action and point stabilizers of roots. Dubickas, Hare and Jankauskas \cite{DHJ} analyze a four-term equality among the conjugates of a Pisot number. For graph spectra, Godsil \cite[Theorem 5.5]{God} uses the Galois action on eigenvalue differences, and Kempton, Lippner and Yau \cite[Lemma 3.2]{KLY} apply field traces to relations between reflection modes. McKee and Smyth \cite{MS} relate exceptional graph eigenvalues to reciprocal polynomials.
@@ -923,7 +925,7 @@ If $12\mid n$ (including $n=12$), the degrees at $r=3$ are $x-2,x$ with $x$ odd,
 since both degrees at $5$ are $x-2$. At $n=12$ the two degree bounds are $15$ and $9$.
 \end{proof}
 
-\subsection{The path and the initial orders}
+\subsection{The path and the initial orders}\label{sec:kite-path}
 Put $N=n+1$. At $r=2$ the graph is a path and
 \begin{equation}\label{eq:pathkite}
  g_2=4\sin(3\pi/(2N))\sin(\pi/(2N))\ge24/N^2,\qquad
@@ -977,8 +979,8 @@ At orders 4 and 5 there is one choice. For the remaining orders the exact means 
 For the two entries outside Lemma~\ref{lem:degrees} at $r=3$, the leading roots at $n=6$ are $1+\sqrt2,\sqrt3$. At $n=7$ the symmetric polynomial is $X^3-X^2-4X+2$, irreducible by the rational root test, and $\beta=2$. The two equalities of means were separated above by degree at 12 and by the path bound at 13. Pairwise separation implies a unique minimizing size. The structural conclusion follows from \cite[Theorem 1.1]{LTW} for sufficiently large $n$.
 \end{proof}
 
-\subsection{A bound on the minimizing size}
-The original order threshold also gives information about the location of the minimum. We retain the diameter estimate from \cite[Lemma 2.1]{LTW}.
+\subsection{A bound on the minimizing size}\label{sec:kite-size}
+To locate the minimum for $n\ge100$ we use the diameter estimate from \cite[Lemma 2.1]{LTW}.
 
 \begin{lemma}\label{lem:diameter}
 Every connected graph of order $n\ge2$ and diameter $D$ satisfies
@@ -1010,13 +1012,255 @@ For $n\ge100$ and $r\le5$ use $R\le5$ and $D\le n-1$ in Lemma~\ref{lem:diameter}
 Compare $\DK(15,n-30)$, where $\beta\ge14$ by the induced $2K_{15}$. Equation~\eqref{eq:kitepath} with $c=13$ gives $g_{15}<2/13^{n-30}$. At $n=100$ we have $13^{70}>100\cdot99\max(5^{98},6^{90})$. At each subsequent step the left side of the corresponding inequality grows by a factor of 13 and the right by at most $6(n+1)/(n-1)<13$. Thus the comparator beats \eqref{eq:kitebound}.
 \end{proof}
 
+\Needspace{14\baselineskip}
+\subsection{An exact integer selector for double kites}\label{sec:kite-select}
+Theorem~\ref{th:kite} separates all the gaps at a fixed order. To locate the minimum by binary search, we now determine the sign of each adjacent difference. We retain $g_r=g(\DK(r,n-2r))$, $w=r-2$ and the hub distance $d=s+1=n-2w-3$. For $r\ge3$ write
+\[
+ D=w(w+4),\qquad z=\frac{w+\sqrt D}{2},\qquad z'=w-z .
+\]
+Here $z$ is the positive root of $z^2=w(z+1)$, and $z'$ is its conjugate. Define
+\begin{equation}
+ F(w,d)=c_w z^d,\qquad
+ c_w=\frac{\sqrt D}{(w+1)(1-z^{-2})^2}.
+ \label{eq:ks-score}
+\end{equation}
+
+\begin{theorem}[Double-kite selector]\label{th:kite-select}
+At every fixed order $n\ge4$, the gaps $g_r$ strictly decrease to their unique minimum and then strictly increase, allowing either side to be empty. For $3\le r<\lfloor n/2\rfloor$,
+\begin{equation}
+ \sgn\big(g_{r+1}-g_r\big)
+ =\sgn\big(F(w,d)-F(w+1,d-2)\big)
+ \label{eq:ks-rule}
+\end{equation}
+except at $(n,r)=(10,3)$, where the gap difference is negative and the score difference positive. For $r=2$ the difference is positive at $n=6$ and negative for $n\ge7$.
+The minimizing size can be found by binary search with $O(\log n)$ integer comparisons and no eigenvalue computation.
+\end{theorem}
+
+\lab{Binary search.}Start at $[2,\lfloor n/2\rfloor]$. At the lower midpoint $r$, retain the part ending at $r$ for a positive sign and the part starting at $r+1$ for a negative sign. Return the sole remaining integer.
+
+\lab{Integer implementation.}Since $z^2=w(z+1)$, write numbers as $i+jz$ and multiply by
+\[
+ (i,j)(k,l)=(ik+wjl,\ il+jk+wjl).
+\]
+The other root is $z'=w-z$ and $(z-1)(z'-1)=1-2w$. Hence
+\[
+ F(w,d)=\frac{w^2(2z-w)z^d(w-1-z)^2}{(w+1)(2w-1)^2}.
+\]
+Binary powering, substitution of $2z=w+\sqrt D$ and clearing positive denominators reduce \eqref{eq:ks-rule} to the sign of $A+B\sqrt D+C\sqrt E$ with $E=(w+1)(w+5)$ and integer coefficients. Put $u=A+B\sqrt D$ and $v=C\sqrt E$. Discard zero summands and keep the common sign if both signs agree. For opposite signs use $\sgn(u+v)=\sgn(u)\sgn(u^2-v^2)$. The same procedure resolves a single radical. Each comparison takes $O(\log n)$ integer operations on $O(n\log n)$-bit integers.
+
+\lab{Examples.}At order 22 the optimal clique size is 5. It increases to 6 at the next order.
+\[
+\begin{array}{c|rrrrrrrrrr}
+n&6&7&10&22&23&100&200&324&325&1000\\\hline
+r_{\min}&2&3&4&5&6&15&25&36&37&92
+\end{array}
+\]
+
+\lab{Proof strategy.}As in the double-comet comparison of Section~\ref{sec:rounding}, subtracting the two reflection modes cancels even powers in a local expansion. Here $F(w,d)$ approximates $2/g_r$. The trace of this score gives a congruence that rules out a reversal of the comparison for $w\ge32$. We treat the smaller bases by a finite list of inequalities valid for unbounded path lengths.
+
+\subsection{Approximating the reciprocal gap}\label{sec:kite-approx}
+For a spectral parameter $\lambda=y+y^{-1}$ with $y>1$, the kite case of \eqref{eq:endpoint} is
+\begin{equation}
+ y^{d+2}(y^2-wy-w)=\epsilon(wy^2+wy-1).
+ \label{eq:ks-hub}
+\end{equation}
+The elimination is reversible. Indeed, at $\lambda=w$ the cleared residual in \eqref{eq:hub} would be $-(w+1)(y^d+\epsilon)\ne0$. As in Lemma~\ref{lem:degrees}, deleting the terminal coordinates leaves a path, so at most two eigenvalues exceed 2.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:kite-approx}
+For $w,d\ge1$, let $X=8(d+2)z^{-d-1}$. If $X\le1/2$ then
+\begin{equation}
+ g_r=\frac{2}{F(w,d)}(1+\delta),\qquad |\delta|\le32X^2.
+ \label{eq:ks-error}
+\end{equation}
+If $32X^2\le1/2$, inversion gives
+\begin{equation}
+ |2/g_r-F(w,d)|\le12288(d+2)^2 z^{-d-2}.
+ \label{eq:ks-inverse}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $v=z/(z+1)=-z'$, $y=z(1+t)$ and $h=\epsilon z^{-d-1}$. Using $w=z^2/(z+1)$ transforms \eqref{eq:ks-hub} into
+\[
+ t=h\Phi(t),\qquad
+ \Phi(t)=\frac{(1+t)(1+vt)-z^{-3}}{(1+t+v/z)(1+t)^{d+2}}.
+\]
+On $|t|\le b=1/[2(d+2)]$ we have $z\ge(1+\sqrt5)/2$, $z^{-3}<1/4$, and
+\[
+ |\Phi(t)|\le\big((7/6)^2+1/4\big)(6/5)(6/5)^3<4.
+\]
+Here $(1-1/(2m))^{-m}$ decreases for $m\ge3$. For $|h|\le b/4$, Rouch\'e's theorem on $|t|=b$ gives one simple solution, holomorphic in $h$ and real for real $h$. At $h=\pm z^{-d-1}$ the ratio $|h|/(b/4)$ equals $X$. The numerator of $\Phi$ is positive on the real interval. The two signs therefore give two distinct $y>1$, hence the leading eigenvalues in decreasing order.
+
+For $G(t)=z(1+t)+1/[z(1+t)]$ one has $|G'(t)|<2z$ on this disk. The coefficient of $h$ in $G(t(h))-G(0)$ is
+\[
+ z(1-z^{-2})\frac{1-z^{-3}}{1+v/z}=\frac z{c_w}.
+\]
+In particular $1<c_w\le c_1<3$ since $(1+1/(z+1))/[(1-z^{-2})(1-z^{-3})]$ decreases to one. On $|h|=b/4$ the increment has modulus at most $2zb$. Subtract the two signs and sum Cauchy's bounds on the odd terms of degrees at least three. Relative to the linear term the error is at most
+\[
+ 8 c_w \frac{X^2}{1-X^2}\le32X^2.
+\]
+This proves \eqref{eq:ks-error}. For $32X^2\le1/2$ we have $|2/g_r-F(w,d)|\le2F(w,d)|\delta|$, giving \eqref{eq:ks-inverse} since $c_w<3$.
+\end{proof}
+
+\subsection{Comparison for large cliques}\label{sec:kite-large}
+We first establish \eqref{eq:ks-rule} for $w\ge32$ and $d\ge3$. In this comparison $F=F(w,d)$ and $F_+=F(w+1,d-2)$. A subscript $+$ on other quantities indicates the same change of parameters.
+
+\lab{Short paths.}For $3\le d\le w+2$ one has
+$F_+/F\le3(1+2/w)^{d-2}/w^2<1$ since $w<z<w+1$.
+For the gaps use the path resolvent $Q$ of Section~\ref{sec:kite-path}, with $P_0=1$ and $K=0$ if the larger clique has no internal path vertices. The equations $Q(R)=1/P_s(R)$ and $Q(\beta)=-1/P_s(\beta)$ still hold at $s=0$ by the unit edge between the hubs.
+For $s\ge1$, $\beta\ge w+1$ by the two induced cliques and $R\le w+2$ by maximum degree. Thus $Q'\ge(w+1)/4$ between them. There $w^s\le P_s(\lambda)\le(w+2)^s$ by the path recurrence $P_j=\lambda P_{j-1}-P_{j-2}$ with $P_1=\lambda$.
+The derivative formula uses $K^\prime(\lambda)=-[(\lambda I-A_s)^{-2}]_{11}$ for the internal path matrix $A_s$. For the larger clique put $W=w+1$. If $s_+=0$ then $\beta_+>W+1/2$ by the antisymmetric equation $(\lambda-W)(\lambda+1)=W+1$. Otherwise $\beta_+\ge W+1$ and $|K_+'|\le(\beta_+-2)^{-2}$. In either case $Q_+'\le5(w+3)$. The mean value theorem gives
+\[
+ g_r\le8/w^d,\qquad
+ g_{r+1}\ge2/[5(w+3)^{d-2}],\qquad
+ \frac{g_r}{g_{r+1}}\le\frac{20e^3}{w^2}<1 .
+\]
+
+Here $(1+3/w)^{d-2}\le e^3$, giving the same sign as the score comparison.
+
+\lab{Long paths.}For $d\ge w+3$ both exponents are at least $w+1$. The two errors in \eqref{eq:ks-inverse} sum to at most
+\[
+ 24576(w+3)^2 w^{-w-3}<w^{-4}.
+\]
+Indeed $X\le8(w+3)w^{-w-2}<1/8$ for both entries, and the bounds decrease with the exponent. It remains to prove the following arithmetic separation.
+\begin{equation}
+ \boxed{\quad |F_+-F|>w^{-4}\qquad(w\ge32,\ d\ge3).\quad}
+ \label{eq:ks-sep}
+\end{equation}
+We prove it by calculating the fractional part of a trace, then certifying a real inequality in one parameter. No independence of the two quadratic fields is needed.
+
+\lab{The trace identity.}Define $\chi(0)=0,\chi(1)=1,\chi(2)=-1$ periodically modulo 3. Put
+\[
+ U(w,d)=\frac{d(8w^2+28w-10)-(4w^2+8w-29)}{16},\qquad
+ V(w,d)=\frac{6d+22}{16(2w-1)}+\frac9{16(2w-1)^2}.
+\]
+For the sum of the two evaluations at $z,z'$ we claim
+\begin{equation}
+ \operatorname{Tr} F\equiv U(w,d)+V(w,d)+\frac{\chi(d-1)}{w+1}\pmod{\mathbb{Z}}.
+ \label{eq:ks-trace}
+\end{equation}
+For $f_0(u)=u^d/(u-1)^2$, direct substitution gives
+\[
+ \operatorname{Tr} F=\frac{w^3(w+4)}{w+1}\frac{f_0(z)-f_0(z')}{z-z'}.
+\]
+Divide $u^d$ by $(u-1)^2$. The polynomial part of $f_0$ has integer coefficients, so its divided difference lies in $\mathbb{Z}[w]$ by the recurrence for $z$. Indeed the divided differences of $u^j$ start at $0,1$ and follow $b_{j+2}=w(b_{j+1}+b_j)$. The remaining terms $d/(u-1)+1/(u-1)^2$ contribute the divided difference
+\[
+ \frac{d}{2w-1}-\frac{w-2}{(2w-1)^2}.
+\]
+Multiplying this by $w^3(w+4)/(w+1)$ gives $U+V+(d-1)/(w+1)$ by partial fractions. The polynomial part can add only an integer polynomial and another simple fraction with denominator $w+1$. Its combined residue is found at $w=-1$. There $z,z'$ become the primitive cube roots $\zeta,\zeta^{-1}$, with $(\zeta-1)^2=-3\zeta$. Hence the residue is
+$(\zeta^{d-1}-\zeta^{1-d})/(\zeta-\zeta^{-1})=\chi(d-1)$, proving \eqref{eq:ks-trace}.
+
+\lab{Excluding a near equality.}Write $x=1/w$, $L=\log w$, $Y=1/L$, $Z=xL$ and let $\eta=\log(F_+/F)$. If $|F_+-F|\le x^4$ then $|\eta|\le x^4$ since both scores exceed one. Write the second evaluation of $F$ as $(-1)^{d+1}f$ where
+\[
+ f=\frac{\sqrt D}{w+1}\frac{z^4}{(2z+1)^2}\left(\frac{z}{z+1}\right)^d.
+\]
+Indeed $z'=-z/(z+1)$. Since $U_+-U\equiv d/4\bmod\mathbb{Z}$, subtracting \eqref{eq:ks-trace} gives
+\begin{equation}
+ F_+-F\equiv d/4+Z \Delta\pmod{\mathbb{Z}},\qquad
+ \Delta=H+Y\left(\frac{\chi(d)}{1+2x}-\frac{\chi(d-1)}{1+x}\right)+(-1)^d W,
+ \label{eq:ks-residue}
+\end{equation}
+where $H=(V_+-V)/Z$ and $W=(f_+-f)/Z$. The interval certificate in Section~\ref{sec:ks-cert} proves, for every integer $w\ge32$, all $|\eta|\le x^4$ and all six residue choices,
+\begin{equation}
+ |\Delta|>x^3Y,\qquad Z|\Delta|+x^4<1/4 .
+ \label{eq:ks-certgoal}
+\end{equation}
+In particular $x^4<|Z\Delta|<1/4-x^4$. The right side of \eqref{eq:ks-residue} is then farther than $x^4$ from every integer, whether or not $4\mid d$. This contradiction proves \eqref{eq:ks-sep}. For $d\ge w+3$, \eqref{eq:ks-inverse} and the summed error bound now show that $2/g_{r+1}-2/g_r$ has the sign of $F_+-F$, proving \eqref{eq:ks-rule} for large cliques.
+
+\lab{Role of the certificate.}The equality for $\eta$ fixes a real exponent close to the putative switch. Only the trace congruence uses its integrality. The certificate encloses the whole real interval allowed by $|\eta|\le x^4$, treating the sign and residue separately. The unbounded tail is one interval containing $x=0$ in its closure.
+
+\subsection{The interval certificate for the trace bound}\label{sec:ks-cert}
+The program \texttt{trace\_certificate.py} checks \eqref{eq:ks-certgoal} as follows. In this subsection the auxiliary variables $R,Q,J$ are local to the certificate. In the program, \texttt{D} denotes $B_1$ and \texttt{d} denotes $\Delta$. Use the continuous values at zero of $\ell(t)=\log(1+t)/t$ and $e_1(t)=(\exp(t)-1)/t$. Define
+\[
+ S=\sqrt{1+4x},\quad R=\sqrt{(1+x)(1+5x)},\quad
+ P=(1+S)/2=xz,\quad Q=(1+x+R)/2=xz_+ .
+\]
+For stable enclosures form the divided differences before interval evaluation.
+\[
+ m=\frac{2+5x}{R+S},\qquad k=\frac{1+m}{2},\qquad
+ l=\frac{5-(6+5x)/(1+R)-4/(1+S)}{2(R+S)} .
+\]
+Then $R-S=xm$, $Q-P=xk$ and $k-1=xl$. With $b(u)=u\ell(xu)$ put
+\[
+ T=b(1/P),\qquad B_1=b(k/P),\qquad
+ E=\frac{l}{P+x}\ell\left(\frac{x^2l}{P+x}\right).
+\]
+Thus $xT=\log P$, $xB_1=\log(Q/P)$, and $xE=B_1-T$ since $P^2=P+x$. Express the coefficients in \eqref{eq:ks-score} as $c=S/[(1+x)(1-x^2/P^2)^2]$ and $C=R/[(1+2x)(1-x^2/Q^2)^2]$. Since $\eta=\log(C/c)+d\log(Q/P)-2\log(Q/x)$, we obtain
+\[
+ U_0=2\log Q+\log(c/C)+\eta,\quad A=dxY=\frac{2+YU_0}{B_1},
+ \qquad 2L-d\log P=\frac{2ZE-TU_0}{B_1}=M .
+\]
+The following formulas evaluate the two differences in \eqref{eq:ks-residue} without subtracting nearly equal large terms.
+\begin{align*}
+ f&=\frac{SP^4}{(1+x)(2P+x)^2}\exp(M),\qquad u=\frac{k}{P(Q+x)},\\
+ J&=Y\left[b(m/S)-b(1/(1+x))+4B_1-2b(2k/(2P+x))+2b(1/Q)\right]+Au\ell(x^2u),\\
+ W&=fJ e_1(ZJ),\\
+ H&=-\frac1{16}\left(\frac{12Y}{2+x}+\frac{12A+44xY}{4-x^2}+\frac{72x^2Y}{(4-x^2)^2}\right).
+\end{align*}
+Indeed $J=\log(f_+/f)/Z$ by the ratio of the two positive conjugate magnitudes and $(z_+/(z_++1))/(z/(z+1))=1+x^2u$. Expanding $V_+-V$ gives $H$.
+
+\lab{Rounding and coverage.}The grid is $2^{-112}\mathbb{Z}$, with outward integer rounding and integer square roots. For $q=t/(2+t)$ the series for $\ell(t)$ is $2/(2+t)$ times $\sum_{j\ge0}q^{2j}/(2j+1)$. After 36 terms the latter tail is bounded by $0.334^{72}/[73(1-0.334^2)]<2^{-112}$, since the code checks $|q|\le(1+4\cdot2^{-112})/3$. For $|t|\le1$ retain degrees 0 through 31 in $e_1(t)$, with error at most $2/33!<2^{-112}$. Integer logarithms use reduction by powers of two.
+
+The inputs $x,Y,Z$ decrease for $w\ge32$. Enclose them by endpoints, using zero lower limits on $[2^{44},\infty)$. Check \eqref{eq:ks-certgoal} for the tail and bisect integer ranges $[2^j,2^{j+1}-1]$, $5\le j<44$, only if needed. The verifier accepts 76 finite ranges and the tail, with no unresolved singleton. Each accepted range satisfies both strict inequalities in \eqref{eq:ks-certgoal} for both signs and each residue modulo three. This completes the proof of \eqref{eq:ks-sep}.
+
+\subsection{The remaining adjacent comparisons}\label{sec:kite-small}
+\lab{Small nonpath cliques.}For $1\le w\le31$ the score ratio
+\[
+ \frac{F_+}{F}=\frac{c_{w+1}}{c_w z_+^2}\left(\frac{z_+}{z}\right)^d
+\]
+is strictly increasing in $d$. The table gives the last integer $j$ for which $F_+/F<1$, in order of increasing $w$.
+\[
+\begin{array}{c|rrrrrrrr}
+w&\multicolumn{8}{c}{j\text{ in ascending order of }w}\\ \hline
+1\text{--}8&5&8&13&18&24&30&36&42\\
+9\text{--}16&49&56&63&70&77&85&92&100\\
+17\text{--}24&108&116&124&132&140&148&157&165\\
+25\text{--}31&174&182&191&200&208&217&226
+\end{array}
+\]
+The program \texttt{check\_selector.py} verifies the table as follows. Use starting exponents $m=14,7,6$ for $w=1,2,3$, respectively, $m=5$ for $4\le w\le8$, and $m=4$ for $9\le w\le31$. Bound the two relative errors for every $d\ge m$ by
+\[
+ \rho=32\max\{8(m+2)z^{-m-1},\ 8m z_+^{1-m}\}^2 .
+\]
+Both terms decrease with the exponent since consecutive ratios are at most $4/(3z)<1$. Enclose $\sqrt D$ between $k/2^{80}$ and $(k+1)/2^{80}$ for $k=\lfloor\sqrt{2^{160}D}\rfloor$ and similarly at $w+1$. Evaluate powers and positive factors by rational bounds, using the upper $z$ endpoint for a lower bound on $(1-z^{-2})^{-2}$.
+
+The checks give $\rho<1/2$, verifying the hypothesis of \eqref{eq:ks-error}. They give $F_+/F<1$ at $j$ and $>1$ at $j+1$. When $j\ge m$ the first inequality holds with right side $(1-\rho)/(1+\rho)$, and at $\max(m,j+1)$ the ratio exceeds $(1+\rho)/(1-\rho)$. Indeed $g_{r+1}/g_r=(F/F_+)(1+\delta_+)/(1+\delta)$ and the correction factor lies between these two margins. Monotonicity thus proves \eqref{eq:ks-rule} throughout $d\ge m$.
+
+For $3\le d<m$ there are 51 adjacent comparisons. For each root of rank 1 or 2, bisect at $(2i+1)/2^{80}$ using the number of sign changes of the leading determinants of $(2i+1)I-2^{80}J$, where $J$ is the compressed matrix of Section~\ref{sec:endpoints}. With diagonal $b_k$ and preceding squared edge weight $e_k$, start with $p_{-1}=0$, $p_0=1$ and use
+\[
+ p_k=(2i+1-2^{80}b_k)p_{k-1}-2^{160}e_k p_{k-2}.
+\]
+Set $e_1=0$. All pivots are nonzero since the determinants are odd. Inertia counts the roots above each probe, and subtracting consecutive-probe enclosures of the first two roots certifies the gap. All intervals separate, and the only sign reversal relative to the score is $w=1,d=5$. In fact at order 10 the two gaps lie in $(64386,64387)/10^6$ and $(63984,63985)/10^6$ for sizes 3 and 4, respectively.
+
+\lab{The path.}At $r=2$ the compressed matrix is the ordinary path, with no discarded vectors. The same test for $6\le n\le12$ gives one positive step at 6 and six negative steps. For $n\ge13$, the estimates in the proof of Theorem~\ref{th:kite}, using \eqref{eq:kitepath} at $c=3/2$ and \eqref{eq:pathkite}, give
+\[
+ g_3<2(2/3)^{n-6}<24/(n+1)^2\le g_2 .
+\]
+
+\Needspace{10\baselineskip}
+\begin{proof}[Proof of Theorem~\ref{th:kite-select}]
+The adjacent sign rule follows from Sections~\ref{sec:kite-large}--\ref{sec:kite-small}. It remains to show that the direction changes at most once. Regard $w\ge2$ as real with $d=n-2w-3\ge1$. Since $(\log z)'=1/\sqrt D$, we have
+\[
+ (\log F)''=-\frac4{\sqrt D}-\frac{d(w+2)}{D^{3/2}}+(\log c_w)''.
+\]
+The term $\tfrac12\log D$ in $\log c_w$ is concave, so
+\[
+ (\log c_w)''\le \frac1{(w+1)^2}
+  +\frac{4(w+2)}{D^{3/2}(z^2-1)}
+  +\frac{8z^2}{D(z^2-1)^2}<\frac4D.
+\]
+Indeed $D/(w+1)^2\le4/3$, $(w+2)/\sqrt D\le 2/\sqrt3$ and $z^2\ge7$. Hence $\log F$ is strictly concave. Its consecutive differences decrease strictly, so the gap steps for $r\ge4$ change sign at most once, from negative to positive. The step at 3 is negative exactly for $n\ge10$ and the step at 4 exactly for $n\ge16$, whenever defined, by Section~\ref{sec:kite-small}. Together with the path test these complete the single-minimum assertion. At orders 4 and 5 there is only one choice. The binary search therefore retains the minimizer at every step and halves the number of candidates, rounding up if necessary.
+\end{proof}
+
 \Needspace{10\baselineskip}
 \section{Scope of the method}\label{sec:end}
 The two applications use different information from the same equality. For double comets, the number of nonzero squares in the compressed spectrum records the path length up to parity, and the order fixes that parity. In the conjugation argument for Theorem~\ref{th:distinct}, at most the square 3 can be missing from the orbit, and only for $k=3$. For the kites, one direction of the signed test suffices for comparisons with a large clique. Normalized traces, a coprime-degree argument and a path comparison settle the remaining cases. Neither calculation requires finding the Galois group of a particular polynomial.
 
-Theorem~\ref{th:distinct} gives pairwise separation for $k\ge2$ at every admissible order. The integer selector of Theorem~\ref{th:rounding} and the conclusion about all trees in Theorem~\ref{th:comet} retain their hypothesis $n\ge200$. Theorem~\ref{th:kite} covers every order in the double-kite family. The structural threshold for general connected graphs remains unspecified.
+Theorem~\ref{th:distinct} gives pairwise separation for $k\ge2$ at every admissible order. The integer selector of Theorem~\ref{th:rounding} and the conclusion about all trees in Theorem~\ref{th:comet} retain their hypothesis $n\ge200$. Theorems~\ref{th:kite} and~\ref{th:kite-select} give pairwise separation and exact selection for every order in the double-kite family. The structural threshold for general connected graphs remains unspecified.
 
-\lab{Reproducibility.}The program \texttt{paper\_check.py} verifies \eqref{eq:endpoint} and the fixed inequalities, including the $2\,890$ pairs in Corollary~\ref{cor:full} and the constants in Theorem~\ref{th:rounding}. It tests the Pad\'e identities at selected degrees. For Theorem~\ref{th:distinct} it checks the $5\,680$ pairs in \eqref{eq:all-switch} and certifies all $440$ small-order comparisons. For double kites the program checks the trace orderings as polynomial inequalities, the initial means and the path estimates. The option \texttt{-{}-details} prints the switching exponents and gap enclosures. The program \texttt{optimal\_leaves.py} implements the integer selector. As an independent check, \texttt{test\_selector.py} uses tridiagonal inertia to certify selected gap comparisons.
+\lab{Reproducibility.}The program \texttt{paper\_check.py} verifies \eqref{eq:endpoint} and the fixed inequalities, including the $2\,890$ pairs in Corollary~\ref{cor:full} and the constants in Theorem~\ref{th:rounding}. It tests the Pad\'e identities at selected degrees. For Theorem~\ref{th:distinct} it checks the $5\,680$ pairs in \eqref{eq:all-switch} and certifies all $440$ small-order comparisons. For double kites the program checks the trace orderings as polynomial inequalities, the initial means and the path estimates. The option \texttt{-{}-details} prints the switching exponents and gap enclosures. The program \texttt{optimal\_leaves.py} implements the double-comet selector. As an independent check, \texttt{test\_selector.py} uses tridiagonal inertia to certify selected gap comparisons.
+
+The double-kite selector \texttt{optimal\_clique.py} uses the variable \texttt{a} for the hub distance $d$. It first encloses $c_w z_+^2(z/z_+)^d$ and $c_{w+1}$ by directed integer rounding on a dyadic grid. Overlap invokes the exact sign rule in Section~\ref{sec:kite-select}. For Theorem~\ref{th:kite-select}, run \texttt{python3 -I -O check\_selector.py}. The finite inequalities of Section~\ref{sec:kite-small} and the interval certificate of Section~\ref{sec:ks-cert} are part of the proof. Separate regression tests use tridiagonal inertia through order 36 and on both sides of the switches after orders 97, 206, 269, 302 and 324.
 
 The folder \texttt{checks/theorem-2-1} holds independent finite tests of Theorem~\ref{th:reconstruction} at $B=1$: $1\,975\,798$ exact comparisons of distinct admissible pairs with equal gaps in five real biquadratic fields, a cyclic cubic field and a dihedral quartic field, including $17\,301$ comparisons with nonreal conjugates of the gap and $15\,832$ instances of case (b), with no failure. They also test the sign identity of Lemma~\ref{lem:signs} on every pair of distinct incident edges in the real fields, and check Examples~\ref{ex:range} and~\ref{ex:isolated} exactly. These tests of the reconstruction theorem use integer and rational arithmetic and are independent of its proof.
 

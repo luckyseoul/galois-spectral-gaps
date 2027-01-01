@@ -4,7 +4,9 @@ Nicholas Perry · [ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4
 
 31 December 2026 · Research draft for independent review · Archive [doi:10.5281/zenodo.25678803](https://doi.org/10.5281/zenodo.25678803) (all versions)
 
-**Revision draft.** Theorem 1.2 covers every admissible double kite, including the path.
+**Revision draft.** Theorem 1.2 separates all double-kite gaps at each
+order $n\ge4$. Theorem 5.6 gives the exact clique-size selector.
+The main paper includes the full proof on pages 24–29.
 
 **Version 2 results.** Theorem 4.5 gives an integer rule for selecting the minimizing
 double comet for $n\ge 200$. Theorem 4.6 separates all nonpath double-comet
@@ -17,7 +19,7 @@ a pair of squares. The second detects ordered stabilizers by signs.
 
 [Read the paper (PDF)](galois-spectral-gaps.pdf) · [LaTeX source](galois-spectral-gaps.tex) · [Arithmetic checks](paper_check.py) · [Tests of Theorem 2.1](checks/theorem-2-1)
 
-[Double-kite selector (PDF)](kite-selector.pdf) · [LaTeX source](kite-selector.tex) · [Run the selector](optimal_clique.py) · [Verify the proof](check_selector.py)
+[Double-kite selector](optimal_clique.py) · [Proof checks](check_selector.py) · [Interval certificate](trace_certificate.py)
 
 ## Prior work
 
@@ -51,6 +53,10 @@ the author's conference summary of its results.
   for sizes 3 and 5 coincide when $12\mid n$, but the degrees of those
   gaps differ. For $n\ge100$ the earlier bound on the minimizing size
   ($r\ge7$) is retained as a separate corollary.
+- **Double-kite selector (Theorem 5.6).** The gaps strictly decrease to
+  the minimum and then strictly increase, allowing an empty side.
+  [Binary search](optimal_clique.py) finds the minimizing size for every
+  $n\ge4$ using integer arithmetic.
 - **Structural implications.** Earlier structural results yield uniqueness
   among trees from order 200 and among connected graphs for all
   sufficiently large orders. The latter threshold remains unspecified.
@@ -68,9 +74,10 @@ the author's conference summary of its results.
 
 ## Exact double-kite selector
 
-The [supplement](kite-selector.pdf) gives a computer-assisted proof that the
-gaps decrease strictly to the minimum and then increase strictly, allowing an
-empty side. It is a research draft for independent review.
+Sections 5.6–5.10 of the [main paper](galois-spectral-gaps.pdf) give the
+computer-assisted proof of Theorem 5.6. The score in (5.5) approximates
+twice the reciprocal gap. In the main paper $d=n-2r+1$ denotes the distance
+between hubs. The code and [standalone note](kite-selector.pdf) call it `a`.
 
 For every integer $n\ge4$, [optimal_clique.py](optimal_clique.py) returns the
 unique minimizing clique size $r$ for $\mathrm{DK}(r,n-2r)$. It uses
@@ -88,19 +95,19 @@ The outputs are 5, 37 and 42862. In Python, call `optimal_clique(n)` or
 `exact_step(n, r)`. The latter returns the sign of $g_n(r+1)-g_n(r)$.
 A negative sign means the larger clique gives a smaller gap.
 
-### Verify the supplement
+### Verify Theorem 5.6
 
 Run `python3 -I -O check_selector.py` from the repository root with Python
 3.9 or later and the standard library. Compare the output with
 [kite-selector-checks.txt](kite-selector-checks.txt). The proof uses both
-the finite checks in Section 6 and the [interval certificate](trace_certificate.py)
-in Section 5. The certificate covers 76 finite ranges and the unbounded tail
+the finite checks in Section 5.10 and the [interval certificate](trace_certificate.py)
+in Section 5.9. The certificate covers 76 finite ranges and the unbounded tail
 starting at $w=2^{44}$, where $w=r-2$. Run it alone with
 `python3 -I -O trace_certificate.py`.
 
 Additional tests check every adjacent step through order 36 by tridiagonal
 inertia, plus both sides of the switches after orders 97, 206, 269, 302
-and 324. Build the [source](kite-selector.tex) by running
+and 324. The earlier [standalone source](kite-selector.tex) can also be built with
 `pdflatex -interaction=nonstopmode -halt-on-error kite-selector.tex` twice.
 
 ## Uniform rounding
@@ -113,7 +120,7 @@ $$
 q^{A+10}(q+2)^2 < (q+1)^{A+6}(q-1)^4.
 $$
 
-The proof on pages 13–15 uses cancellation between the two reflection
+The proof in Section 4.5 uses cancellation between the two reflection
 modes and a determinant of consecutive Padé approximants. It gives a
 second proof that adjacent gaps cannot tie. The original conjugation
 proof of uniqueness retains the 17 thresholds. Corollary 4.4 also
@@ -148,15 +155,16 @@ pdflatex -interaction=nonstopmode -halt-on-error galois-spectral-gaps.tex
 
 ## Verify the arithmetic
 
-The three commands below use the Python 3.9+ standard library and no external data.
+These commands use the Python 3.9+ standard library and no external data.
 
 ```sh
 python3 -I -O paper_check.py
+python3 -I -O check_selector.py
 python3 -I test_selector.py -v
 python3 -I optimal_leaves.py 200
 ```
 
-The last command prints 25, the number of leaves per hub. The selector
+The last command prints 25, the number of leaves per hub. The double-comet selector
 accepts a single integer order of at least 200. It uses $O(\log n)$
 comparisons with integers of up to $O(n\log n)$ bits each.
 
