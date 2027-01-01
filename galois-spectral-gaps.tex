@@ -22,7 +22,7 @@ pdfauthor={Nicholas Perry},pdfsubject={Spectral graph theory, Galois conjugation
 \linespread{0.985}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Galois spectral gaps}\quad Minimum adjacency gaps}}
-\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 28 December 2026}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 31 December 2026}}
 \fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
 \fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
@@ -63,6 +63,7 @@ pdfauthor={Nicholas Perry},pdfsubject={Spectral graph theory, Galois conjugation
 \setlength{\emergencystretch}{1.3em}
 \widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
 \raggedbottom
+\AddToHook{cmd/subsection/before}{\Needspace{5\baselineskip}}
 \begin{document}
 \thispagestyle{plain}
 
@@ -74,11 +75,11 @@ Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006
 {\small\color{slate}Archive \href{https://doi.org/10.5281/zenodo.25678803}{doi:10.5281/zenodo.25678803} (all versions)\quad$\cdot$\quad Code \href{https://github.com/luckyseoul/galois-spectral-gaps}{github.com/luckyseoul/galois-spectral-gaps}\par}
 \vspace{0.4em}
 
-{\small\lab{Version 2.}Theorem~\ref{th:rounding} gives an integer rule for selecting the minimizing double comet for $n\ge200$. Theorem~\ref{th:distinct} separates all nonpath double-comet gaps at each order $n\ge6$.\par}
+{\small\lab{Revision draft.}Theorem~\ref{th:kite} now covers all admissible clique sizes, including the path. The double-comet proofs in Section~\ref{sec:cy} are unchanged from version 2.\par}
 
 \lab{Prior work.}This paper completes earlier work. The structural theorems are due to Cai, Chen and Zhang~\cite{CCZ} for trees and to Liu, Tait and Wang~\cite{LTW} for connected graphs, answering conjectures of Jovovi\'c, Koledin and Stani\'c~\cite{JKS} and of Stani\'c~\cite{St}; the question of the optimal parameter was raised in~\cite[Section~7]{CCZ}. The reconstruction step rests on Whitney's line-graph theorem~\cite{Whitney}, and its second proof uses the signed line-graph conventions of Zaslavsky~\cite{Z84} and Stani\'c~\cite{St25}. Differences of conjugates and of Pisot numbers were studied by Dubickas and Smyth~\cite{DS}, Dubickas~\cite{Dub02,Dub23,Dub24}, Dubickas, Hare and Jankauskas~\cite{DHJ} and Bertin and Za\"imi~\cite{BZ}. The double-comet case extends the author's earlier notes~\cite{PerryDC,Perry}.
 
-\lab{Abstract.}We study what a difference $g=x-y$ reveals about two real algebraic numbers with few conjugates of large modulus. Under explicit separation hypotheses, the orbit graph of $\{x^2,y^2\}$ is determined up to isomorphism with one sharp exception. A second argument reads signs of incidence directly from the conjugates of $g$. A product of three such signs separates Whitney's triangle from the claw, and the reconstruction becomes Galois-equivariant on every orbit graph that is not a matching; an explicit quadratic example shows that the qualification is necessary. As $x$ increases at fixed $g$, the vertex count cannot decrease. With just one large conjugate per number, a signed test recovers the two ordered stabilizers unless they coincide. At each order $n\ge6$, nonpath balanced double comets have pairwise distinct adjacency gaps. The proof combines conjugation, analytic estimates and exact finite checks. For $n\ge200$ the minimizing double comet is unique, and Pad\'e approximation gives an integer comparison for each adjacent pair in the candidate interval. At fixed order, double kites with clique sizes at least seven have pairwise distinct gaps, and the minimizing size is unique for $n\ge100$. Known structural results imply uniqueness among trees for $n\ge200$ and among connected graphs for all sufficiently large orders.
+\lab{Abstract.}We study what a difference $g=x-y$ reveals about two real algebraic numbers with few conjugates of large modulus. Under explicit separation hypotheses, the orbit graph of $\{x^2,y^2\}$ is determined up to isomorphism with one sharp exception. A second argument reads signs of incidence directly from the conjugates of $g$. A product of three such signs separates Whitney's triangle from the claw, and the reconstruction becomes Galois-equivariant on every orbit graph that is not a matching; an explicit quadratic example shows that the qualification is necessary. As $x$ increases at fixed $g$, the vertex count cannot decrease. With just one large conjugate per number, a signed test recovers the two ordered stabilizers unless they coincide. At each order $n\ge6$, nonpath balanced double comets have pairwise distinct adjacency gaps. The proof combines conjugation, analytic estimates and exact finite checks. For $n\ge200$ the minimizing double comet is unique, and Pad\'e approximation gives an integer comparison for each adjacent pair in the candidate interval. At each order $n\ge4$, all double kites have pairwise distinct gaps and the minimizing clique size is unique. Known structural results imply uniqueness among trees for $n\ge200$ and among connected graphs for all sufficiently large orders.
 
 {\small\textit{Keywords.} Adjacency spectral gap, Galois conjugation, line graph, signed graph, double comet, double kite.}
 
@@ -122,10 +123,10 @@ Jovovi\'c, Koledin and Stani\'c \cite{JKS} conjectured that some balanced double
 For every $n\ge200$ there is exactly one integer $k$ minimizing $g(C(k,n-2k))$ over $0\le k\le\lfloor(n-2)/2\rfloor$. Consequently the tree minimizing $g$ is unique up to isomorphism in this range.
 \end{theorem}
 \begin{theorem}[Double kites]\label{th:kite}
-At fixed $n$, the numbers $g(\DK(r,n-2r))$ are pairwise distinct for $7\le r\le\lfloor n/2\rfloor$. For $n\ge100$ there is a unique minimizing $r$ over all $2\le r\le\lfloor n/2\rfloor$. Consequently the connected graph minimizing $g$ is unique up to isomorphism for all sufficiently large $n$.
+For every $n\ge4$, the numbers $g(\DK(r,n-2r))$ are pairwise distinct for $2\le r\le\lfloor n/2\rfloor$. In particular the minimizing clique size is unique. Consequently the connected graph minimizing $g$ is unique up to isomorphism for all sufficiently large $n$.
 \end{theorem}
 
-The structural theorems enter only in the final assertion of each result. The threshold 100 concerns the double-kite family. Section~\ref{sec:cy} proves uniqueness for double comets by conjugation and 17 fixed rational thresholds. Theorem~\ref{th:rounding} determines the direction of every adjacent comparison in the candidate interval, so binary search finds the minimizing $k$ without computing eigenvalues.
+The structural theorems enter only in the final assertion of each result. Section~\ref{sec:cy} proves uniqueness for double comets by conjugation and 17 fixed rational thresholds. Theorem~\ref{th:rounding} determines the direction of every adjacent comparison in the candidate interval, so binary search finds the minimizing $k$ without computing eigenvalues.
 
 There is also a stronger separation result. Theorem~\ref{th:distinct} shows that at every order $n\ge6$ the gap determines $k$ among all nonpath balanced double comets. Its proof covers parameters far from the minimum and uses two finite integer certificates.
 
@@ -836,45 +837,148 @@ Their separation is $147\,428\,242/2^{48}$ on the original scale.
 
 \Needspace{14\baselineskip}
 \section{Application II. Double kites}\label{sec:kite}
-For $\DK(r,s)$ put $w=r-2$. Here the negative spectrum is confined to the band. We can use the signs of the conjugates of the gap directly.
+Write $g_r=g(\DK(r,n-2r))$ and let $M_r$ be the mean of its images under the Galois group of a common splitting field. Equality of gaps forces equality of means. There is one infinite family of ties between the means for $3\le r\le6$. We separate it by the degree of the gap. When the larger clique has size at least seven, its signed test forces a stabilizer inclusion on the smaller graph.
 
-\subsection{Degrees of the two leading roots}
+\subsection{Degrees and traces}
+For $r\ge3$ put $w=r-2$, $s=n-2r$, $d=s+1$ and $h=\mathbf1_{2\mid n}$. The dimensions and traces of the symmetric and antisymmetric blocks before removing factors are
+\[
+ A=\lceil(s+4)/2\rceil,\quad B_0=\lfloor(s+4)/2\rfloor,\qquad
+ T_+=w+h,\quad T_-=w-h.
+\]
+Indeed the terminal diagonal contributes $w$ in each block. For even $n$ the central edge contributes $+1,-1$, respectively. Denote the degrees and traces after the deletions below by $a,b$ and $u,v_-$, in the same order. Subscripts $r$ or $t$ specify the clique size.
+
 \begin{lemma}\label{lem:degrees}
-For $r\ge7$ the matrix $J$ has exactly two roots outside $[-2,2]$, namely $R$ and $\beta$, and neither endpoint of the band is a root. The degrees of $R$ and $\beta$ over $\Q$ are
+For $r\ge4$, and for $r=3$ with $s\ge2$, the only roots of $J$ outside $(-2,2)$ are $R>\beta>2$. The minimal polynomials of $R,\beta$ are the respective block polynomials with precisely the indicated factors removed.
+\[
+\begin{array}{llcc}
+\toprule
+ &\text{condition}&+&-\\ \midrule
+r\ge3&d\equiv2\pmod3& &X+1\\
+r=3&d\equiv3\pmod6&X-1&\\
+r=3&d\equiv0\pmod6&&X-1\\
+r=3&d\equiv7\pmod{12}&X^2-3&\\
+r=3&d\equiv1\pmod{12}&&X^2-3\\
+\bottomrule
+\end{array}
+\]
+In particular, by \eqref{eq:trace},
 \begin{equation}\label{eq:degrees}
- a=\left\lceil\frac{s+4}{2}\right\rceil,\qquad
- b=\left\lfloor\frac{s+4}{2}\right\rfloor-\mathbf{1}_{3\mid s+2},
+ M_r=u/a-v_-/b .
 \end{equation}
-respectively. Each is the only large root of its own minimal polynomial for $B=2$.
 \end{lemma}
 \begin{proof}
-The terminal coordinates give a principal submatrix $wI_2$, so $\beta\ge w>2$. Deleting them leaves a path with largest eigenvalue below 2, giving $\lambda_3(J)<2$. To bound the other end of the spectrum, eliminate the terminals in $2I+J$. Their pivots are $w+2>0$. The Schur complement has off-diagonal entries 1, interior diagonal entries 2 and endpoint diagonal entries
-\[
- 2-\frac{w+1}{w+2}=1+\frac1{w+2}.
-\]
-Conjugating by alternating signs gives a path Laplacian with strictly positive additions at both endpoints. Its quadratic form is positive definite, ruling out all eigenvalues of $J$ at or below $-2$.
+The antisymmetric block begins with a two by two principal submatrix with diagonal $w,0$ and off-diagonal $\sqrt{w+1}$ if $s\ge1$. Its top eigenvalue is $w+1$, strictly increased by the next coordinate when $s\ge2$. For $s=0$ the second diagonal is $-1$, and the determinant at 2 is $3(2-w)-(w+1)<0$ for $w\ge2$. Deleting both terminals of $J$ leaves a path, so $\lambda_3(J)<2$. Eliminating them in $2I+J$ gives pivots $w+2$ and, after alternating signs, a path Laplacian with $1/(w+2)$ added at each endpoint. This proves positive definiteness.
 
-The symmetric and antisymmetric blocks contain $R$ and $\beta$ respectively. Any irreducible factor containing neither has all roots in $(-2,2)$. Since $v=w>2$, Lemma~\ref{lem:norm} leaves only the possible factor $X+1$ in the antisymmetric block. Simplicity permits it only once. Each block, after this deletion if necessary, is therefore irreducible. The dimensions of the two reflection spaces for $s+4$ coordinates give \eqref{eq:degrees}.
+By reflection and simplicity, any extra irreducible factor has all roots in $(-2,2)$. For $w>2$ apply Lemma~\ref{lem:norm}. At $w=2$ the same norm proof gives either $W_\epsilon=0$ or equality in every bound $|W_\epsilon|\le1$. Equality forces $z^{d+4}=\epsilon$ and $W_\epsilon=\epsilon$. Thus $(z+1)(z^{-2}+z)=1$, or $\lambda^2+\lambda-3=0$, whose other root is below $-2$. This leaves just the first row.
+
+For $w=1$ and $\lambda=1$, the terminal equations force zero hub values. The interior coordinates are proportional to $\sin(i\pi/3)$, so $3\mid d$ and the reflection sign is $(-1)^{d/3+1}$. The hub equations determine the terminal values. For $\lambda\ne1$ write $\lambda=z+z^{-1}$. All conjugates of the algebraic integer $z$ have modulus one, so $z$ is a root of unity (the powers have bounded degree and bounded integral polynomial coefficients). Put $q=z-z^{-1}$. Equation~\eqref{eq:endpoint} becomes
+\[
+ \omega=\epsilon z^{d+2}=\frac{q+1}{q-1}.
+\]
+If $\omega$ has order $m$, then $m\ne1$ and a conjugation taking it to $e^{2\pi i/m}$ gives $|\cot(\pi/m)|\le2$. Thus $\cos(2\pi/m)\le3/5$ and $m\le6$. Indeed $2\cos(2\pi/7)$ is the largest root of $X^3+X^2-2X-1$ by summing the seventh roots of unity, and this polynomial is negative at $6/5$. Order 2 would give $q=0$. Orders 3 and 5 give a conjugate of $-q^2$ equal to $1/3$ or $1+2/\sqrt5$, respectively, neither an algebraic integer. For orders 4 and 6 we obtain $\lambda^2=4+q^2=3$ and $1$, respectively. Substitution of $z=e^{i\pi/6}$ gives $d\equiv1\pmod6$ with sign $-1$ at $1\bmod12$ and $+1$ at $7\bmod12$. Rationality of the block supplies $-\sqrt3$ as well. Substitution of $z=e^{2\pi i/3}$ gives the first row. The endpoint equation is reversible here, proving sufficiency. Each remaining block has a single outlier and no further factor, as claimed.
 \end{proof}
 
+\subsection{Using the signed test on one graph}
 \begin{proposition}\label{prop:kite}
-Two double kites of the same order and distinct clique sizes at least seven have different gaps.
+Suppose $2\le r<t$, $t\ge7$ and $g_r=g_t$. Then $r=2$, $n$ is even and $M_t=2/A_t$.
 \end{proposition}
 \begin{proof}
-Suppose otherwise. For both graphs $R\le r$ by the maximum degree bound and $\beta\ge r-2$, so $g\le2$. Also $\beta\ge6$ for $r\ge8$. If $r=7$, the existence of a larger competitor forces $s\ge2$. The two cliques then induce $2K_7$, giving $\beta\ge6$ by interlacing.
+Write $U_i,V_i$ for the stabilizers of $R_i,\beta_i$. For $i=t$ we have $R_t>t-1\ge6$ by the proper induced clique. Thus $\sigma\in U_t\setminus V_t$ implies $\sigma g_t>4$. For the path $r=2$ all conjugates of both roots lie in $(-2,2)$, making this impossible. For $r\ge3$ it forces $\sigma\in U_r$ since otherwise $\sigma R_r<2$ and $\sigma\beta_r>-2$. A nonempty difference generates $U_t$ as in Theorem~\ref{th:signed}. This would give $U_t\subseteq U_r$, hence $a_t\ge a_r$, whereas $A_r=A_t+t-r$ and only $r=3$ can lose symmetric degrees, at most two.
 
-Work in a common splitting field. Lemma~\ref{lem:degrees} permits Theorem~\ref{th:signed} with $B=2$, $x=R$ and $y=\beta$. If the two stabilizers differ for one candidate, the gap determines both indices for either candidate. In particular it determines $a$, which decreases by one with every unit increase in $r$ because $s=n-2r$.
+Thus $U_t\subseteq V_t$. Strict inclusion would make $a_t$ a proper multiple of $b_t$. Since $0\le a_t-b_t\le2$, this requires $b_t\le2$. The block dimensions and first deletion row leave only $s_t=1$, with $(a_t,b_t)=(3,1)$. Then $\beta_t=t-1\ge6$ and every $\sigma\in V_t\setminus U_t$ gives $\sigma g_t<-4$, again impossible for a path. Otherwise it forces $\sigma\in V_r$ and hence $V_t\subseteq V_r$, contradicting $b_r>1$ by the table.
 
-In the remaining case the two stabilizers coincide within each candidate. Thus $a=b=H$, say. By \eqref{eq:degrees} we have $s+4=2H$ with no deleted factor. In the symmetric and antisymmetric bases of paired, normalized coordinate vectors, the central unit edge contributes $+1$ and $-1$, respectively, to the last diagonal entry. The only other diagonal contribution is $w$ in each block. The two traces are therefore $w+1$ and $w-1$. By \eqref{eq:trace} the mean of the conjugated gap is
-\[
- \frac1{|G|}\sum_{\sigma\in G}\sigma g
- =\frac{w+1}{H}-\frac{w-1}{H}=\frac2H.
-\]
-This fixes $H$ and hence $r$, also a contradiction.
+Now $U_t=V_t$, so $a_t=b_t$, forcing even $n$ and no deletion at $t$. Thus $M_t=2/A_t$. For $r\ge4$ the table gives $M_r\le2/A_r$ since any deletion increases the antisymmetric mean. For $r=3$ the symmetric trace is at most two and the antisymmetric trace is nonnegative at even order, giving $M_3\le2/(A_3-2)$. Both bounds are strictly below $2/A_t$ for $r<t$, $t\ge7$.
 \end{proof}
 
-\subsection{An explicit threshold within the family}
-We include the estimates needed to exclude smaller cliques. The diameter and path-resolvent arguments follow \cite[Lemma 2.1 and Lemmas 3.3--3.4]{LTW}.
+\subsection{The four small nonpath sizes}
+\begin{lemma}\label{lem:smallkites}
+For $n\ge14$ the gaps at $3,4,5,6$ are pairwise distinct.
+\end{lemma}
+\begin{proof}
+Put $x=\lceil n/2\rceil-1=A_3$. For $4\le r\le6$ set $A=x+3-r$, $e=\mathbf1_{3\mid n-2r+2}$. Both parities in \eqref{eq:degrees} give
+\[
+ M_r=\frac{r-2+h}{A}-\frac{r-2-h+e}{A-1+h-e}.
+\]
+The following orderings result after substitution.
+\[
+\begin{array}{ccl}
+\toprule
+ n\bmod12&M_3&\text{comparison of means}\\ \midrule
+ 0&2/(x-2)&M_4<M_3=M_5<M_6\\
+ 6&2/x&M_4<M_3<M_5<M_6\\
+ 2,8&1/(x-1)&M_5<M_3<M_4<M_6\\
+ 4,10&(x-2)/(x(x-1))&M_6<M_3<M_4<M_5\\
+ 1,7&-(x+2)/(x(x-2))&M_6<M_3<M_5<M_4\\
+ 3,9&-1/(x(x-1))&M_4<M_6<M_5<M_3\\
+ 5,11&1/x&M_5<M_6<M_4<M_3\\
+ \bottomrule
+\end{array}
+\]
+For a direct check, clear the positive denominators in each adjacent difference and substitute $x=6+y$, or $x=7+y$ in the row $3,9$ where $n\ge15$. Each strict difference has nonnegative coefficients and positive constant. For example $M_6-M_4$ in that row has numerator $x^2-5x-8=y^2+9y+6$ over $(x-4)(x-3)(x-1)$.
+
+If $12\mid n$ (including $n=12$), the degrees at $r=3$ are $x-2,x$ with $x$ odd, hence coprime. The compositum has degree $x(x-2)$ by divisibility and the product bound. Thus the orbit of the ordered pair contains every pair of conjugates. The map taking a pair to its difference has constant fiber size by transitivity. Its largest value has just one preimage, the largest first coordinate paired with the smallest second coordinate. Therefore
+\[
+ [\Q(g_3):\Q]=x(x-2)>(x-2)^2\ge[\Q(g_5):\Q],
+\]
+since both degrees at $5$ are $x-2$. At $n=12$ the two degree bounds are $15$ and $9$.
+\end{proof}
+
+\subsection{The path and the initial orders}
+Put $N=n+1$. At $r=2$ the graph is a path and
+\begin{equation}\label{eq:pathkite}
+ g_2=4\sin(3\pi/(2N))\sin(\pi/(2N))\ge24/N^2,\qquad
+ M_2=\frac{2\mu(2N)}{\varphi(2N)}-\frac{2\mu(N)}{\varphi(N)}
+ \quad(n\ge6).
+\end{equation}
+Use the chord on $[0,\pi/4]$ for the sines. The first two roots are $2\cos(\pi/N),2\cos(2\pi/N)$. Averaging a primitive $k$th root gives $\mu(k)/\varphi(k)$ by M\"obius inversion of the sum of all $k$th roots.
+
+For a comparison using the path resolvent as in \cite[Lemmas 3.3--3.4]{LTW}, assume $s\ge1$, $r\ge3$ and $\beta>2$. Use the internal path matrix $A_s$, $P_j(X)=\det(XI-A_j)$ and $K(X)=[(XI-A_s)^{-1}]_{11}$. The opposite endpoint entry is $1/P_s(X)$ by cofactors. Eliminating the terminals and the internal path in both reflection modes gives
+\[
+ Q(R)=1/P_s(R),\qquad Q(\beta)=-1/P_s(\beta),\qquad
+ Q(X)=X-\frac{w+1}{X-w}-K(X).
+\]
+Since $\beta\ge w+1$, on $[\beta,R]$ we have $K'=-[(XI-A_s)^{-2}]_{11}<0$ and $Q'>1$. Hence $g_r<Q(R)-Q(\beta)$. The recurrence $P_0=1$, $P_1=X$, $P_j=XP_{j-1}-P_{j-2}$ gives
+\begin{equation}\label{eq:kitepath}
+ g_r<2/c^s\qquad(c>1,\ \beta\ge c+c^{-1})
+\end{equation}
+by induction on $P_j/P_{j-1}\ge c$.
+
+\begin{proof}[Proof of Theorem~\ref{th:kite}]
+First suppose $n\ge14$. For a tie with $t\ge7$, Proposition~\ref{prop:kite} reduces us to a path and even $n$. Now $N$ is odd and
+\[
+ -4\mu(N)/\varphi(N)=M_2=M_t=4/(s_t+4).
+\]
+Thus $\mu(N)=-1$ and $\varphi(N)=s_t+4$. A prime $N$ would give $t=2$, so $N$ has at least three distinct odd prime factors and is squarefree. Hence $\varphi(N)\ge48$ and $N\le\varphi(N)^2$ since $p\le(p-1)^2$ for odd primes. By \eqref{eq:kitepath} with $c=5$,
+\[
+ g_t<2/5^{s_t}<24/(s_t+4)^4\le g_2.
+\]
+The middle inequality holds at $s_t=4$ and persists by the ratio of successive terms.
+
+For $r=3,4,5,6$ use $c=3/2,2,3,9/2$, respectively. For $r\ge4$ it suffices that $\beta\ge r-1$. For $r=3$ and $s\ge5$ the graph induces two disjoint triangles each with a pendant path of two edges. Each component has spectral radius above $11/5$ since
+\[
+ X-\frac{2}{X-1}-\frac{X}{X^2-1}
+\]
+is $-19/480$ at $11/5$ and positive for large $X$ (eliminate the two branches at the hub). Interlacing gives $\beta>11/5>3/2+2/3$. For each of the four choices $2/c^{n-2r}<24/(n+1)^2$ at $n=14$ and thereafter since $(15/14)^2<3/2$. For $r=3$ it already holds at 13. This excludes the path, and Lemma~\ref{lem:smallkites} finishes $n\ge14$.
+
+At orders 4 and 5 there is one choice. For the remaining orders the exact means from \eqref{eq:degrees} and \eqref{eq:pathkite} are
+\[
+\begin{array}{c|rrrrr}
+ n&M_2&M_3&M_4&M_5&M_6\\ \hline
+ 6&2/3&1\\
+ 7&0&-5/3\\
+ 8&0&1/2&1\\
+ 9&-1/2&-1/12&-7/3\\
+ 10&2/5&1/6&2/3&1\\
+ 11&0&1/5&-1/6&-3\\
+ 12&1/3&2/3&1/12&2/3&1\\
+ 13&-1/3&-1/3&-1/10&-1/4&-11/3
+\end{array}
+\]
+For the two entries outside Lemma~\ref{lem:degrees} at $r=3$, the leading roots at $n=6$ are $1+\sqrt2,\sqrt3$. At $n=7$ the symmetric polynomial is $X^3-X^2-4X+2$, irreducible by the rational root test, and $\beta=2$. The two equalities of means were separated above by degree at 12 and by the path bound at 13. Pairwise separation implies a unique minimizing size. The structural conclusion follows from \cite[Theorem 1.1]{LTW} for sufficiently large $n$.
+\end{proof}
+
+\subsection{A bound on the minimizing size}
+The original order threshold also gives information about the location of the minimum. We retain the diameter estimate from \cite[Lemma 2.1]{LTW}.
 
 \begin{lemma}\label{lem:diameter}
 Every connected graph of order $n\ge2$ and diameter $D$ satisfies
@@ -895,30 +999,24 @@ On a shortest $i,j$ path of length $l$, the product across each edge is at least
 Insert this in the second identity and use $2\sum_{i<j}p_i p_j=(\sum_i p_i)^2-1\le n-1$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{th:kite}]
-The first assertion is Proposition~\ref{prop:kite}. For $n\ge100$ and $r\le5$ use $R\le5$ and $D\le n-1$ in Lemma~\ref{lem:diameter}. For $r=6$ use $R\le6$ and $D=s+3=n-9$. In either case
+\begin{corollary}
+For $n\ge100$ the unique minimizing clique size is at least seven.
+\end{corollary}
+\begin{proof}
+For $n\ge100$ and $r\le5$ use $R\le5$ and $D\le n-1$ in Lemma~\ref{lem:diameter}. For $r=6$ use $R\le6$ and $D=s+3=n-9$. In either case
 \begin{equation}\label{eq:kitebound}
  g\ge\frac{2}{n(n-1)\max(5^{n-2},6^{n-10})}.
 \end{equation}
-Compare $\DK(15,n-30)$, where $s=n-30$ and $\beta\ge14$ by the induced $2K_{15}$. Let $A_s$ be the adjacency matrix of the internal path, $P_s(x)=\det(xI-A_s)$ and $K(x)$ the first diagonal entry of $(xI-A_s)^{-1}$. The opposite endpoint entry is $1/P_s(x)$ by cofactors. Eliminating the internal path and the two terminals in the two reflection modes gives
-\[
- Q(R)=\frac1{P_s(R)},\quad Q(\beta)=-\frac1{P_s(\beta)},\qquad
- Q(x)=x-\frac{14}{x-13}-K(x).
-\]
-For $x\ge14$, $K'(x)=-[(xI-A_s)^{-2}]_{11}<0$, so $Q'(x)\ge1$. Also $P_0=1,\ P_1=x$ and $P_j=xP_{j-1}-P_{j-2}$ imply $P_j\ge13P_{j-1}>0$ by induction. Consequently
-\[
- g\le Q(R)-Q(\beta)\le 2/13^{n-30}.
-\]
-At $n=100$ we have $13^{70}>100\cdot99\max(5^{98},6^{90})$. At each subsequent step the left side of the corresponding inequality grows by a factor of 13 and the right by at most $6(n+1)/(n-1)<13$. Thus the comparator beats \eqref{eq:kitebound}. The minimizing clique size is at least seven and is unique by Proposition~\ref{prop:kite}. The final assertion follows from \cite[Theorem 1.1]{LTW} for all sufficiently large $n$.
+Compare $\DK(15,n-30)$, where $\beta\ge14$ by the induced $2K_{15}$. Equation~\eqref{eq:kitepath} with $c=13$ gives $g_{15}<2/13^{n-30}$. At $n=100$ we have $13^{70}>100\cdot99\max(5^{98},6^{90})$. At each subsequent step the left side of the corresponding inequality grows by a factor of 13 and the right by at most $6(n+1)/(n-1)<13$. Thus the comparator beats \eqref{eq:kitebound}.
 \end{proof}
 
 \Needspace{10\baselineskip}
 \section{Scope of the method}\label{sec:end}
-The two applications use different information from the same equality. For double comets, the number of nonzero squares in the compressed spectrum records the path length up to parity, and the order fixes that parity. In the conjugation argument for Theorem~\ref{th:distinct}, at most the square 3 can be missing from the orbit, and only for $k=3$. For the kites, the signed difference recovers a degree or a normalized trace, either of which determines the clique size. Neither calculation requires finding the Galois group of a particular polynomial.
+The two applications use different information from the same equality. For double comets, the number of nonzero squares in the compressed spectrum records the path length up to parity, and the order fixes that parity. In the conjugation argument for Theorem~\ref{th:distinct}, at most the square 3 can be missing from the orbit, and only for $k=3$. For the kites, one direction of the signed test suffices for comparisons with a large clique. Normalized traces, a coprime-degree argument and a path comparison settle the remaining cases. Neither calculation requires finding the Galois group of a particular polynomial.
 
-Theorem~\ref{th:distinct} gives pairwise separation for $k\ge2$ at every admissible order. The integer selector of Theorem~\ref{th:rounding} and the conclusion about all trees in Theorem~\ref{th:comet} retain their hypothesis $n\ge200$. The threshold $100$ in Theorem~\ref{th:kite} does not supply a structural threshold for general connected graphs.
+Theorem~\ref{th:distinct} gives pairwise separation for $k\ge2$ at every admissible order. The integer selector of Theorem~\ref{th:rounding} and the conclusion about all trees in Theorem~\ref{th:comet} retain their hypothesis $n\ge200$. Theorem~\ref{th:kite} covers every order in the double-kite family. The structural threshold for general connected graphs remains unspecified.
 
-\lab{Reproducibility.}The program \texttt{paper\_check.py} verifies \eqref{eq:endpoint} and the fixed inequalities, including the $2\,890$ pairs in Corollary~\ref{cor:full} and the constants in Theorem~\ref{th:rounding}. It tests the Pad\'e identities at selected degrees. For Theorem~\ref{th:distinct} it checks the $5\,680$ pairs in \eqref{eq:all-switch} and certifies all $440$ small-order comparisons. The option \texttt{-{}-details} prints the switching exponents and gap enclosures. The program \texttt{optimal\_leaves.py} implements the integer selector. As an independent check, \texttt{test\_selector.py} uses tridiagonal inertia to certify selected gap comparisons.
+\lab{Reproducibility.}The program \texttt{paper\_check.py} verifies \eqref{eq:endpoint} and the fixed inequalities, including the $2\,890$ pairs in Corollary~\ref{cor:full} and the constants in Theorem~\ref{th:rounding}. It tests the Pad\'e identities at selected degrees. For Theorem~\ref{th:distinct} it checks the $5\,680$ pairs in \eqref{eq:all-switch} and certifies all $440$ small-order comparisons. For double kites the program checks the trace orderings as polynomial inequalities, the initial means and the path estimates. The option \texttt{-{}-details} prints the switching exponents and gap enclosures. The program \texttt{optimal\_leaves.py} implements the integer selector. As an independent check, \texttt{test\_selector.py} uses tridiagonal inertia to certify selected gap comparisons.
 
 The folder \texttt{checks/theorem-2-1} holds independent finite tests of Theorem~\ref{th:reconstruction} at $B=1$: $1\,975\,798$ exact comparisons of distinct admissible pairs with equal gaps in five real biquadratic fields, a cyclic cubic field and a dihedral quartic field, including $17\,301$ comparisons with nonreal conjugates of the gap and $15\,832$ instances of case (b), with no failure. They also test the sign identity of Lemma~\ref{lem:signs} on every pair of distinct incident edges in the real fields, and check Examples~\ref{ex:range} and~\ref{ex:isolated} exactly. These tests of the reconstruction theorem use integer and rational arithmetic and are independent of its proof.
 

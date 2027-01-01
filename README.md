@@ -2,9 +2,11 @@
 
 Nicholas Perry · [ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4445) · Independent researcher, Council Bluffs, Iowa
 
-28 December 2026 · Research draft for independent review · Archive [doi:10.5281/zenodo.25678803](https://doi.org/10.5281/zenodo.25678803) (all versions)
+31 December 2026 · Research draft for independent review · Archive [doi:10.5281/zenodo.25678803](https://doi.org/10.5281/zenodo.25678803) (all versions)
 
-**Version 2.** Theorem 4.5 gives an integer rule for selecting the minimizing
+**Revision draft.** Theorem 1.2 covers every admissible double kite, including the path.
+
+**Version 2 results.** Theorem 4.5 gives an integer rule for selecting the minimizing
 double comet for $n\ge 200$. Theorem 4.6 separates all nonpath double-comet
 gaps at each order $n\ge 6$. Estimate (4.13) assumes $n\ge 28$. The proof
 uses exact comparisons for orders 6–27.
@@ -41,9 +43,12 @@ the author's conference summary of its results.
   comparison in the candidate interval has the sign of $S_q(A)-1$.
   The [selector](optimal_leaves.py)
   finds the minimizing leaf count by binary search using only integers.
-- **Double kites.** At fixed order, clique sizes of at least seven
-  give pairwise distinct gaps. The minimizing clique size within the
-  family is unique for every order of at least 100.
+- **Double kites.** At every order $n\ge4$ the gap determines the
+  clique size over $2\le r\le\lfloor n/2\rfloor$. Section 5 uses one side
+  of the signed test, normalized traces and a path comparison. The means
+  for sizes 3 and 5 coincide when $12\mid n$, but the degrees of those
+  gaps differ. For $n\ge100$ the earlier bound on the minimizing size
+  ($r\ge7$) is retained as a separate corollary.
 - **Structural implications.** Earlier structural results yield uniqueness
   among trees from order 200 and among connected graphs for all
   sufficiently large orders. The latter threshold remains unspecified.
@@ -104,7 +109,7 @@ pdflatex -interaction=nonstopmode -halt-on-error galois-spectral-gaps.tex
 
 ## Verify the arithmetic
 
-The programs use the Python 3.9+ standard library and no external data.
+The three commands below use the Python 3.9+ standard library and no external data.
 
 ```sh
 python3 -I -O paper_check.py
@@ -118,7 +123,8 @@ comparisons with integers of up to $O(n\log n)$ bits each.
 
 - The fixed checks cover the two endpoint identities by polynomial
   interpolation, numerical constants in the estimates, the 17 adjacent
-  thresholds and the diameter comparisons for double kites.
+  thresholds, the double-kite trace tables and path inequalities, and
+  the two order-22 gap intervals at clique sizes 5 and 6.
 - The uniform rounding checks verify the error and separation constants
   with rational arithmetic. They also test the Padé remainder and
   determinant identities coefficient by coefficient at eight even and
@@ -138,8 +144,15 @@ comparisons with integers of up to $O(n\log n)$ bits each.
 - The programs check finite arithmetic and implementation behavior.
   The analytic estimates and Galois arguments are proved in the paper.
   The all-tree and all-connected-graph conclusions invoke two structural
-  theorems cited there. The explicit threshold 100 applies within the
-  double-kite family.
+  theorems cited there.
+
+## Independent double-kite check
+
+With SymPy installed, run `python3 -I check_kite_blocks.py` to factor 48
+reflection blocks over the rationals and check the deletions in Lemma 5.1.
+The cases include every triangle residue modulo 12 and both order-22
+examples. The gap means at clique sizes 5 and 6 are $1/4$ and $1/21$.
+The proof in Section 5 works for unbounded order independently of these tests.
 
 ## Tests of Theorem 2.1
 

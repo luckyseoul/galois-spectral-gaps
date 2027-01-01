@@ -266,7 +266,126 @@ def small_orders(details):
     print(f"Closest interval separation {sep}/{D} at n={n}, q={q}, t={t}")
 
 
+def kite_data(n, r, shift=0):
+    # shift increases both block dimensions, keeping the residue class fixed.
+    d, w, h = n-2*r+1, r-2, int(n % 2 == 0)
+    a, b = (d+4)//2 + shift, (d+3)//2 + shift
+    u, v = w+h, w-h
+    if d % 3 == 2:
+        b -= 1
+        v += 1
+    if r == 3:
+        if d % 6 == 3:
+            a -= 1
+            u -= 1
+        if d % 6 == 0:
+            b -= 1
+            v -= 1
+        if d % 12 == 7:
+            a -= 2
+        if d % 12 == 1:
+            b -= 2
+    check(min(a, b) > 0, (n, r, shift))
+    return u*b-v*a, a*b
+
+
+def kite_mean_order():
+    # Each cleared difference has degree <=3 in y. Recover the coefficients
+    # of 6 times the polynomial by finite differences at 0,1,2,3.
+    for n, order in [(24, 4356), (18, 4356), (14, 5346), (16, 6345),
+                     (19, 6354), (15, 4653), (17, 5643)]:
+        start = 7 if n == 15 else 6
+        sizes = list(map(int, str(order)))
+        for i, j in zip(sizes, sizes[1:]):
+            values = []
+            for y in range(4):
+                shift = start + y - (n-1)//2
+                p, q = kite_data(n, i, shift)
+                u, v = kite_data(n, j, shift)
+                values.append(u*q-p*v)
+            a, b, c, d = values
+            f1, f2, f3 = b-a, c-2*b+a, d-3*c+3*b-a
+            coef = [6*a, 6*f1-3*f2+2*f3, 3*f2-3*f3, f3]
+            if (n, i, j) == (24, 3, 5):
+                check(coef == [0]*4, "trace tie")
+            else:
+                check(coef[0] > 0 and min(coef) >= 0, (n, i, j, coef))
+    print("PASS kite trace inequalities and the identity for 12 | n")
+
+
+def kite_initial():
+    z = Fraction(6, 5)
+    check(z**3+z**2-2*z-1 < 0, "seventh root cutoff")
+    from math import gcd
+
+    def primitive(k):
+        # Sum of the primitive roots by divisor inversion.
+        return 1 if k == 1 else -sum(primitive(j) for j in range(1, k) if k % j == 0)
+
+    def cosine(k):
+        return Fraction(2*primitive(k), sum(gcd(j, k) == 1 for j in range(k)))
+
+    expected = ["2/3 1", "0 -5/3", "0 1/2 1", "-1/2 -1/12 -7/3",
+                "2/5 1/6 2/3 1", "0 1/5 -1/6 -3", "1/3 2/3 1/12 2/3 1",
+                "-1/3 -1/3 -1/10 -1/4 -11/3"]
+    for n, row in enumerate(expected, 6):
+        m = [cosine(2*n+2)-cosine(n+1)]
+        for r in range(3, n//2+1):
+            m.append(Fraction(*kite_data(n, r)) if n >= 8 else
+                     (Fraction(1) if n == 6 else Fraction(1, 3)-2))
+        check(m == list(map(Fraction, row.split())), ("initial means", n, m))
+    X = Fraction(11, 5)
+    check(X-2/(X-1)-X/(X*X-1) == Fraction(-19, 480), "pendant path")
+    for r, c in enumerate([Fraction(3, 2), Fraction(2), Fraction(3), Fraction(9, 2)], 3):
+        n = 13 if r == 3 else 14
+        check(c+1/c <= (X if r == 3 else r-1), ("path base", r))
+        check(2*(n+1)**2 < 24*c**(n-2*r) and (n+2)**2 < c*(n+1)**2,
+              ("path estimate", r))
+    check(2*8**4 < 24*5**4 and 9**4 < 5*8**4, "totient comparison")
+    print("PASS kite initial means and path bounds")
+
+
+def kite_22():
+    # Independent integer inertia regression. Every trial has odd numerator
+    # over a power of two, so no monic integral leading minor vanishes.
+    scale = 1 << 64
+
+    def count(r, j):
+        size = 22-2*r+4
+        p, q, changes = 0, 1, 0
+        for i in range(size):
+            diag = r-2 if i in (0, size-1) else 0
+            weight = r-1 if i in (1, size-1) else 1
+            p, q = q, (2*j+1-diag*scale)*q-scale**2*weight*p
+            check(q != 0, "kite pivot")
+            changes += (p < 0) != (q < 0)
+        return changes
+
+    def root(r, rank):
+        lo, hi = 0, r*scale
+        while hi-lo > 1:
+            mid = (lo+hi)//2
+            if count(r, mid) >= rank:
+                lo = mid
+            else:
+                hi = mid
+        check(count(r, lo) >= rank > count(r, hi), "kite root")
+        return 2*lo+1, 2*hi+1
+
+    for r, center, mean in [(5, 45198000, Fraction(1, 4)),
+                            (6, 48694881, Fraction(1, 21))]:
+        a, b = root(r, 1)
+        c, d = root(r, 2)
+        check((center-1)*scale < (a-d)*10**15 < (b-c)*10**15 < (center+1)*scale,
+              ("kite gap at 22", r))
+        check(Fraction(*kite_data(22, r)) == mean, ("mean at 22", r))
+    print("PASS both kite gap intervals and means at order 22")
+
+
 def kite():
+    kite_mean_order()
+    kite_initial()
+    kite_22()
     # At n=100 compare the r=15 upper bound with both diameter bounds.
     check(13**70 > 100 * 99 * 5**98, "r <= 5 at n=100")
     check(13**70 > 100 * 99 * 6**90, "r = 6 at n=100")
