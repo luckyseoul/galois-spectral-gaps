@@ -1,5 +1,8 @@
-PASS 7 path comparisons, 51 short nonpath comparisons, 31 unbounded exponent ranges
-PASS unbounded trace tail
-PASS trace separation on 76 finite intervals
+PASS one-sided Taylor coefficients and endpoint inequalities
+PASS w = 59454 scaled leading term < -5480
+PASS w = 59455 scaled leading term > 1900
+PASS 31 crossover values, integer score switches and transfer margins
+PASS 19 hub substitutions, short paths and triangle tail
+PASS 7 path comparisons and 51 short nonpath regressions
 PASS independent inertia at every order 4 through 36 and filter checks
 PASS independent inertia on both sides of five larger switches

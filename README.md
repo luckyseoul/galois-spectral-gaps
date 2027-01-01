@@ -6,7 +6,8 @@ Nicholas Perry · [ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4
 
 **Revision draft.** Theorem 1.2 separates all double-kite gaps at each
 order $n\ge4$. Theorem 5.6 gives the exact clique-size selector.
-The main paper includes the full proof on pages 24–29.
+The analytic proof on pages 24–31 is self-contained. The arithmetic
+checks for Theorem 5.6 are optional.
 
 **Version 2 results.** Theorem 4.5 gives an integer rule for selecting the minimizing
 double comet for $n\ge 200$. Theorem 4.6 separates all nonpath double-comet
@@ -19,7 +20,7 @@ a pair of squares. The second detects ordered stabilizers by signs.
 
 [Read the paper (PDF)](galois-spectral-gaps.pdf) · [LaTeX source](galois-spectral-gaps.tex) · [Arithmetic checks](paper_check.py) · [Tests of Theorem 2.1](checks/theorem-2-1)
 
-[Double-kite selector](optimal_clique.py) · [Proof checks](check_selector.py) · [Interval certificate](trace_certificate.py)
+[Double-kite selector](optimal_clique.py) · [Selector checks](check_selector.py) · [Standalone proof](kite-selector.pdf)
 
 ## Prior work
 
@@ -74,10 +75,17 @@ the author's conference summary of its results.
 
 ## Exact double-kite selector
 
-Sections 5.6–5.10 of the [main paper](galois-spectral-gaps.pdf) give the
-computer-assisted proof of Theorem 5.6. The score in (5.5) approximates
-twice the reciprocal gap. In the main paper $d=n-2r+1$ denotes the distance
-between hubs. The code and [standalone note](kite-selector.pdf) call it `a`.
+Sections 5.6–5.11 of the [main paper](galois-spectral-gaps.pdf#page=24)
+give the analytic proof of Theorem 5.6. The score in (5.5) approximates
+twice the reciprocal gap. Both the paper and the [standalone proof](kite-selector.pdf)
+use $d=n-2r+1$ for the distance between hubs. The code calls it `a`.
+
+For $w=r-2\ge32$, the trace congruence leaves only $d\equiv8\pmod{12}$
+as a possible source of cancellation. One-sided Taylor bounds exclude
+near equality up to $w=59454$ and from $w=59455$ onward. For smaller bases,
+the paper supplies rational estimates for 31 crossing exponents. The
+hub equations settle the short paths and the triangle step. The proof
+requires no interval certificate or numerical eigenvalue calculations.
 
 For every integer $n\ge4$, [optimal_clique.py](optimal_clique.py) returns the
 unique minimizing clique size $r$ for $\mathrm{DK}(r,n-2r)$. It uses
@@ -95,19 +103,19 @@ The outputs are 5, 37 and 42862. In Python, call `optimal_clique(n)` or
 `exact_step(n, r)`. The latter returns the sign of $g_n(r+1)-g_n(r)$.
 A negative sign means the larger clique gives a smaller gap.
 
-### Verify Theorem 5.6
+### Optional checks for Theorem 5.6
 
 Run `python3 -I -O check_selector.py` from the repository root with Python
 3.9 or later and the standard library. Compare the output with
-[kite-selector-checks.txt](kite-selector-checks.txt). The proof uses both
-the finite checks in Section 5.10 and the [interval certificate](trace_certificate.py)
-in Section 5.9. The certificate covers 76 finite ranges and the unbounded tail
-starting at $w=2^{44}$, where $w=r-2$. Run it alone with
-`python3 -I -O trace_certificate.py`.
+[kite-selector-checks.txt](kite-selector-checks.txt). The script checks
+the Taylor coefficients and endpoint inequalities, the logarithm bounds
+at the two critical integers, all 31 crossover values and 19 hub
+substitutions using rational arithmetic.
 
-Additional tests check every adjacent step through order 36 by tridiagonal
-inertia, plus both sides of the switches after orders 97, 206, 269, 302
-and 324. The earlier [standalone source](kite-selector.tex) can also be built with
+The independent regression tests retain seven path and 51 short nonpath
+comparisons. Tridiagonal inertia checks every adjacent step through order 36
+and both sides of the switches after orders 97, 206, 269, 302 and 324.
+To rebuild the [standalone note](kite-selector.tex), run
 `pdflatex -interaction=nonstopmode -halt-on-error kite-selector.tex` twice.
 
 ## Uniform rounding

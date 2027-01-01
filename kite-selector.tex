@@ -6,10 +6,10 @@
 \definecolor{navy}{HTML}{103449}
 \definecolor{teal}{HTML}{006862}
 \definecolor{slate}{HTML}{496779}
-\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={An exact integer selector for double kites}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={An analytic proof of Theorem 5.6}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{navy}\textbf{Galois spectral gaps}\quad Double kites}
-\fancyhead[R]{\small\sffamily\color{slate}Proof draft\quad 31 December 2026}
+\fancyhead[R]{\small\sffamily\color{slate}Research note\quad 31 December 2026}
 \fancyfoot[L]{\small\sffamily\color{slate}Exact clique-size selection}
 \fancyfoot[R]{\sffamily\color{navy}\thepage}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{teal!40}\leaders\hrule height 0.4pt\hfill}}
@@ -27,23 +27,23 @@
 \newcommand{\eps}{\varepsilon}
 \raggedbottom
 \begin{document}
-{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont An exact integer selector for double kites\par}
-{\color{slate}Supplement to Nicholas Perry, \emph{Galois conjugation and uniqueness of minimum adjacency gaps}, \href{https://github.com/luckyseoul/galois-spectral-gaps/tree/573a9ed04ba025134c2b274839cc6b638e3ca893}{revision 573a9ed}. Draft for independent review.\par}
-\section{The rule}
+{\sffamily\bfseries\color{navy}\fontsize{22}{26}\selectfont An analytic proof of Theorem 5.6\par}
+{\color{slate}Double-kite selection in Nicholas Perry, \emph{Galois conjugation and uniqueness of minimum adjacency gaps}, \href{https://github.com/luckyseoul/galois-spectral-gaps/blob/main/galois-spectral-gaps.pdf}{Sections 5.6--5.11}.\par}
+\section{The selector}
 Let $\DK(r,s)$ join two disjoint cliques of size $r$ by a path with $s$ internal vertices. For fixed order $n$ write $g_n(r)=\lambda_1-\lambda_2$ for the adjacency gap with $s=n-2r$. For $r\ge3$ put
 \[
- w=r-2,\qquad a=s+1=n-2w-3,\qquad D=w(w+4),\qquad z=\frac{w+\sqrt D}{2}.
+ w=r-2,\qquad d=s+1=n-2w-3,\qquad D=w(w+4),\qquad z=\frac{w+\sqrt D}{2}.
 \]
 Define the positive score
 \begin{equation}
- F(w,a)=c_w z^a,\qquad
+ F(w,d)=c_w z^d,\qquad
  c_w=\frac{\sqrt D}{(w+1)(1-z^{-2})^2}.
  \label{score}
 \end{equation}
 \lab{Theorem.}For every integer $n\ge4$ the gaps strictly decrease to a unique minimum and then strictly increase, allowing an empty side. For $3\le r<\lfloor n/2\rfloor$,
 \begin{equation}
  \sgn\big(g_n(r+1)-g_n(r)\big)
- =\sgn\big(F(w,a)-F(w+1,a-2)\big)
+ =\sgn\big(F(w,d)-F(w+1,d-2)\big)
  \label{rule}
 \end{equation}
 except at $(n,r)=(10,3)$, where the gap difference is negative and the score difference positive. For $r=2$ the difference is positive at $n=6$ and negative for $n\ge7$.
@@ -56,46 +56,37 @@ except at $(n,r)=(10,3)$, where the gap difference is negative and the score dif
 \]
 The other root is $z'=w-z$ and $(z-1)(z'-1)=1-2w$. Hence
 \[
- F(w,a)=\frac{w^2(2z-w)z^a(w-1-z)^2}{(w+1)(2w-1)^2}.
+ F(w,d)=\frac{w^2(2z-w)z^d(w-1-z)^2}{(w+1)(2w-1)^2}.
 \]
 Binary powering, substitution of $2z=w+\sqrt D$ and clearing positive denominators reduce \eqref{rule} to the sign of $A+B\sqrt D+C\sqrt E$ with integer coefficients. If the two summands $A+B\sqrt D$ and $C\sqrt E$ have opposite signs, compare their squares and multiply the sign of the difference by that of the first summand. Apply the same rule to one radical, handling zero first. Each comparison takes $O(\log n)$ integer operations on $O(n\log n)$-bit integers.
 
-\lab{Examples.}At order 22 the optimal clique size is 5. It increases to 6 at the next order.
-\[
-\begin{array}{c|rrrrrrrrrr}
-n&6&7&10&22&23&100&200&324&325&1000\\\hline
-r_{\min}&2&3&4&5&6&15&25&36&37&92
-\end{array}
-\]
-
-\lab{Proof strategy.}The score approximates twice the reciprocal gap. Reflection cancels the even powers in the gap expansion. The trace of the score then rules out an integer parameter so close to a switch that the remaining error could reverse the comparison.
-
+\lab{Idea of the proof.}A trace congruence detects near equality of the scores for $w\ge32$. Its only delicate residue has leading term $(\log w-11)/8$. The next term places the sign change between consecutive integers, and a one-sided Taylor estimate resolves the smaller margin. We then treat short paths by the hub equations. All numerical inequalities below reduce to elementary arithmetic. No interval subdivision or eigenvalue census is needed.
 \newpage
-\section{A uniform approximation with a certified error}
-The following uses the reflection reduction in Sections 3 and 5 of the cited revision. Compress the off-path vertices at each end to their normalized sum. This yields a symmetric tridiagonal matrix with terminal diagonal $w$, terminal weights $\sqrt{w+1}$ and all other diagonal entries zero and edge weights one. The discarded eigenvalues are $-1$. The leading two roots are in the compression by interlacing with the terminal coordinates. Deleting both terminals leaves a path, so at most two roots exceed 2. In reflection sign $\epsilon=\pm1$ and with eigenvalue $\lambda=y+y^{-1}$, $y>1$, the hub equation is
+\section{The reciprocal gap}
+Compress the off-path vertices at each end to their normalized sum. This yields a symmetric tridiagonal matrix with terminal diagonal $w$, terminal weights $\sqrt{w+1}$ and all other diagonal entries zero and edge weights one. The discarded eigenvalues are $-1$. The leading two roots are in the compression by interlacing with the terminal coordinates. Deleting both terminals leaves a path, so at most two roots exceed 2. In reflection sign $\epsilon=\pm1$ and with eigenvalue $\lambda=y+y^{-1}$, $y>1$, the hub equation is
 \begin{equation}
- y^{a+2}(y^2-wy-w)=\epsilon(wy^2+wy-1).
+ y^{d+2}(y^2-wy-w)=\epsilon(wy^2+wy-1).
  \label{hub}
 \end{equation}
-Indeed the path coordinates are proportional to $y^{a-i}+\epsilon y^i$, $0\le i\le a$, and the left hub residual is
-$[(\lambda-w)\lambda-(w+1)](y^a+\epsilon)-(\lambda-w)(y^{a-1}+\epsilon y)$.
+Indeed the path coordinates are proportional to $y^{d-i}+\epsilon y^i$, $0\le i\le d$, and the left hub residual is
+$[(\lambda-w)\lambda-(w+1)](y^d+\epsilon)-(\lambda-w)(y^{d-1}+\epsilon y)$.
 Multiplication by $y^2$ gives \eqref{hub} after rearrangement. The residual cannot vanish at $\lambda=w$, so the elimination is reversible.
 
-\lab{Error lemma.}For $w,a\ge1$, let $X=8(a+2)z^{-a-1}$. If $X\le1/2$ then
+\lab{Error lemma.}For $w,d\ge1$, let $X=8(d+2)z^{-d-1}$. If $X\le1/2$ then
 \begin{equation}
- g_n(r)=\frac{2}{F(w,a)}(1+\delta),\qquad |\delta|\le32X^2.
+ g_n(r)=\frac{2}{F(w,d)}(1+\delta),\qquad |\delta|\le32X^2.
  \label{error}
 \end{equation}
-To prove this set $v=z/(z+1)=-z'$, $y=z(1+t)$ and $h=\epsilon z^{-a-1}$. Using $w=z^2/(z+1)$ transforms \eqref{hub} into
+To prove this set $v=z/(z+1)=-z'$, $y=z(1+t)$ and $h=\epsilon z^{-d-1}$. Using $w=z^2/(z+1)$ transforms \eqref{hub} into
 \[
  t=h\Phi(t),\qquad
- \Phi(t)=\frac{(1+t)(1+vt)-z^{-3}}{(1+t+v/z)(1+t)^{a+2}}.
+ \Phi(t)=\frac{(1+t)(1+vt)-z^{-3}}{(1+t+v/z)(1+t)^{d+2}}.
 \]
-On $|t|\le b=1/[2(a+2)]$ we have $z\ge(1+\sqrt5)/2$, $z^{-3}<1/4$, and
+On $|t|\le b=1/[2(d+2)]$ we have $z\ge(1+\sqrt5)/2$, $z^{-3}<1/4$, and
 \[
  |\Phi(t)|\le\big((7/6)^2+1/4\big)(6/5)(6/5)^3<4.
 \]
-Here $(1-1/(2m))^{-m}$ decreases for $m\ge3$. For $|h|\le b/4$, Rouch\'e's theorem on $|t|=b$ gives one simple solution, holomorphic in $h$ and real for real $h$. The numerator of $\Phi$ is positive on the real interval. The two signs therefore give two distinct $y>1$, hence the leading eigenvalues in decreasing order.
+Here $(1-1/(2m))^{-m}$ decreases for $m\ge3$. For $|h|\le b/4$, Rouch\'e's theorem on $|t|=b$ gives one simple solution, holomorphic in $h$ and real for real $h$. The numerator of $\Phi$ is positive on the real interval. At $h=\pm z^{-d-1}$ we have $|h|/(b/4)=X$. The two signs therefore give two distinct $y>1$, hence the leading eigenvalues in decreasing order.
 
 For $G(t)=z(1+t)+1/[z(1+t)]$ one has $|G'(t)|<2z$ on this disk. The coefficient of $h$ in $G(t(h))-G(0)$ is
 \[
@@ -107,176 +98,278 @@ In particular $1<c_w\le c_1<3$ since $(1+1/(z+1))/[(1-z^{-2})(1-z^{-3})]$ decrea
 \]
 If $32X^2\le1/2$, inversion gives
 \begin{equation}
- |2/g_n(r)-F(w,a)|\le12288(a+2)^2 z^{-a-2}.
+ |2/g_n(r)-F(w,d)|\le12288(d+2)^2 z^{-d-2}.
  \label{inverse}
 \end{equation}
 
 \newpage
-\section{The comparison for large cliques}
-Write $F_+=F(w+1,a-2)$, with a plus subscript on other objects denoting the same change. Here $w\ge32$, $a\ge3$.
-
-\lab{Short paths.}For $3\le a\le w+2$ one has
-$F_+/F\le3(1+2/w)^{a-2}/w^2<1$ since $w<z<w+1$.
-We verify the same sign for the gaps directly. With $P_s$ the characteristic polynomial of the internal path and $K$ its first diagonal resolvent entry, write
-\[
- Q(\lambda)=\lambda-\frac{w+1}{\lambda-w}-K(\lambda).
-\]
-At the first two roots $R,\beta$, elimination gives $Q(R)=1/P_s(R)$ and $Q(\beta)=-1/P_s(\beta)$. Take $P_0=1,K=0$ for no internal vertices. For $s\ge1$, $\beta\ge w+1$ by the two induced cliques and $R\le w+2$ by maximum degree. Thus $Q'\ge(w+1)/4$ between them. There $w^s\le P_s(\lambda)\le(w+2)^s$ by the path recurrence $P_j=\lambda P_{j-1}-P_{j-2}$ with $P_1=\lambda$.
-The derivative formula uses $K^\prime(\lambda)=-[(\lambda I-A_s)^{-2}]_{11}$ for the internal path matrix $A_s$. For the larger clique put $W=w+1$. If $s_+=0$ then $\beta_+>W+1/2$ by the antisymmetric equation $(\lambda-W)(\lambda+1)=W+1$. Otherwise $\beta_+\ge W+1$ and $|K_+'|\le(\beta_+-2)^{-2}$. In either case $Q_+'\le5(w+3)$. The mean value theorem gives
-\[
- g_n(r)\le8/w^a,\qquad
- g_n(r+1)\ge2/[5(w+3)^{a-2}],\qquad
- \frac{g_n(r)}{g_n(r+1)}\le\frac{20e^3}{w^2}<1 .
-\]
-
-\lab{Long paths.}For $a\ge w+3$ both exponents are at least $w+1$. The two errors in \eqref{inverse} sum to at most
-\[
- 24576(w+3)^2 w^{-w-3}<w^{-4}.
-\]
-Indeed $X\le8(w+3)w^{-w-2}<1/8$ for both entries, and the bounds decrease with the exponent. It remains to prove the following arithmetic separation.
+\section{The trace obstruction}
+Write $F_+=F(w+1,d-2)$ and use $+$ for the same change on other quantities. Suppose $w\ge32$ and $d\ge3$. We will prove
 \begin{equation}
- \boxed{\quad |F_+-F|>w^{-4}\qquad(w\ge32,\ a\ge3).\quad}
- \label{sep}
+ |F_+-F|>w^{-4}.\label{sep}
 \end{equation}
-We prove it by calculating the fractional part of a trace, then certifying a real inequality in one parameter. No independence of the two quadratic fields is needed.
-
 \lab{The trace identity.}Define $\chi(0)=0,\chi(1)=1,\chi(2)=-1$ periodically modulo 3. Put
 \[
- U(w,a)=\frac{a(8w^2+28w-10)-(4w^2+8w-29)}{16},\qquad
- V(w,a)=\frac{6a+22}{16(2w-1)}+\frac9{16(2w-1)^2}.
+ U(w,d)=\frac{d(8w^2+28w-10)-(4w^2+8w-29)}{16},\qquad
+ V(w,d)=\frac{6d+22}{16(2w-1)}+\frac9{16(2w-1)^2}.
 \]
 For the sum of the two evaluations at $z,z'$ we claim
 \begin{equation}
- \Tr F\equiv U(w,a)+V(w,a)+\frac{\chi(a-1)}{w+1}\pmod{\Z}.
+ \Tr F\equiv U(w,d)+V(w,d)+\frac{\chi(d-1)}{w+1}\pmod{\Z}.
  \label{trace}
 \end{equation}
 The extra term depends on the path length modulo three and must be retained.
 
-\newpage
-\section{Separating the two scores by their traces}
-For $f_0(u)=u^a/(u-1)^2$, direct substitution gives
+For $f_0(u)=u^d/(u-1)^2$, direct substitution gives
 \[
  \Tr F=\frac{w^3(w+4)}{w+1}\frac{f_0(z)-f_0(z')}{z-z'}.
 \]
-Divide $u^a$ by $(u-1)^2$. The polynomial part of $f_0$ has integer coefficients, so its divided difference lies in $\Z[w]$ by the recurrence for $z$. Indeed the divided differences of $u^j$ start at $0,1$ and follow $b_{j+2}=w(b_{j+1}+b_j)$. The remaining terms $a/(u-1)+1/(u-1)^2$ contribute the divided difference
+Divide $u^d$ by $(u-1)^2$. The polynomial part of $f_0$ has integer coefficients, so its divided difference lies in $\Z[w]$ by the recurrence for $z$. Indeed the divided differences of $u^j$ start at $0,1$ and follow $b_{j+2}=w(b_{j+1}+b_j)$. The remaining terms $d/(u-1)+1/(u-1)^2$ contribute the divided difference
 \[
- \frac{a}{2w-1}-\frac{w-2}{(2w-1)^2}.
+ \frac{d}{2w-1}-\frac{w-2}{(2w-1)^2}.
 \]
-Multiplying this by $w^3(w+4)/(w+1)$ gives $U+V+(a-1)/(w+1)$ by partial fractions. The polynomial part can add only an integer polynomial and another simple fraction with denominator $w+1$. Its combined residue is found at $w=-1$. There $z,z'$ become the primitive cube roots $\zeta,\zeta^{-1}$, with $(\zeta-1)^2=-3\zeta$. Hence the residue is
-$(\zeta^{a-1}-\zeta^{1-a})/(\zeta-\zeta^{-1})=\chi(a-1)$, proving \eqref{trace}.
+Multiplying this by $w^3(w+4)/(w+1)$ gives $U+V+(d-1)/(w+1)$ by partial fractions. The polynomial part can add only an integer polynomial and another simple fraction with denominator $w+1$. Its combined residue is found at $w=-1$. There $z,z'$ become the primitive cube roots $\zeta,\zeta^{-1}$, with $(\zeta-1)^2=-3\zeta$. Hence the residue is
+$(\zeta^{d-1}-\zeta^{1-d})/(\zeta-\zeta^{-1})=\chi(d-1)$, proving \eqref{trace}.
 
-\lab{Assume a near equality.}Write $x=1/w$, $L=\log w$, $Y=1/L$, $Z=xL$ and let $\eta=\log(F_+/F)$. If $|F_+-F|\le x^4$ then $|\eta|\le x^4$ since both scores exceed one. Write the second evaluation of $F$ as $(-1)^{a+1}f$ where
+\lab{Near equality.}Suppose for a contradiction that $|F_+-F|\le x^4$, where $x=1/w$. Put $L=\log w$ and $\eta=\log(F_+/F)$. Then $|\eta|\le x^4$ since both scores exceed one. The second evaluation of $F$ is $(-1)^{d+1}f$, where
 \[
- f=\frac{\sqrt D}{w+1}\frac{z^4}{(2z+1)^2}\left(\frac{z}{z+1}\right)^a.
+ f=\frac{\sqrt D}{w+1}\frac{z^4}{(2z+1)^2}\left(\frac z{z+1}\right)^d.
 \]
-Indeed $z'=-z/(z+1)$. Since $U_+-U\equiv a/4\bmod\Z$, subtracting \eqref{trace} gives
+Since $U_+-U\equiv d/4\pmod{\Z}$, subtraction gives
 \begin{equation}
- F_+-F\equiv a/4+Z d\pmod{\Z},\qquad
- d=H+Y\left(\frac{\chi(a)}{1+2x}-\frac{\chi(a-1)}{1+x}\right)+(-1)^a W,
- \label{residue}
+ F_+-F\equiv d/4+x\big(H+(-1)^d W+C\big)\pmod{\Z},\label{res}
 \end{equation}
-where $H=(V_+-V)/Z$ and $W=(f_+-f)/Z$. The interval certificate in Section~\ref{cert} proves, for every integer $w\ge32$, all $|\eta|\le x^4$ and all six residue choices,
-\begin{equation}
- |d|>x^3Y,\qquad Z|d|+x^4<1/4 .
- \label{certgoal}
-\end{equation}
-In particular $x^4<|Zd|<1/4-x^4$. The right side of \eqref{residue} is then farther than $x^4$ from every integer, whether or not $4\mid a$. This contradiction proves \eqref{sep}. By \eqref{inverse}, $2/g_n(r+1)-2/g_n(r)$ has the sign of $F_+-F$, proving \eqref{rule} for large cliques.
-
-\lab{Role of the certificate.}The equality for $\eta$ fixes a real exponent close to the putative switch. Only the trace congruence uses its integrality. The certificate encloses the whole real interval allowed by $|\eta|\le x^4$, treating the sign and residue separately. The unbounded tail is one interval containing $x=0$ in its closure.
-
+\[
+ H=\frac{V_+-V}x,\qquad W=\frac{f_+-f}x,\qquad
+ C=\frac{\chi(d)}{1+2x}-\frac{\chi(d-1)}{1+x}.
+\]
+We first bound the correction in \eqref{res} in absolute value by $1/4-x^4$. This forces $4\mid d$, so only the plus sign on $W$ needs a lower bound on the distance from zero.
 \newpage
-\section{Reproducible interval certificate}\label{cert}
-Here are the expressions evaluated by \texttt{trace\_certificate.py}. Use the continuous values at zero of $\ell(t)=\log(1+t)/t$ and $e_1(t)=(\exp(t)-1)/t$. Define
+\section{Uniform estimates at a putative switch}
+Put $u=x/(1+x)$, $p(t)=(1+\sqrt{1+4t})/2$, $T=\log p$, $M=T(x)-T(u)$,
+$h=\log(z_+/z)=\log(1+x)-M$. Then $z=p(x)/x$ and $z/(z+1)=1/p(x)$.
+For $0\le t\le x\le1/32$, the binomial series gives, by continuity at zero,
 \[
- S=\sqrt{1+4x},\quad R=\sqrt{(1+x)(1+5x)},\quad
- P=(1+S)/2=xz,\quad Q=(1+x+R)/2=xz_+ .
+ 1-3t\le T'(t)=\frac{1-(1+4t)^{-1/2}}{2t}\le 1-3t+10t^2.
 \]
-For stable enclosures form the divided differences before interval evaluation.
-\[
- m=\frac{2+5x}{R+S},\qquad k=\frac{1+m}{2},\qquad
- l=\frac{5-(6+5x)/(1+R)-4/(1+S)}{2(R+S)} .
-\]
-Then $R-S=xm$, $Q-P=xk$ and $k-1=xl$. With $b(u)=u\ell(xu)$ put
-\[
- T=b(1/P),\qquad B_1=b(k/P),\qquad
- E=\frac{l}{P+x}\ell\left(\frac{x^2l}{P+x}\right).
-\]
-Thus $xT=\log P$, $xB_1=\log(Q/P)$, and $xE=B_1-T$ since $P^2=P+x$. Express the coefficients in \eqref{score} as $c=S/[(1+x)(1-x^2/P^2)^2]$ and $C=R/[(1+2x)(1-x^2/Q^2)^2]$. Directly from $\eta$,
-\[
- U_0=2\log Q+\log(c/C)+\eta,\quad A=axY=\frac{2+YU_0}{B_1},
- \qquad 2L-a\log P=\frac{2ZE-TU_0}{B_1}=M .
-\]
-The following formulas evaluate the two differences in \eqref{residue} without subtracting nearly equal large terms.
+By integration,
+\begin{equation}
+ 0\le M/x^2-1+4x\le17x^2,\qquad
+ 0\le h/x-1+3x/2\le 13x^2/3.\label{mh}
+\end{equation}
+Indeed $(x-u)/x^2=1/(1+x)$ and $(x^2-u^2)/x^2=(2x+x^2)/(1+x)^2$ lies between $2x-3x^2$ and $2x$. For the second bound use $M\le x^2$ and the cubic upper bound for $\log(1+x)$. Also
+$0\le h-T(x)\le x^3$, since $p(x)=1+1/z$ and
+$z=w+1-1/(z+1)$ gives $1\le z_+-z\le1+x^2$.
+
+\lab{Exponent and rational term.}Write $A=dx$ and
+$U_0=2\log(1+x)+2T(u)+\log(c_w/c_{w+1})+\eta$.
+Then $A=(2L+U_0)/(h/x)$ and $|U_0-4x|\le7x^2$. Indeed
+$x-5x^2/2\le T(u)\le x$, and the derivative of
+$\tfrac12\log(1+4t)-\log(1+t)-2\log(1-t^2/p(t)^2)$ lies between zero and two. Thus
+\begin{equation}
+ |A-2L-(3L+4)x|\le(6L+16)x^2,\qquad A\le2.2L+1.\label{a}
+\end{equation}
+To see this multiply $2L+(3L+4)x$ by $h/x$ in \eqref{mh}. Its discrepancy from $2L+4x$ is bounded by $(5L+6)x^2$, and $h/x\ge61/64$.
+Direct subtraction now gives
 \begin{align*}
- f&=\frac{SP^4}{(1+x)(2P+x)^2}\exp(M),\qquad u=\frac{k}{P(Q+x)},\\
- J&=Y\left[b(m/S)-b(1/(1+x))+4B_1-2b(2k/(2P+x))+2b(1/Q)\right]+Au\ell(x^2u),\\
- W&=fJ e_1(ZJ),\\
- H&=-\frac1{16}\left(\frac{12Y}{2+x}+\frac{12A+44xY}{4-x^2}+\frac{72x^2Y}{(4-x^2)^2}\right).
+ H&=-\frac1{16}\left(\frac{12}{2+x}+\frac{12A+44x}{4-x^2}+\frac{72x^2}{(4-x^2)^2}\right),\\
+ H_0&=-\frac{3L+3}8-x\left(\frac{9L}{16}+\frac54\right),\qquad
+ |H-H_0|\le(2L+6)x^2 .
 \end{align*}
-Indeed $J=\log(f_+/f)/Z$ by the ratio of the two positive conjugate magnitudes and $(z_+/(z_++1))/(z/(z+1))=1+x^2u$. Expanding $V_+-V$ gives $H$.
+Here the first fraction differs from $6-3x$ by at most $1.5x^2$, and replacing $1/(4-x^2)$ by $1/4$ costs at most $x^2/15$ in that factor.
 
-\lab{Rounding and coverage.}The grid is $2^{-112}\Z$, with outward integer rounding and integer square roots. For $q=t/(2+t)$ the series for $\ell(t)$ is $2/(2+t)$ times $\sum_{j\ge0}q^{2j}/(2j+1)$. After 36 terms the latter tail is bounded by $0.334^{72}/[73(1-0.334^2)]<2^{-112}$, since the code checks $|q|\le(1+4\cdot2^{-112})/3$. For $|t|\le1$ retain degrees 0 through 31 in $e_1(t)$, with error at most $2/33!<2^{-112}$. Integer logarithms use reduction by powers of two.
+\lab{Conjugate term.}Set
+\[
+ b(t)=\tfrac12\log(1+4t)-\log(1+t)+2T(t)-2\log(1+t/(2p(t))).
+\]
+Then $|b'(t)-2|\le18t$ since
+\[
+ b'(t)=\frac{2}{1+4t}-\frac1{1+t}+2T'(t)-\frac{1-tT'(t)}{p(t)+t/2},
+\]
+using the bounds on $T'$ and $1\le p(t)\le1+t$.
+Write $J=x^{-1}\log(f_+/f)$. Using $\log(4f)=b(x)+2L-dT(x)$ gives
+\begin{align*}
+ \log(4f)&=b(x)-U_0+A(h-T(x))/x,\\
+ J&=2\log(1+x)/x+(b(u)-b(x))/x+2T(u)/x+A M/x^2.
+\end{align*}
+\newpage
+\section{The one-sided remainder}
+Put $j=2L+4$. The formulas for $\log(4f)$ and $J$ give
+\begin{align*}
+ |\log(4f)+2x|&\le(2.2L+17)x^2,\\
+ |J-j+(5L+4)x|&\le(32L+70)x^2 .
+\end{align*}
+For the first line use $|b(x)-2x|\le9x^2$. For the second, the first three terms in $J$ differ from $2-x,-2x,2-5x$ by at most $x^2,20x^2,15x^2$, respectively. For example, $u-3u^2/2\le T(u)\le u-3u^2/2+10u^3/3$ and $x-x^2\le u\le x-x^2+x^3$. For the last, multiply \eqref{mh} and \eqref{a} to obtain
+\[
+ -(18L+32)x^2\le AM/x^2-2L-(4-5L)x\le(30L+3)x^2.
+\]
+Indeed the upper coefficient is at most $6L+16-4(3L+4)+17(2L+(3L+4)/32)$.
 
-The inputs $x,Y,Z$ decrease for $w\ge32$. Enclose them by endpoints, using zero lower limits on $[2^{44},\infty)$. Check \eqref{certgoal} for the tail and bisect integer ranges $[2^j,2^{j+1}-1]$, $5\le j<44$, only if needed. The verifier accepts 76 finite ranges and the tail, with no unresolved singleton.
+In particular $0<J\le j$, $|J-j|\le(6L+7)x$ and, with $K=\log(4f)+xJ/2$,
+\[
+ |K-Lx|\le(6L+23)x^2,\qquad |K|\le(1.2L+0.75)x .
+\]
+The representation
+\[
+ W=\frac J4\int_{-1/2}^{1/2}\exp(K+txJ)\,dt
+\]
+keeps the sign of the exponential remainder. The exponent is at most
+$(2L+2)x+(6L+23)x^2<0.34$, by evaluation at $32$. Since $e^{0.34}<3/2$, Taylor's theorem gives $1+y\le e^y\le 1+y+3y^2/4$ throughout. Define
+\begin{align*}
+ W_0&=L/2+1+x(L^2/2-L/4-1),\\
+ B_-&=5L^2+30L+55,\qquad B_+=0.7L^3+8L^2+33L+55 .
+\end{align*}
+For either choice of sign on $H$, we have
+\begin{equation}
+ -(B_--6)x^2\le W-W_0\pm(H-H_0)\le(B_+-6)x^2 .\label{bound}
+\end{equation}
+In detail, the error in $J(1+K)/4$ relative to $W_0$, plus the absolute error in $H$, divided by $x^2$, is at most
+\[
+ E=\frac{32L+70+(6L+7)L+j(6L+23)}4+2L+6 .
+\]
+Adding six gives $E+6\le B_-$. For the upper bound the mean square of the exponent is $K^2+x^2J^2/12$. This gives
+\[
+ E+6+\frac{3j}{16}\left((1.2L+0.75)^2+j^2/12\right)\le B_+.
+\]
+Both polynomial inequalities hold coefficient by coefficient. The six units cover the rational residue error and leave a strict margin for the assumed near equality.
 
 \newpage
-\section{All remaining clique sizes}
-\lab{Small nonpath cliques.}For $1\le w\le31$ the score ratio
+\section{The only possible cancellation}
+Since $W>0$, $H<0$ and $|C|\le2$, \eqref{bound} gives
 \[
- \frac{F_+}{F}=\frac{c_{w+1}}{c_w z_+^2}\left(\frac{z_+}{z}\right)^a
+ x|H+(-1)^dW+C|+x^4\le x\left(\frac{7L+27}8+
+ x\left(\frac{L^2}2+\frac{5L}{16}+\frac14\right)+B_+x^2\right)<\frac14 .
 \]
-is strictly increasing in $a$. The final integer $j$ for which the ratio is below one is given here, reading by rows.
+Each monomial decreases with $w$, and at $32$ substitution of $L<3.5$ gives less than $0.22$. Thus \eqref{res} forces $4\mid d$ and $|H+W+C|\le x^3$. If $C>0$, this is impossible since
 \[
-\begin{array}{c|rrrrrrrr}
-w&\multicolumn{8}{c}{j\text{ in ascending order of }w}\\ \hline
-1\text{--}8&5&8&13&18&24&30&36&42\\
-9\text{--}16&49&56&63&70&77&85&92&100\\
-17\text{--}24&108&116&124&132&140&148&157&165\\
-25\text{--}31&174&182&191&200&208&217&226
+ H+W\ge (L+5)/8-(13L/16+9/4)x-B_-x^2>1/2
+\]
+using $3<\log32<3.5$ and monotonicity. Otherwise $d\equiv8\pmod{12}$, and $C=-1/(1+x)-1/(1+2x)$ differs from $-2+3x$ by at most $5x^2$. Consequently, writing
+\[
+ q(L)=L^2/2-13L/16+3/4,\qquad P=(L-11)/8+xq(L),
+\]
+the supposed near equality requires
+\begin{equation}
+ P-B_-x^2\le0\le P+B_+x^2 .\label{necessary}
+\end{equation}
+For $\log32\le L\le6$, $xq+B_+x^2<0.43$ and for $6\le L\le9$ it is less than $0.04$. Both terms decrease, as $q-q'>0$ here. Evaluate at the left ends using $\log32<3.5$ and $e^6>400$. Thus $P+B_+x^2<0$ throughout these ranges.
+
+For $L\ge9$ both sides of \eqref{necessary} are strictly increasing functions of $L$. Indeed
+$x(q-q')+2B_+x^2<0.01$ at $9$ and decreases thereafter, with $0<B_\pm'<2B_\pm$. The following two integers therefore suffice.
+\[
+\begin{array}{c|c|c|c}
+ w & \text{bounds for }L & w^2P &\text{bound used}\\\hline
+ 59454 &10.99295818<L<10.99295819 & <-5480 & B_+<2320\\
+ 59455 &10.99297500<L<10.99297501 & >1900 & B_-<990
 \end{array}
 \]
-Here are exact verification instructions, implemented in \texttt{check\_selector.py}. Use starting exponents $m=14,7,6$ for $w=1,2,3$, respectively, $m=5$ for $4\le w\le8$, and $m=4$ for $9\le w\le31$. Bound the two relative errors for every $a\ge m$ by
-\[
- \rho=32\max\{8(m+2)z^{-m-1},\ 8m z_+^{1-m}\}^2 .
-\]
-Both terms decrease with the exponent since consecutive ratios are at most $4/(3z)<1$. Enclose $\sqrt D$ between $k/2^{80}$ and $(k+1)/2^{80}$ for $k=\lfloor\sqrt{2^{160}D}\rfloor$ and similarly at $w+1$. Evaluate powers and positive factors by rational bounds, using the upper $z$ endpoint for a lower bound on $(1-z^{-2})^{-2}$.
+For a direct check with $|t|<1$ define $S_m(t)=2\sum_{i=0}^{m-1}t^{2i+1}/(2i+1)$. Then
+\begin{equation}
+ \left|\log\frac{1+t}{1-t}-S_m(t)\right|\le\frac{2|t|^{2m+1}}{(2m+1)(1-t^2)}.\label{log}
+\end{equation}
+Use $16S_{10}(1/3)+S_4((w-65536)/(w+65536))$ with error below $2\cdot10^{-10}$. Thus $P+B_+x^2<0$ through $59454$ and $P-B_-x^2>0$ from $59455$ on. This contradicts \eqref{necessary} and proves \eqref{sep}.
 
-The checks give $\rho<1/2$, verifying the hypothesis of \eqref{error}. They give $F_+/F<1$ at $j$ and $>1$ at $j+1$. When $j\ge m$ the first inequality holds with right side $(1-\rho)/(1+\rho)$, and at $\max(m,j+1)$ the ratio exceeds $(1+\rho)/(1-\rho)$. Monotonicity thus proves \eqref{rule} throughout $a\ge m$.
-
-For $3\le a<m$ there are 51 adjacent comparisons. For each root of rank 1 or 2, bisect at $(2i+1)/2^{80}$ using the number of sign changes of the leading determinants of $(2i+1)I-2^{80}J$, where $J$ is the compressed matrix of Section 2. With diagonal $b_k$ and preceding squared edge weight $e_k$, start with $p_{-1}=0$, $p_0=1$ and use
-\[
- p_k=(2i+1-2^{80}b_k)p_{k-1}-2^{160}e_k p_{k-2}.
-\]
-All pivots are nonzero since the determinants are odd. Inertia counts the roots above each probe, and subtracting consecutive-probe enclosures of the first two roots certifies the gap. All intervals separate, and the only sign reversal relative to the score is $w=1,a=5$. In fact at order 10 the two gaps lie in $(64386,64387)/10^6$ and $(63984,63985)/10^6$ for sizes 3 and 4, respectively.
-
-\lab{The path.}At $r=2$ the compressed matrix is the ordinary path, with no discarded vectors. The same test for $6\le n\le12$ gives one positive step at 6 and six negative steps. For larger orders the direct bound on the next page applies.
+\lab{Consequence.}For $w\ge32$, $d\ge w+3$, both values of $X$ are at most $8(w+3)w^{-w-2}<1/8$. The errors in \eqref{inverse} sum to at most $24576(w+3)^2w^{-w-3}<w^{-4}$. This proves \eqref{rule} in that range.
 
 \newpage
-\section{Why binary search finds the global minimum}
-For $n\ge13$ the path gap is
+\section{Transferring the score comparison to the gaps}
+For $w\ge1$ put $h=\log(z_+/z)$ and
 \[
- g_n(2)=4\sin\!\left(\frac{3\pi}{2(n+1)}\right)
-             \sin\!\left(\frac{\pi}{2(n+1)}\right)\ge\frac{24}{(n+1)^2},
+ T_* = z_+^2c_w/c_{w+1},\qquad d_* = (\log T_*)/h,\qquad
+ \log(F_+/F)=(d-d_*)h .
 \]
-by the chord on $[0,\pi/4]$. For $r=3$ there are two disjoint induced triangles with two-edge pendant paths, with no edges between these components. Each has spectral radius greater than $11/5$ since the hub equation $X-2/(X-1)-X/(X^2-1)=0$ has a negative left side at $11/5$ and a positive one for large $X$. Thus $\beta>11/5$ by interlacing. With the notation of Section 3, $Q'>1$ and $P_s\ge(3/2)^s$ because $\beta>3/2+2/3$ and the recurrence preserves $P_j/P_{j-1}\ge3/2$. Consequently
+Here $h>1/(w+3)$ since $z_+-z>1$ and $z_+<w+2$.
+For $w\ge32$ and $3\le d\le w+2$ we have
+$F_+/F\le(1+2/w)^{d-2}/w^2\le e^2/w^2$ by monotonicity of $c_w$.
+For $1\le w\le31$ we use the following table. Each entry differs from $d_*$ by less than $0.002$.
 \[
- g_n(3)<2(2/3)^{n-6}<24/(n+1)^2.
+\begin{array}{c|rrrrrr}
+ w&\multicolumn{6}{c}{d_*\text{ in increasing order of }w}\\ \hline
+ 1\text{--}6 &5.064 & 8.597 & 13.308 & 18.558 & 24.193 & 30.141\\
+ 7\text{--}12&36.353 & 42.798 & 49.449 & 56.286 & 63.294 & 70.459\\
+13\text{--}18&77.769 & 85.215 & 92.787 & 100.479 & 108.283 & 116.193\\
+19\text{--}24&124.205 & 132.313 & 140.512 & 148.800 & 157.172 & 165.624\\
+25\text{--}30&174.154 & 182.759 & 191.435 & 200.182 & 208.995 & 217.874\\
+31&226.816
+\end{array}
 \]
-The last inequality holds at 13 and persists because $(15/14)^2<3/2$.
+\lab{Arithmetic for the table.}Use $k=4,5,6,7,8,9,10$ on the consecutive groups ending at $w=2,4,7,11,17,24,31$, respectively. Set
+\[
+ t=\frac{T_*-2^k}{T_*+2^k},\qquad v=\frac{z_+-z}{z_++z},\qquad
+ D_0=\frac{0.693147181k+S_4(t)}{S_4(v)} .
+\]
+Here is a purely rational way to perform the substitutions. In $z,c_w$ and their successors replace each $\sqrt D$ by $b_4$, with $b_0=w+2$ and $b_{i+1}=(b_i+D/b_i)/2$. The relative error starts below $0.35$ and updates by $e\mapsto e^2/(2+2e)$, giving $e_4<10^{-12}$. The same bound holds for $z$ and the change in $\log c_w$ is below $4\cdot10^{-12}$ since $4/(z^2-1)<3$.
 
-\lab{Strict concavity of the log score.}Regard $w\ge2$ as real with $a=n-2w-3\ge1$. Since $(\log z)'=1/\sqrt D$, we have
-\[
- (\log F)''=-\frac4{\sqrt D}-\frac{a(w+2)}{D^{3/2}}+(\log c_w)''.
-\]
-The term $\tfrac12\log D$ in $\log c_w$ is concave, so
-\[
- (\log c_w)''\le \frac1{(w+1)^2}
-  +\frac{4(w+2)}{D^{3/2}(z^2-1)}
-  +\frac{8z^2}{D(z^2-1)^2}<\frac4D.
-\]
-Indeed $D/(w+1)^2\le4/3$, $(w+2)/\sqrt D\le 2/\sqrt3$ and $z^2\ge7$. Hence $\log F$ is strictly concave. Its consecutive differences decrease strictly, so the gap steps for $r\ge4$ change sign at most once, from negative to positive. The step at 3 is negative exactly for $n\ge10$ and the step at 4 exactly for $n\ge16$, whenever defined, by Section 6. Together with the path test these complete the single-minimum assertion. At orders 4 and 5 there is only one choice. This proves the theorem. \hfill$\square$
+With these rational inputs, substitution gives $|t|<0.17$, $0<v<0.17$ ($v<0.26$ for $w=1$) and $D_0$ rounded to the nearest thousandth as displayed. For example, $w=29$ gives $-0.0323<t<-0.0321$, $0.0163<v<0.0165$ and $208.9953<D_0<208.9955$.
+By \eqref{log} with $m=10$ at $1/3$, $|\log 2-0.693147181|<10^{-9}$. The four-term errors at $0.17,0.26$ are below $3\cdot10^{-8},1.3\cdot10^{-6}$, respectively. Hence $|D_0h-\log T_*|<10^{-5}$, using $D_0<227$ and $D_0<6$ at $w=1$. This proves the claimed accuracy.
 
-\lab{Implementation and independent checks.}The optional fast test in \texttt{optimal\_clique.py} encloses $c_w z_+^2(z/z_+)^a$ and $c_{w+1}$ by directed integer rounding on a dyadic grid. Overlap invokes the exact two-radical sign rule in Section 1. The grid size affects only speed. Run \texttt{python3 -I -O check\_selector.py} to reproduce the finite proof and the interval certificate. Additional tests compare against tridiagonal inertia at all orders through 36 and on both sides of the switches after orders 97, 206, 269, 302 and 324. These additional tests are independent of the proof.
+\lab{Transfer to the gaps.}For $d\ge7$ and $w\ge2$ the two relative errors in \eqref{error} are bounded by
+$\rho=32\max(72z^{-8},56z_+^{-6})^2$, by monotonicity in $d$. This is below $0.018$ at $w=2$, $0.00065$ for $w\ge3$, and $10^{-10}$ for $w\ge29$, by using $z_2>2.73$, $z_3>3.79$, $z_4>4.82$ and $z_w>w$ (here $z_i=z(i)$). Since $g_n(r+1)/g_n(r)=(F/F_+)(1+\delta_+)/(1+\delta)$, it suffices that $|\log(F_+/F)|>3\rho$. Indeed, $\log((1+\rho)/(1-\rho))<3\rho$. At $w=2$ the distance of $d_*$ to the integers exceeds $0.39$, at $w=29$ it exceeds $0.002$, and for the remaining $3\le w\le31$ it exceeds $0.12$. Thus the bound on $h$ suffices. For $w\ge32$ combine the first paragraph with Section~6. This leaves the triangle step and the cases $w\ge2$, $3\le d\le6$.
 
-{\small\color{slate}AI assistance was used to derive the argument, write the software and prepare this note. The interval certificate is part of the proof. No claim about a structural threshold for general connected graphs is made.}
+\newpage
+\section{Short paths for cliques of size at least four}
+Write $R,\beta$ for the top two eigenvalues. Let $P_0=1$, $P_1=\lambda$,
+$P_j=\lambda P_{j-1}-P_{j-2}$, $K_s=P_{s-1}/P_s$ with $K_0=0$, and
+\[
+ Q(\lambda)=\lambda-\frac{w+1}{\lambda-w}-K_s(\lambda),\qquad
+ E_\pm(\lambda)=Q(\lambda)\mp1/P_s(\lambda).
+\]
+The endpoint entries of the internal path resolvent are $K_s$ on the diagonal and $1/P_s$ across the path, by cofactors. Elimination gives $E_+(R)=E_-(\beta)=0$ whenever the roots are above $w$ and the internal path spectrum. The symmetric and antisymmetric modes alternate by strict interlacing of the reflected tridiagonal blocks. For $s=0$ these equations use the direct edge. Above $\max(w,2)$ both functions increase strictly, since $K_s\pm1/P_s$ are resolvent quadratic forms on the sum and difference of the endpoint vectors divided by $\sqrt2$ for $s\ge1$ (constants for $s=0$). For $s\ge1$, $\beta\ge w+1$ by the induced pair of cliques. When $\beta\ge2$ the mean value theorem gives
+\begin{equation}
+ \frac{2}{P_s(R)\max Q'}\le g_n(r)\le\frac{2}{P_s(\beta)\min Q'},\label{gap}
+\end{equation}
+where extrema are on $[\beta,R]$. The same bounds hold for $s=0$ when $\beta>w$.
+
+\lab{Suppose $w\ge2$ and $3\le d\le6$.}For any $w\ge2$ and $s\ge1$, $R<w+5/4$. Indeed, with $\lambda=y+1/y>2$,
+\[
+ K_s\pm 1/P_s=\frac{y^{d-1}\pm y}{y^d\pm1}.
+\]
+This follows from $P_j=(y^{j+1}-y^{-j-1})/(y-y^{-1})$. The plus expression decreases in $d$ and the minus expression increases. For $d\ge2$ the former is therefore at most $2/\lambda$, less than $\lambda-(w+1)/(\lambda-w)$ at $w+5/4$.
+Thus $Q'\ge1+16(w+1)/25$ and $P_s(\beta)\ge(w+0.6)^s$ by the recurrence, since $0.6+1/(w+0.6)<1$.
+
+For $d=3$ the larger clique has no interior path. Its antisymmetric equation $(\beta_+-w-1)(\beta_++1)=w+2$ gives $\beta_+>w+1.5$. Thus $Q_+^\prime\le1+4(w+2)$, so the ratio of the gaps, smaller clique first, is at most
+\[
+ \frac{1+4(w+2)}{(1+16(w+1)/25)(w+0.6)^2}<1.
+\]
+For $d\ge4$ the derivative $Q_+^\prime$ is at most $w+3+1/w^2$, since the squared norm of the internal resolvent is at most $1/w^2$. Its path polynomial at $R_+$ is at most $(w+2.25)^{d-3}$. Therefore
+\[
+ \frac{g_n(r)}{g_n(r+1)}
+ \le1.8\frac{(w+2.25)^{d-3}}{(w+0.6)^{d-1}} .
+\]
+This decreases in $w$ and increases in $d$. It is below one at $(3,6)$ and $(2,5)$. At $(2,6)$ use $P_5(3)=144$ for the denominator instead, giving $1.8(4.25)^3/144<1$. These signs agree with the scores by Section~7.
+
+\newpage
+\section{The triangle, the path and the minimum}
+\lab{The triangle step.}For $w=1$ the following inequalities follow by direct substitution in $E_\pm$. The last two columns use base $2$ and distance $d-2$.
+\[
+\begin{array}{c|cc|cc}
+ d&R&\beta&R_+&\beta_+\\\hline
+3&<2.31&>2.11&>3.30&<2.80\\
+4&<2.28&>2.17&>3.17&=3\\
+5&>2.2630&<2.1987&<3.1285&>3.0644\\
+6&>2.25&<2.215&<3.11&>3.08
+\end{array}
+\]
+Every decimal is rational. Equivalently, substitute the indicated $t$ in
+$[(t-w)t-(w+1)]P_s(t)-(t-w)(P_{s-1}(t)\pm1)$ with $P_{-1}=0$. A positive sign gives an upper bound. The first two rows give $g_n(3)<g_n(4)$ and the last two give $g_n(3)>g_n(4)$. At $d=5$ the respective bounds are $>0.0643$ and $<0.0641$, reversing the score comparison.
+
+For $d\ge7$ we have $\beta>2.17$ and $R<2.27$ by monotonicity in $d$ and $E_+(2.27)>0$ at $d=5$. On this segment $y>1.48$ and $-K_s'\le1/(y^2-1)$, by differentiating $K_j=1/(\lambda-K_{j-1})$ and using $K_j\le1/y$ inductively. Hence $Q'<3.4$. Also $P_s(R)\le1.56(1.68)^s$, by evaluating at $1.68+1/1.68>2.27$ and summing the geometric progression. By \eqref{gap} and the estimates of Section~8,
+\[
+ \frac{g_n(4)}{g_n(3)}\le\frac{3.4\cdot1.56\cdot1.68^2}{2.92}
+ (1.68/2.6)^{d-3}<1 .
+\]
+This settles every triangle step since $5<d_*<6$.
+
+\lab{The path.}For $n\ge6$ the path gap is
+$4\sin(3\pi/(2n+2))\sin(\pi/(2n+2))$, between $24/(n+1)^2$ and $3\pi^2/(n+1)^2$ by the chord on $[0,\pi/4]$ and the tangent at zero. At six the triangle gap is $1+\sqrt2-\sqrt3$, above the upper bound. At seven, $\beta=2$ and $R<2.35$ by substitution. At eight use the first row above. For $9\le n\le12$, $R<2.31$ gives $Q'>2.1$ and $P_s(\beta)\ge s+1=n-5$, so $g_n(3)\le2/[2.1(n-5)]<24/(n+1)^2$. For $n\ge13$ use $\beta>2.17>1.5+1/1.5$ to get $g_n(3)<2(2/3)^{n-6}<24/(n+1)^2$ by induction.
+
+\lab{Concavity.}For real $w\ge2$ with $d=n-2w-3\ge1$ set $l=\log z$. Then
+$l'=(1/w+1/\sqrt D)/2$ and $0<-l''\le1/w^2$. Since $z^2\ge7$ and $\log D$ is concave,
+\[
+ (\log c_w)''\le\frac1{(w+1)^2}-\frac{4l''}{z^2-1}
+ +\frac{8z^2(l')^2}{(z^2-1)^2}\le\frac{1+4/6+56/36}{w^2}<4l'.
+\]
+Hence $(\log F)''=dl''-4l'+(\log c_w)''<0$ at fixed order. The consecutive differences of $\log F$ decrease strictly, so by \eqref{rule} the gap steps from $r\ge4$ change sign at most once, from negative to positive. The steps at $2,3,4$ are negative exactly from orders $7,10,16$ respectively, when defined. Orders four and five have a single choice. This proves the theorem.\hfill$\square$
+
+{\small\color{slate}AI-assisted research note. The optional file \texttt{check\_selector.py} reproduces numerical substitutions in Sections 6--9. The proof uses no external computation.}
 \end{document}
