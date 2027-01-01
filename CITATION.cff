@@ -11,7 +11,8 @@ doi: 10.5281/zenodo.25678803
 url: "https://doi.org/10.5281/zenodo.25678803"
 repository-code: "https://github.com/luckyseoul/galois-spectral-gaps"
 license: CC-BY-4.0
-date-released: 2026-12-28
+version: "3"
+date-released: 2026-12-31
 keywords:
   - adjacency spectral gap
   - Galois conjugation

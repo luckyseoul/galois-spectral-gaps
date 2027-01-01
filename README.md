@@ -4,7 +4,7 @@ Nicholas Perry · [ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4
 
 31 December 2026 · Research draft for independent review · Archive [doi:10.5281/zenodo.25678803](https://doi.org/10.5281/zenodo.25678803) (all versions)
 
-**Revision draft.** Theorem 1.2 separates all double-kite gaps at each
+**Version 3.** Theorem 1.2 separates all double-kite gaps at each
 order $n\ge4$. Theorem 5.6 gives the exact clique-size selector.
 The analytic proof on pages 24–31 is self-contained. The arithmetic
 checks for Theorem 5.6 are optional.
