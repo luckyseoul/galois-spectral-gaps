@@ -1,0 +1,5 @@
+PASS 7 path comparisons, 51 short nonpath comparisons, 31 unbounded exponent ranges
+PASS unbounded trace tail
+PASS trace separation on 76 finite intervals
+PASS independent inertia at every order 4 through 36 and filter checks
+PASS independent inertia on both sides of five larger switches

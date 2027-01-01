@@ -17,6 +17,8 @@ a pair of squares. The second detects ordered stabilizers by signs.
 
 [Read the paper (PDF)](galois-spectral-gaps.pdf) · [LaTeX source](galois-spectral-gaps.tex) · [Arithmetic checks](paper_check.py) · [Tests of Theorem 2.1](checks/theorem-2-1)
 
+[Double-kite selector (PDF)](kite-selector.pdf) · [LaTeX source](kite-selector.tex) · [Run the selector](optimal_clique.py) · [Verify the proof](check_selector.py)
+
 ## Prior work
 
 The structural theorems are due to Cai, Chen and Zhang (trees) and to
@@ -63,6 +65,43 @@ the author's conference summary of its results.
   reconstruction is Galois-equivariant whenever the orbit graph is not a
   matching. Example 2.7 shows that an equivariant choice can fail for a
   single edge.
+
+## Exact double-kite selector
+
+The [supplement](kite-selector.pdf) gives a computer-assisted proof that the
+gaps decrease strictly to the minimum and then increase strictly, allowing an
+empty side. It is a research draft for independent review.
+
+For every integer $n\ge4$, [optimal_clique.py](optimal_clique.py) returns the
+unique minimizing clique size $r$ for $\mathrm{DK}(r,n-2r)$. It uses
+$O(\log n)$ adjacent comparisons, integer arithmetic and no eigenvalue
+calculations. The program handles the path separately and reverses the
+score comparison at $(n,r)=(10,3)$, where size 4 beats size 3.
+
+```sh
+python3 -I optimal_clique.py 22
+python3 -I optimal_clique.py 325
+python3 -I optimal_clique.py 1000000
+```
+
+The outputs are 5, 37 and 42862. In Python, call `optimal_clique(n)` or
+`exact_step(n, r)`. The latter returns the sign of $g_n(r+1)-g_n(r)$.
+A negative sign means the larger clique gives a smaller gap.
+
+### Verify the supplement
+
+Run `python3 -I -O check_selector.py` from the repository root with Python
+3.9 or later and the standard library. Compare the output with
+[kite-selector-checks.txt](kite-selector-checks.txt). The proof uses both
+the finite checks in Section 6 and the [interval certificate](trace_certificate.py)
+in Section 5. The certificate covers 76 finite ranges and the unbounded tail
+starting at $w=2^{44}$, where $w=r-2$. Run it alone with
+`python3 -I -O trace_certificate.py`.
+
+Additional tests check every adjacent step through order 36 by tridiagonal
+inertia, plus both sides of the switches after orders 97, 206, 269, 302
+and 324. Build the [source](kite-selector.tex) by running
+`pdflatex -interaction=nonstopmode -halt-on-error kite-selector.tex` twice.
 
 ## Uniform rounding
 
@@ -181,6 +220,6 @@ The paper is released under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See
 [CITATION.cff](CITATION.cff) for the citation.
 
-The selector and tests are adapted from the earlier
+The double-comet selector and its tests are adapted from the earlier
 [double-comet uniqueness note](https://github.com/luckyseoul/double-comet/tree/003a858e454513c206a304aff196cc8c02254224/uniqueness/analytic).
 AI assistance was used for mathematical development, drafting and verification.
